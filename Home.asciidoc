@@ -1,1 +1,3 @@
-Welcome to the playground wiki!
+== Welcome to the playground wiki!
+
+Check out the link:Another-Testpage.asciidoc[Cool Asciidoc Page] to get an impression of how the wiki works.
