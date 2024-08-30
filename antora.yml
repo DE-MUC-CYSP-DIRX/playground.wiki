@@ -3,4 +3,4 @@ name: dirx-antora-test
 title: DirX Antora Test
 version: 0.0.1
 prerelease: true
-start_page: ROOT:Home
+start_page: Home.asciidoc
