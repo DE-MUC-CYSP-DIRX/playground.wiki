@@ -1,0 +1,3 @@
+== Content
+
+Check out the link:pages/first_testpage[Cool Asciidoc Page] to get an impression of how the wiki works.
