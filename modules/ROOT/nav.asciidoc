@@ -1,3 +1,3 @@
 == Content
 
-Check out the link:pages/first_testpage[Cool Asciidoc Page] to get an impression of how the wiki works.
+Check out the link:pages/firsttestpage[Cool Asciidoc Page] to get an impression of how the wiki works.
