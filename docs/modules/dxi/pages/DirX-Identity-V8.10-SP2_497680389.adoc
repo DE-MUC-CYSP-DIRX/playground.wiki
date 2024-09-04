@@ -1,6 +1,6 @@
 = DirX-Identity-V8.10-SP2_497680389
 
-. link:index[DirX Identity Knowledge Base]
+. xref:index.adoc[DirX Identity Knowledge Base]
 
 [[title-heading]]
 == [#title-text]# DirX Identity Knowledge Base : DirX Identity V8.10 SP2 #

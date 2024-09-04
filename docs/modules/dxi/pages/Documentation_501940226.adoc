@@ -1,7 +1,7 @@
 = Documentation_501940226
 
-. link:index[DirX Identity Knowledge Base]
-. link:DirX-Identity-V8.10-SP2_497680389[DirX Identity V8.10 SP2]
+. xref:index.adoc[DirX Identity Knowledge Base]
+. xref:DirX-Identity-V8.10-SP2_497680389.adoc[DirX Identity V8.10 SP2]
 
 [[title-heading]]
 == [#title-text]# DirX Identity Knowledge Base : Documentation #

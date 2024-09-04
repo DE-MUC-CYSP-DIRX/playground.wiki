@@ -1,9 +1,9 @@
 = Sample-Domain_503283770
 
-. link:index[DirX Identity Knowledge Base]
-. link:DirX-Identity-V8.10-SP2_497680389[DirX Identity V8.10 SP2]
-. link:Documentation_501940226[Documentation]
-. link:Tutorial_501842013[Tutorial]
+. xref:index.adoc[DirX Identity Knowledge Base]
+. xref:DirX-Identity-V8.10-SP2_497680389.adoc[DirX Identity V8.10 SP2]
+. xref:Documentation_501940226.adoc[Documentation]
+. xref:Tutorial_501842013.adoc[Tutorial]
 
 [[title-heading]]
 == [#title-text]# DirX Identity Knowledge Base : Sample Domain #

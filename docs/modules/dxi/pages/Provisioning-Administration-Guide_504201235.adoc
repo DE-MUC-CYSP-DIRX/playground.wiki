@@ -1,8 +1,8 @@
 = Provisioning-Administration-Guide_504201235
 
-. link:index[DirX Identity Knowledge Base]
-. link:DirX-Identity-V8.10-SP2_497680389[DirX Identity V8.10 SP2]
-. link:Documentation_501940226[Documentation]
+. xref:index.adoc[DirX Identity Knowledge Base]
+. xref:DirX-Identity-V8.10-SP2_497680389.adoc[DirX Identity V8.10 SP2]
+. xref:Documentation_501940226.adoc[Documentation]
 
 [[title-heading]]
 == [#title-text]# DirX Identity Knowledge Base : Provisioning Administration Guide #
