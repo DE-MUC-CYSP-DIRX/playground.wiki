@@ -1,3 +1,5 @@
+= Nav
+
 == Content
 
 Check out the link:pages/firsttestpage[Cool Asciidoc Page] to get an impression of how the wiki works.
