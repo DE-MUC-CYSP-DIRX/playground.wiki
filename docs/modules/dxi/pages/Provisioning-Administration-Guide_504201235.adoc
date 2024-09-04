@@ -1,0 +1,85 @@
+. link:index.html[DirX Identity Knowledge Base]
+. link:DirX-Identity-V8.10-SP2_497680389.html[DirX Identity V8.10 SP2]
+. link:Documentation_501940226.html[Documentation]
+
+[[title-heading]]
+== [#title-text]# DirX Identity Knowledge Base : Provisioning Administration Guide #
+
+Created by Gary Weissenbacher on Jul 03, 2024
+
+[[ProvisioningAdministrationGuide-Preface]]
+== Preface
+
+This manual provides an introduction to DirX Identity Provisioning Administration. It consists of the following sections:
+
+* Chapter 1 describes how to manage the Provisioning System.
+* Chapter 2 provides a planning checklist of the issues that you must take into account when deciding how to deploy DirX Identity Provisioning in your environment.
+* Chapter 3 describes how to manage DirX Identity Provisioning users.
+* Chapter 4 describes how to manage DirX Identity Provisioning user facets.
+* Chapter 5 describes how to manage DirX Identity Provisioning personas.
+* Chapter 6 describes how to manage DirX Identity Provisioning functional users.
+* Chapter 7 describes how to manage business objects.
+* Chapter 8 provides information how to manage tickets.
+* Chapter 9 describes how to use DirX Identity Manager to create and manage the objects associated with a privilege structure.
+* Chapter 10 describes how to use DirX Identity Manager to create and manage the objects associated with a policy structure.
+* Chapter 11 describes how to manage request workflows.
+* Chapter 12 describes how to manage target systems.
+* Chapter 13 describes how to manage auditing and compliance.
+* Chapter 14 describes how to manage domains.
+* Chapter 15 describes how to manage the DirX Identity Provisioning system.
+* Appendix A presents the context-sensitive help topics that are provided with DirX Identity Provisioning.
+
+[[ProvisioningAdministrationGuide-DirXIdentityDocumentSet]]
+=== DirX Identity Document Set
+
+The DirX Identity document set consists of the following manuals:
+
+* _DirX Identity Introduction._ Use this book to obtain a description of DirX Identity architecture and components.
+* _DirX Identity Tutorial_. Use this book to get familiar quickly with your DirX Identity installation.
+* _DirX Identity Provisioning Administration Guide_ (this manual)_._ Use this book to obtain a description of DirX Identity provisioning architecture and components and to understand the basic tasks of DirX Identity provisioning administration using DirX Identity Manager.
+* _DirX Identity Connectivity Administration Guide._ Use this book to obtain a description of DirX Identity connectivity architecture and components and to understand the basic tasks of DirX Identity connectivity administration using DirX Identity Manager.
+* _DirX Identity User Interfaces Guide._ Use this book to obtain a description of the user interfaces provided with DirX Identity.
+* _DirX Identity Application Development Guide_. Use this book to obtain information how to extend DirX Identity and to use the default applications.
+* _DirX Identity Customization Guide_. Use this book to customize your DirX Identity environment.
+* _DirX Identity Integration Framework_. Use this book to understand the DirX Identity framework and to obtain a description how to extend DirX Identity.
+* _DirX Identity Web Center Reference_. Use this book to obtain reference information about the DirX Identity Web Center.
+* _DirX Identity Web Center Customization Guide_. Use this book to obtain information how to customize the DirX Identity Web Center.
+* _DirX Identity Meta Controller Reference_. Use this book to obtain reference information about the DirX Identity meta controller and its associated command-line programs and files.
+* _DirX Identity Connectivity Reference_. Use this book to obtain reference information about the DirX Identity agent programs, scripts, and files.
+* _DirX Identity Troubleshooting Guide_. Use this book to track down and solve problems in your DirX Identity installation.
+* _DirX Identity Installation Guide_. Use this book to install DirX Identity.
+* _DirX Identity Migration Guide_. Use this book to migrate from previous versions.
+* _DirX Identity Release Notes_. Use this book to understand the features and limitations of the current release. This document is shipped with the DirX Identity installation as the file *Readme.txt* or *Readme.doc*.
+* _DirX Identity History of Changes_. Use this book to understand the features of previous releases. This document is shipped with the DirX Identity installation as the file *HistoryOfChanges.txt* or *HistoryOfChanges.doc*.
+
+[[ProvisioningAdministrationGuide-NotationConventions]]
+=== Notation Conventions
+
+*Boldface type* +
+In command syntax, bold words and characters represent commands or keywords that must be entered exactly as shown. +
+ +
+In examples, bold words and characters represent user input.
+
+_Italic type_ +
+In command syntax, italic words and characters represent placeholders for information that you must supply.
+
+[ ] +
+In command syntax, square braces enclose optional items.
+
+\{ } +
+In command syntax, braces enclose a list from which you must choose one item. +
+ +
+In Tcl syntax, you must actually type in the braces, which will appear in boldface type.
+
+| +
+In command syntax, the vertical bar separates items in a list of choices.
+
+... +
+In command syntax, ellipses indicate that the previous item can be repeated.
+
+_install_path_ +
+The exact name of the root of the directory where DirX Identity programs and files are installed. The default installation directory is _userID_home_directory_*/DirX Identity* on UNIX systems and *C:\Program Files\DirX\Identity* on Windows systems. During installation the installation directory can be specified. In this manual, the installation-specific portion of pathnames is represented by the notation _install_path_.
+
+Document generated by Confluence on Jul 03, 2024 14:01
+
+http://www.atlassian.com/[Atlassian]

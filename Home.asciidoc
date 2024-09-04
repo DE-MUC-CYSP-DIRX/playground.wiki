@@ -1,5 +1,3 @@
 = Home
 
-== Welcome to the playground wiki!
-
-Check out the link:modules/ROOT/pages/firsttestpage[Cool Asciidoc Page] to get an impression of how the wiki works.
+Welcome to the playground wiki!
