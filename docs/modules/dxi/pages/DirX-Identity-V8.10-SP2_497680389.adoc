@@ -1,4 +1,4 @@
-. link:../index[DirX Identity Knowledge Base]
+. link:index[DirX Identity Knowledge Base]
 
 [[title-heading]]
 == [#title-text]# DirX Identity Knowledge Base : DirX Identity V8.10 SP2 #
