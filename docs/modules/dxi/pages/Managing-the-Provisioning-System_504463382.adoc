@@ -71,7 +71,7 @@ A *functional user* is a resource that is assigned to an identity. Examples are 
 
 The following figure illustrates the relationships between user, user facet persona and functional user objects:
 
-image:/504463382/504397859.png?width=760[image-20240703-055931.png,width=760]
+image:/504463382/504397859.png[image-20240703-055931.png,width=760]
 
 [[ManagingtheProvisioningSystem-ManagingUserFacets]]
 ==== Managing User Facets
@@ -449,7 +449,7 @@ The following account attributes are related to these states (the LDAP attribute
 
 The following figure illustrates the account states and how they function in conjunction with the account attributes just described:
 
-image:/504463382/504234031.gif?width=525[attachments/504463382/504234031,width=525]
+image:/504463382/504234031.gif[attachments/504463382/504234031,width=525]
 
 As shown in the figure, the possible transitions of the account state are as follows:
 
@@ -524,7 +524,7 @@ The following table describes these transitions (the account in the Identity Sto
 |12 |ENABLEDDELETED |does not exist |ENABLED DELETED |The account is deleted in the connected system and the synchronization workflow will never recreate it. Instead, the administrator must create this account in DirX Identity (either manually or by policies). A subsequent privilege resolution will create a new account.
 |===
 
-image:/504463382/504627236.gif?width=368[attachments/504463382/504627236,width=368]
+image:/504463382/504627236.gif[attachments/504463382/504627236,width=368]
 
 The following table describes these transitions (the account in the Identity Store is IMPORTED or does not exist):
 
@@ -563,7 +563,7 @@ The following table describes these transitions (the account in the Identity Sto
 |12 |DISABLEDDELETED |does not exist |DISABLEDDELETED |The Identity Store and the connected system are synchronized.
 |===
 
-image:/504463382/504692752.gif?width=368[attachments/504463382/504692752,width=368]
+image:/504463382/504692752.gif[attachments/504463382/504692752,width=368]
 
 The following table describes these transitions (the account in the Identity Store is DELETED):
 
@@ -650,7 +650,7 @@ The following figures and tables show all state combinations (State, TSState) an
 ** *Connected system group* - the state of the group in the connected system before the initial load / validation workflow is started or the TargetSystem -> IdentityStore part of the synchronization workflow runs.
 ** *Resulting State / TSState* - the State/TSState in the Identity Store after the workflow completes.
 
-image:/504463382/504201248.gif?width=298[attachments/504463382/504201248,width=298]
+image:/504463382/504201248.gif[attachments/504463382/504201248,width=298]
 
 Here is an example of how to read this diagram: the synchronization workflow reads all groups that are in state ENABLED and TSState NONE and creates the corresponding group in the connected system. After successful creation, the TSState in the Identity Store is set to ENABLED. This is shown in the figure with the path ENABLED / NONE -> group does not exist -> ENABLED / ENABLED.
 
@@ -711,7 +711,7 @@ The reason for this state is that the dxrGroupLink at the user is already popula
 
 The following figure illustrates the assignment state transitions:
 
-image:/504463382/504397852.gif?width=486[attachments/504463382/504397852,width=486]
+image:/504463382/504397852.gif[attachments/504463382/504397852,width=486]
 
 [[ManagingtheProvisioningSystem-ProvisioningWorkflowStateHandling.1]]
 ===== Provisioning Workflow State Handling
@@ -788,7 +788,7 @@ The calculation procedure runs as follows:
 
 The lifecycle of users and accounts is closely related. This section explains a typical user lifecycle and the associated account lifecycle. The following figure shows a typical user lifecycle:
 
-image:/504463382/504659984.gif?width=531[attachments/504463382/504659984,width=531]
+image:/504463382/504659984.gif[attachments/504463382/504659984,width=531]
 
 As shown in the figure:
 
@@ -825,7 +825,7 @@ Note: the user deletion is performed even if not all accounts are deleted.
 
 One of the most important aspects of identity management is synchronization of attributes to provide a consistent view of identities all over the identity domain. The next figure shows how attribute flow is achieved through the identity system.
 
-image:/504463382/504201252.gif?width=525[attachments/504463382/504201252,width=525]
+image:/504463382/504201252.gif[attachments/504463382/504201252,width=525]
 
 In this example, identity data for a user comes from a source system (for example, an HR system). As illustrated in the figure, the attribute flow steps are as follows:
 

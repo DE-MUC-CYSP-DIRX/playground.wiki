@@ -33,7 +33,7 @@ DirX Identity provides the functionality and the corresponding building blocks f
 
 The following figure illustrates the main functional blocks of DirX Identity.
 
-image:/501350431/502235239.png?width=721[image-20240702-102524.png,width=721]
+image:/501350431/502235239.png[image-20240702-102524.png,width=721]
 
 The rest of this chapter describes the core mechanisms and features of each function block and how it implements an identity management function. The chapter also provides a brief description of DirX Identity's architectural components.
 
@@ -95,7 +95,7 @@ DirX Identity uses a standards-based role management model that supports paramet
 
 The role model used in DirX Identity is based on American National Standards 359-2004, the information technology industry consensus standard for RBAC (ANSI/INCITS 359). The ANSI RBAC reference model organizes the elements of RBAC into four groups of incrementally increasing functionality: core RBAC, hierarchical RBAC, static separation of duty (SSD) relations and dynamic separation of duty DSD) relations. DirX Identity supports level 3 RBAC, which consists of RBAC with SSD. However, while ANSI RBAC includes system resources in its access control model, DirX Identity leaves the management of the individual resources to the local administration of the target systems. The following figure illustrates the relationship between DirX Identity's role model and the access control systems of the IT systems.
 
-image:/501350431/501416056.png?width=638[image-20240702-102709.png,width=638]
+image:/501350431/501416056.png[image-20240702-102709.png,width=638]
 
 As shown in the figure:
 
@@ -393,7 +393,7 @@ The main components of DirX Identity include:
 
 The following figure illustrates these components and the relationships between them.
 
-image:/501350431/502235253.png?width=603[image-20240702-102918.png,width=603]
+image:/501350431/502235253.png[image-20240702-102918.png,width=603]
 
 [[Overview-IdentityWebCenter]]
 ==== Identity Web Center

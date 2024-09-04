@@ -29,7 +29,7 @@ Click the *Users* view. For the sample domain, this view presents a directory tr
 
 The companies that make up the sample domain scenario are distributed throughout Europe and the U.S.A., as illustrated in the following figure.
 
-image:/503283770/502825107.gif?width=476[attachments/503283770/502825107,width=476]
+image:/503283770/502825107.gif[attachments/503283770/502825107,width=476]
 
 Figure 1: DirX Identity Sample Domain Scenario
 
@@ -206,7 +206,7 @@ The My-Company sample domain business object structure illustrates several ways 
 
 The following figure shows an example of the relationship between a user and the business objects in the My-Company sample domain.
 
-image:/503283770/503447674.gif?width=525[attachments/503283770/503447674,width=525]
+image:/503283770/503447674.gif[attachments/503283770/503447674,width=525]
 
 For more information on using business objects, see the section "Managing Business Objects" in the _DirX Identity Provisioning Administration Guide_.
 
@@ -577,7 +577,7 @@ Open the *My*-*Company* folder. You can see that the folder organization here is
 
 My-Company uses a corporate network with two subnets in Europe and the U.S.A. The following figure shows an overview of the IT infrastructure.
 
-image:/503283770/502956161.gif?width=447[attachments/503283770/502956161,width=447]
+image:/503283770/502956161.gif[attachments/503283770/502956161,width=447]
 
 Customers and suppliers both have access to the Extranet Portal application. All internal employees and the contractors work with a set of applications mainly based on the Windows operating system. Information is provided by an Intranet Portal application. Some employees and contractors need to work with MVS or SAP R/3 applications. The central Identity Store provisions all of these target systems.
 

@@ -366,7 +366,7 @@ We can use DirX Identity Manager's Monitor view to see the progress of Nico Farf
 * Click *Workflows*, and then click *Workflows* -> *Monitor* -> *My-Company* -> *Users* -> *Customer* *Self* *Registration*. In a production environment, this folder contains sub-folders named with dates; for example, *2016-07-17*. Each sub-folder contains status information about the request workflows that have executed on these dates.
 * In our case, we have one folder with today's date. Click this folder, and then look for *Nico* *Farfello* in the list of workflows (it should be the only one there). Click it. In the *General* tab, Manager displays a graphical representation of the user self-registration request workflow that is processing Nico's registration request, as shown in the following figure.
 +
-image:/502267994/501350497.gif?width=525[attachments/502267994/501350497,width=525]
+image:/502267994/501350497.gif[attachments/502267994/501350497,width=525]
 
 You can see that the steps we have just completed are all highlighted in green, which means that these activities have completed successfully. The next step – approving the self-registration request - is highlighted in grey to indicate that it is the activity that is currently being processed.
 
@@ -732,7 +732,7 @@ First, we'll re-check the request workflow's structure (we assume that you have 
 * Switch to the DirX Identity Manager and select *Provisioning* -> *Workflows* -> *Monitor* -> *My-Company* -> *Approval* -> *4-Eye Approval* -> _today's_ _date_ -> *Teacher Mark - Trainer*. You can view the workflow structure again.
 * Click the refresh button image:/502267994/501317708.gif[attachments/502267994/501317708] to view the updated figure.
 +
-image:/502267994/501874824.gif?width=525[attachments/502267994/501874824,width=525]
+image:/502267994/501874824.gif[attachments/502267994/501874824,width=525]
 * You can see that all of the workflow’s approval steps are now highlighted in green, and so is the Apply Approved Privilege Change activity, which has assigned the Trainer role to Mark Teacher. This means that the approval workflow has completed successfully.
 * Click the *Status* *Information* tab. You can use *Status* *expiration* to see the expiration date at which an administrative task can delete the status entry for the role assignment of Trainer to Mark Teacher. In our case, the administrative task can automatically remove the entry after 1 day (24 hours). After this time, you will find information about this role assignment and the corresponding approval only in the generated audit trail (if audit is activated).
 
@@ -1498,7 +1498,7 @@ Now you can start the workflow run. In DirX Identity Manager -> *Connectivity* -
 
 * Click the *Structure* tab in the running workflow's open status window. Two icons for the two activities of the workflow are displayed. The icons change color during the workflow run from yellow (not yet started) to blue (running). After the run, the icons should either be green (the workflow run was successful) or red (the run was not successful). When the icon is light red, it indicates that minor problems occurred (warning). Perhaps some entries could not be processed correctly but most of the workflow ran correctly.
 +
-image:/502267994/501317716.gif?width=486[attachments/502267994/501317716,width=486]
+image:/502267994/501317716.gif[attachments/502267994/501317716,width=486]
 
 Leave the Structure window open for now (do not click *Close*). We'll need it for the next exercise.
 

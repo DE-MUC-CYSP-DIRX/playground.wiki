@@ -189,7 +189,7 @@ The topics presented in this section describe how to use the agent integration f
 
 DirX Identity's agent integration framework allows for different levels of integration, as shown in the following figure.
 
-image:/502005954/501350590.jpeg?width=533[attachments/502005954/501350590,width=533]
+image:/502005954/501350590.jpeg[attachments/502005954/501350590,width=533]
 
 The next sections summarize the tasks involved in each integration level and the time it takes to complete the integration. Note that all of these integration tasks assume that your existing connectivity scenario is operating properly and works correctly prior to its integration into DirX Identity. The level of effort that is required to write special scripts for the specific customer connectivity environment is not included in the time estimates provided here.
 
@@ -675,7 +675,7 @@ Recall that when we set up the central configuration object, we defined a new ag
 
 Next, we will use these new properties at the user interface level to provide for easy editing. But at the moment there is no mechanism that manages the proper setting of the corresponding attributes in the INI file. To solve this problem, you can use references to connect the definition in the INI file with the property at the user interface level. At runtime, the C++-based DirX Identity Server takes care of the correct substitution of the corresponding values before it starts the agent. The agent is unaware that the INI file is generated each time directly before each execution. Performing this task guarantees consistency between properties at the user interface level and information in configuration files. See section "Customizing Object References" in the _DirX Identity Customization Guide_ for further details. The following figure highlights the objects that are necessary for the sample connectivity scenario to take it from the "central edit" level to the "detailed customization" level.
 
-image:/502005954/502431893.gif?width=552[attachments/502005954/502431893,width=552]
+image:/502005954/502431893.gif[attachments/502005954/502431893,width=552]
 
 To integrate our sample connectivity scenario to "detailed customization", we'll perform the following tasks:
 
@@ -1726,7 +1726,7 @@ Because Notifications templates are available for this campaign, the following e
 
 The following figure lists these notifications for *Hungs* *Olivier*:
 
-image:/502005954/501776582.gif?width=606[attachments/502005954/501776582,width=606]
+image:/502005954/501776582.gif[attachments/502005954/501776582,width=606]
 
 Because user *Hungs* *Olivier* has English as his preferred language (*Provisioning*-> *Users* -> *My*-*Company* -> *Hungs* *Olivier* -> *Communication -> Preferred* *Language*), notifications will be sent in English. For user *Dalmar* *Christopher*, the preferred language is set to German.
 
@@ -1750,7 +1750,7 @@ image:/502005954/501645459.gif?width=525[attachments/502005954/501645459,width=5
 
 * Click the *Abele* *Marc* entry. The following figure shows the result:
 +
-image:/502005954/501088462.gif?width=525[attachments/502005954/501088462,width=525]
+image:/502005954/501088462.gif[attachments/502005954/501088462,width=525]
 * Check *Accept* and then click *Save* *changes and finish certification*.
 * For user *Tinker* *Boris*, apply the same actions: accept the current role as *DXR* *Audit* *Administrator*.
 * Select *Accept* and then click *Save changes and finish certification*.
@@ -1781,7 +1781,7 @@ One approver is Dalmar Christopher. Log in to the Business User Interface as *Da
 * Select *Tutorial* *User* *Certification* from the certification campaign lists. The list of users that Dalmar Christopher needs to certify is displayed.
 * Dalmar Christopher has two certification tasks: one for user *Abele* *Marc* and one for *Tinker* *Boris*.
 +
-image:/502005954/501285077.gif?width=525[attachments/502005954/501285077,width=525]
+image:/502005954/501285077.gif[attachments/502005954/501285077,width=525]
 * Click the *Abele* *Marc* entry. The following figure shows the result:
 +
 image:/502005954/501514370.gif?width=525[attachments/502005954/501514370,width=525]
@@ -1813,7 +1813,7 @@ Now you can finish the campaign by changing the Due Date in the campaign entry (
 * Run the *CertificationCampaignController* workflow from the *Connectivity* view group. +
 After the workflow has finished, check the campaign status. All the certification tasks should be in the state *FINISHED* except for the *FAILED* one and the certification campaign should be in the state *Campaign finished successfully (SUCCEEDED)*.
 +
-image:/502005954/502399127.gif?width=290[attachments/502005954/502399127,width=290]
+image:/502005954/502399127.gif[attachments/502005954/502399127,width=290]
 * In the *Provisioning* view group, select the Certification Campaigns view and then select the campaign *Tutorial* *User* *Certification*. +
 The *End* *Date* is set to the current date. +
 Because we did not explicitly set the *Status* *Expiration* *Date* field during the campaign, the value was set by the Certification Campaign controller as *End Date* plus 30 days. After the campaign status expires, the campaign will be automatically moved to the *Campaign is marked for deletion (DELETED)* state and deleted later on by the Cleanup Objects workflow.
@@ -3218,7 +3218,7 @@ To create a trainee for a department:
 
 In DirX Identity Manager, verify that the functional user *Trainee for the Human Resources Department* is created in the *Human Resources* folder:
 
-image:/502005954/501940381.gif?width=329[attachments/502005954/501940381,width=329]
+image:/502005954/501940381.gif[attachments/502005954/501940381,width=329]
 
 [[Tutorials-UsingRiskManagement]]
 === Using Risk Management

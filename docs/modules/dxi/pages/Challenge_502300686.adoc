@@ -178,7 +178,7 @@ Here are some real-life user and access management scenarios that illustrate how
 
 This example shows how the IAM system works when a new employee is hired, as illustrated in the following figure.
 
-image:/502300686/502169645.png?width=582[image-20240702-100120.png,width=582]
+image:/502300686/502169645.png[image-20240702-100120.png,width=582]
 
 As shown in the figure:
 
@@ -213,7 +213,7 @@ The Marketing Portal is made available to the employee, and the Sales Portal is 
 
 This example illustrates what happens in the IAM system when a password that can be used for several applications is changed.
 
-image:/502300686/502136899.png?width=633[image-20240702-100620.png,width=633]
+image:/502300686/502136899.png[image-20240702-100620.png,width=633]
 
 As shown in the figure:
 
@@ -242,7 +242,7 @@ As shown in the figure:
 
 In this example, an outside consultant who works for the Marketing department needs access to the Marketing portal and requests that he be registered as a new Marketing user via the Internet.
 
-image:/502300686/502300753.png?width=628[image-20240702-100829.png,width=628]
+image:/502300686/502300753.png[image-20240702-100829.png,width=628]
 
 As shown in the figure:
 
@@ -276,7 +276,7 @@ As shown in the figure:
 
 Atos’ DirX suite of highly scalable and automated IAM solutions allow customers to choose from on-premise, managed and cloud-based delivery models and to benefit from enhanced regulatory compliance and audit capabilities, greater security, higher efficiency and reduced overall costs. The DirX portfolio ranges from identity management and access governance, identity analytics and intelligence to Web access management and single sign-on, authorization, identity federation, and directory services. Analysts recognize Atos as a world leader in role management and SAP integration.
 
-image:/502300686/501940256.png?width=760[image-20240702-101018.png,width=760]
+image:/502300686/501940256.png[image-20240702-101018.png,width=760]
 
 With the DirX product family an integrated product suite for identity and access management solutions is provided, which consists of
 
