@@ -1,5 +1,5 @@
 .Overview
-* xref:ROOT:pages:index.adoc[Start]
+* xref:ROOT:index.adoc[Start]
 
 .xref:dxi:index.adoc[DirX Identity]
 * xref:DirX-Identity-V8.10-SP2_497680389.adoc[DirX Identity V8.10 SP2]
