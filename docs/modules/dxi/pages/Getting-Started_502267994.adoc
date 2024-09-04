@@ -654,7 +654,7 @@ Recall that DirX Identity automatically creates an approval workflow to handle t
 * In *Provisioning* -> *Workflows* click *Monitor* -> *My-Company* -> *Approval* -> *4-Eye* *Approval*. You will see a folder with today's date. This folder contains the created workflow. Open it.
 * Click *Teacher* *Mark* -> *Trainer*. The *General* tab displays the workflow's structure.
 +
-image:/502267994/501284975.gif?width=525[attachments/502267994/501284975,width=525]
+image:/502267994/501284975.gif[attachments/502267994/501284975,width=525]
 * In the structure view, you see two parallel steps: Approval by User Manager and Approval by Privilege Manager. In the My-Company sample domain, both a user's manager and the manager of the privilege must approve a role assignment. Right-click *Approval* *by* *User* *Manager*, and then select *Open*.
 * Click the *Status* *Information* tab. In *Participants*, you see the name *Bellanger* *Lionel*. Mr. Bellanger is Mark Teacher's manager, and so he must approve the role assignment.
 * Click *Close*. Manager returns you to the workflow structure view.
@@ -1087,7 +1087,7 @@ To create the NewCompany scenario from the My-Company Main scenario:
 * Right-click the *My-Company* folder in the middle pane, and then select *New* -> *Scenario*. Enter *NewCompany* into *Name*, enter *Additional* *scenario* *for* *My-Company* in *Description*, check *Use Grid* and enter *10* into *Grid-X* and *Grid-Y*. Click *OK*.
 * We forgot to set the background image correctly. Select *NewCompany* in the middle pane and right-click in an empty area of the right pane, and then select *Properties*. The *Work area properties* dialog appears.
 +
-image:/502267994/502071390.gif?width=290[attachments/502267994/502071390,width=290]
+image:/502267994/502071390.gif[attachments/502267994/502071390,width=290]
 * In the Work area properties dialog, open the file browser and select a picture file to use as the scenario map background (any large picture in JPEG or GIF format is sufficient). This action loads the picture as the background image. You can for example use some of the sample picture files from the _install_path_\*GUI\images* folder.
 * Click *OK* to close the Work area properties dialog.
 
@@ -1530,7 +1530,7 @@ Now click one of the other tabs to display the files for this specific workflow 
 * Select one of the list entries and then click image:/502267994/502071386.gif[attachments/502267994/502071386] to view the content of each file. Note that you can select the editor with which you view the file with the *file.editor* property in the *dxi.cfg* file. See "Customizing DirX Identity Manager" in the _DirX Identity Connectivity Administration Guide_ for details.
 * In the *Input/Output* tab, click the entry *data.txt* in *Input* and then click image:/502267994/502268007.gif[attachments/502267994/502268007] (if you leave the cursor over this button, the help pop-up text *Displays the file content* is displayed for a few seconds). This action displays the TXT file content that was imported into the directory. Close the editor window.
 +
-image:/502267994/501973145.gif?width=447[attachments/502267994/501973145,width=447]
+image:/502267994/501973145.gif[attachments/502267994/501973145,width=447]
 
 [[GettingStarted-ViewingTraceInformation]]
 ====== Viewing Trace Information
