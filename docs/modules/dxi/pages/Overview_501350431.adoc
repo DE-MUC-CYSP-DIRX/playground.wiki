@@ -140,7 +140,7 @@ DirX Identity allows requesters and approvers to sign their requests and approva
 
 DirX Identity provides template request workflows. Customers can make copies of these templates and then use DirX Identity's graphical workflow editor to tailor them to their requirements. The following figure illustrates the "create user" request workflow template.
 
-image:/501350431/502398983.gif?width=478[attachments/501350431/502398983,width=478]
+image:/501350431/502398983.gif[attachments/501350431/502398983,width=478]
 
 The management of request workflows is protected by access policies and comprises start, stop, suspend and resume operations as well as a "change participant" feature to react to real-life situations in which approvers are temporarily unavailable (or permanently unavailable because they have left the company) or are incorrectly assigned to the approval task at hand. Users can approve with DirX Identity's Business User Interface or with DirX Identity’s Web Center interface.
 

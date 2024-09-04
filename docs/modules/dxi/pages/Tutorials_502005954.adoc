@@ -581,7 +581,7 @@ You can see that a lot of events occur even when we have only integrated our age
 
 This part of the tutorial demonstrates how to integrate the sample connectivity scenario to the "central edit" level. The following figure highlights the objects that are necessary for the sample connectivity scenario to take it from the "simple execution" level to the "central edit" level.
 
-image:/502005954/502235327.gif?width=571[attachments/502005954/502235327,width=571]
+image:/502005954/502235327.gif=571[attachments/502005954/502235327,width=571]
 
 To integrate our sample connectivity scenario to "central edit", we'll perform the following tasks:
 
@@ -1697,7 +1697,7 @@ Because the campaign start date is set in the past, the campaign is ready to sta
 
 After the Certification Campaign Controller workflow starts the campaign, the folder for the certification campaign has the following structure:
 
-image:/502005954/501907609.gif?width=224[attachments/502005954/501907609,width=224]
+image:/502005954/501907609.gif[attachments/502005954/501907609,width=224]
 
 The workflow creates a new folder *User* *Certification* with a list of certification task entries: one for each user that matches the user filter configured in the campaign entry.
 
@@ -1744,7 +1744,7 @@ One approver is *Dalmar* *Christopher*. Log in to Web Center as *Dalmar* *Christ
 
 * Click *Tutorial* *User* *Certification*. The list of users that *Dalmar* *Christopher* needs to certify is displayed.
 +
-image:/502005954/501645459.gif?width=525[attachments/502005954/501645459,width=525]
+image:/502005954/501645459.gif[attachments/502005954/501645459,width=525]
 
 *Dalmar* *Christopher* has two certification tasks: one for user *Abele* *Marc* and one for *Tinker* *Boris*.
 
@@ -1761,7 +1761,7 @@ Now log out from Web Center and then log in as *Hungs* *Olivier* with the defaul
 * Ignore all the privileges for *Dalmar* *Christopher* and leave them uncertified.
 * For *Bellosa* *Marco*, reject the *Test* *Tasks* privilege and then click *Save* *changes* *and* *finish* *certification*.
 +
-image:/502005954/501285073.gif?width=476[attachments/502005954/501285073,width=476]
+image:/502005954/501285073.gif[attachments/502005954/501285073,width=476]
 
 In DirX Identity Manager, check the campaign *Tutorial* *User* *Certification*:
 
@@ -1784,7 +1784,7 @@ One approver is Dalmar Christopher. Log in to the Business User Interface as *Da
 image:/502005954/501285077.gif[attachments/502005954/501285077,width=525]
 * Click the *Abele* *Marc* entry. The following figure shows the result:
 +
-image:/502005954/501514370.gif?width=525[attachments/502005954/501514370,width=525]
+image:/502005954/501514370.gif[attachments/502005954/501514370,width=525]
 * Check *Approve* and then *click* *Save* changes and finish certification.
 * For user *Tinker* *Boris*, apply the same actions: approve the current role as DXR Audit Administrator.
 * Check *Approve* and then click *Save* *changes* and finish certification.
@@ -1845,7 +1845,7 @@ In *Output* *file*, select a location in which to save the report.
 * Click *Run* *report*.
 * Browse to the location where the report was saved and open the generated HTML report with your favorite web browser. You will see something like this:
 +
-image:/502005954/502169797.gif?width=525[attachments/502005954/502169797,width=525]
+image:/502005954/502169797.gif[attachments/502005954/502169797,width=525]
 
 [[Tutorials-DeletingaCertificationCampaign]]
 ==== Deleting a Certification Campaign

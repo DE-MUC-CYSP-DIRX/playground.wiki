@@ -356,7 +356,7 @@ Note: entries that still contain audit trail information are not deleted until t
 
 The following figure illustrates the user states and how they function in conjunction with the user attributes described here:
 
-image:/504463382/504430636.gif?width=525[attachments/504463382/504430636,width=525]
+image:/504463382/504430636.gif[attachments/504463382/504430636,width=525]
 
 As shown in the figure, the possible transitions are as follows:
 
@@ -501,7 +501,7 @@ The following figures and tables show all account state combinations (State, TSS
 ** *Connected system account* - shows the state of the account in the connected system before the initial load / validation workflow is started or the TargetSystem -> IdentityStore part of the synchronization workflow runs.
 ** *Resulting State / TSState* - represents the State/TSState in the Identity Store after the workflow completes.
 
-image:/504463382/504758276.gif?width=447[attachments/504463382/504758276,width=447]
+image:/504463382/504758276.gif[attachments/504463382/504758276,width=447]
 
 Here is an example of how to read this diagram: the synchronization workflow reads all objects that are in state ENABLED and TSState NONE and then creates the corresponding accounts in the connected system. After successful creation, the TSState in the Identity Store is set to ENABLED, shown in the figure with the path ENABLED / NONE -> Account enabled -> ENABLED / ENABLED.
 
@@ -542,7 +542,7 @@ The following table describes these transitions (the account in the Identity Sto
 |9 |IMPORTED DELETED |does not exist |(does not exist) |A consistency rule will delete the account after all audit trails are removed.
 |===
 
-image:/504463382/504725512.gif?width=447[attachments/504463382/504725512,width=447]
+image:/504463382/504725512.gif[attachments/504463382/504725512,width=447]
 
 The following table describes these transitions (the account in the Identity Store is DISABLED):
 
@@ -624,7 +624,7 @@ The following group attributes are related to these states (the LDAP attribute i
 
 The following figure illustrates the group states and how they function in conjunction with the group attributes just described:
 
-image:/504463382/504692756.gif?width=368[attachments/504463382/504692756,width=368]
+image:/504463382/504692756.gif[attachments/504463382/504692756,width=368]
 
 As shown in the figure, the possible transitions are as follows:
 
@@ -668,7 +668,7 @@ The following table describes these transitions (the group in the Identity Store
 |7 |ENABLEDDELETED |does not exist |ENABLED DELETED |The group is deleted in the connected system. The initial load / validation target system workflows verify this situation but do not change anything.The synchronization workflow will never recreate this group. Instead, the administrator must delete this group in DirX Identity (either manually or by policies). A subsequent privilege resolution will create a new group.
 |===
 
-image:/504463382/504791049.gif?width=447[attachments/504463382/504791049,width=447]
+image:/504463382/504791049.gif[attachments/504463382/504791049,width=447]
 
 The following table describes these transitions (the group in the Identity Store is DELETED):
 
@@ -724,7 +724,7 @@ The provisioning workflows, in cooperation with the resolution services, control
 
 The next figure shows the possible states of memberships and the possible transitions that can occur during the import operation at the Identity Store.
 
-image:/504463382/504692748.gif?width=525[attachments/504463382/504692748,width=525]
+image:/504463382/504692748.gif[attachments/504463382/504692748,width=525]
 
 Here is an example of how to read this diagram: the synchronization workflow reads all memberships that are in state ADD and adds these memberships in the connected system. After a successful add operation (the assignment now exists), the state is set to ENABLED. This is shown in the figure with the path ADD -> Assignment exists -> ENABLED.
 
@@ -800,7 +800,7 @@ As shown in the figure:
 
 The account lifecycle and the user lifecycle are closely related, as shown in the following figure:
 
-image:/504463382/504234035.gif?width=620[attachments/504463382/504234035,width=620]
+image:/504463382/504234035.gif[attachments/504463382/504234035,width=620]
 
 Until the user reaches the TBDEL status, the user is in status ENABLED. All associated accounts are in status ENABLED in the target systems of the Identity Store. The TS status in the target systems is also in ENABLED status. All related accounts in the connected system are also in ENABLED status.
 

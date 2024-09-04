@@ -79,7 +79,7 @@ If you intend to use roles, you must take into account additional issues:
 To automate your provisioning environment as far as possible and in a consistent way, think about the necessary policies.
 
 [[PlanningChecklist-DefiningAccessPolicies]]
-===== Defining Access Policies
+==== Defining Access Policies
 
 * Which access policies are necessary for read and modify access rights?
 * Should the read / modify policies be applied on attribute level?
@@ -92,24 +92,24 @@ To automate your provisioning environment as far as possible and in a consistent
 * Do you intend to use menu policies?
 
 [[PlanningChecklist-DefiningAttributePolicies]]
-===== Defining Attribute Policies
+==== Defining Attribute Policies
 
 * Which attributes to protect against not approved changes?
 
 [[PlanningChecklist-DefiningEventPolicies]]
-===== Defining Event Policies
+==== Defining Event Policies
 
 * Are there objects where changes shall result in event notification?
 * Which event-based workflows are necessary to process these change events?
 
 [[PlanningChecklist-DefiningDeletePolicies]]
-===== Defining Delete Policies
+==== Defining Delete Policies
 
 * Are there objects where deletions shall result in event notification?
 * Which event-based workflows are necessary to process these deletion events?
 
 [[PlanningChecklist-DefiningProvisioningRules:]]
-===== Defining Provisioning Rules:
+==== Defining Provisioning Rules:
 
 * Which groups should be assigned directly to users?
 
@@ -119,20 +119,20 @@ If you intend to use roles you must take into account additional issues:
 * How should roles be assigned to users?
 
 [[PlanningChecklist-DefiningConsistencyRules:]]
-===== Defining Consistency Rules:
+==== Defining Consistency Rules:
 
 * Can you use any of the delivered default policies in your environment?
 * Do you need any other rules to maintain or document your environment?
 
 [[PlanningChecklist-DefiningValidationRules:]]
-===== Defining Validation Rules:
+==== Defining Validation Rules:
 
 * How should groups and accounts be cleansed after initial load from the target systems?
 * Which rules are necessary after validation with target systems?
 * Do you need any other purify rules to keep your provisioning environment up to date and correct?
 
 [[PlanningChecklist-DefiningPasswordPolicies]]
-===== Defining Password Policies
+==== Defining Password Policies
 
 * Which types of password policies are necessary (for administrators, users, services)?
 * Must your password policies be compliant with the Microsoft Windows password policies?
