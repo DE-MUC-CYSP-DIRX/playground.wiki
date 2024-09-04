@@ -1,0 +1,28 @@
+site:
+  title: DirX Docs Test with Antora
+  start_page: dirx-antora-test:dxi:index.adoc
+content:
+  sources:
+    - url: https://github.com/DE-MUC-CYSP-DIRX/playground.wiki.git
+      start_paths: docs
+ui:
+  bundle:
+    url: https://gitlab.com/antora/antora-ui-default/-/jobs/artifacts/HEAD/raw/build/ui-bundle.zip?job=bundle-stable
+    snapshot: true
+  supplemental_files:
+    - path: ui.yml
+      contents: |
+        static_files:
+        - .nojekyll
+    - path: .nojekyll
+output:
+  clean: true
+  dir: ./public
+  destinations:
+    - provider: archive
+      path: ./public/blue.zip
+runtime:
+  fetch: true
+  log:
+    level: all
+    format: pretty
