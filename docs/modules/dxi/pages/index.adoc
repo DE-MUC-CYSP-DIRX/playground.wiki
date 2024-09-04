@@ -15,9 +15,9 @@
 === Available Pages:
 
 * link:DirX-Identity-V8.10-SP2_497680389[DirX Identity V8.10 SP2]
-** link:Documentation_501940226[Documentation]
-*** link:Introduction_501022729[Introduction]
-**** link:Challenge_502300686[Challenge]
+** link:Documentation_501940226.adoc[Documentation]
+*** link:Introduction_501022729.html[Introduction]
+**** xref:Challenge_502300686.adoc[Challenge]
 **** link:Overview_501350431[Overview]
 **** link:Glossary_501678118[Glossary]
 *** link:Tutorial_501842013[Tutorial]
