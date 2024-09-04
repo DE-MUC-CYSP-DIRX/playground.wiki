@@ -196,7 +196,7 @@ The employee now has the access rights defined in the roles assigned to him and 
 
 In this scenario, an employee is switching from the Sales department to the Marketing department effective February 1st. He is currently authorized to perform sales activities in the sales portal, but will need to use the marketing portal as of February 1st. The following figure illustrates how the IAM system handles the access rights changes required.
 
-image:/502300686/501252132.png?width=646[image-20240702-100451.png,width=646]
+image:/502300686/501252132.png[image-20240702-100451.png,width=646]
 
 As shown in the figure:
 
@@ -227,7 +227,7 @@ As shown in the figure:
 
 In this example, a sales employee needs access to an analyst report, and this access must be approved. The following figure illustrates how the IAM system handles this case using a request workflow.
 
-image:/502300686/502202405.png?width=585[image-20240702-100701.png,width=585]
+image:/502300686/502202405.png[image-20240702-100701.png,width=585]
 
 As shown in the figure:
 
@@ -261,7 +261,7 @@ The consultant can now access the requested resources defined in the roles assig
 
 In this example, compliance requirements dictate that privilege assignments to users in the Finance department must be certified by the users' managers.
 
-image:/502300686/502169651.png?width=580[image-20240702-100927.png,width=580]
+image:/502300686/502169651.png[image-20240702-100927.png,width=580]
 
 As shown in the figure:
 
@@ -296,7 +296,7 @@ DirX Access protects access to resources by providing central security services 
 * Intelligence Process +
 DirX Audit delivers analytical insight and transparency in the identity and access management processes.
 
-image:/502300686/501547098.png?width=617[image-20240702-101551.png,width=617]
+image:/502300686/501547098.png[image-20240702-101551.png,width=617]
 
 The rest of this document describes DirX Identity features, functions, and components. See the user documentation for DirX Audit, DirX Directory and DirX Access for detailed information about these products.
 

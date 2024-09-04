@@ -581,7 +581,7 @@ You can see that a lot of events occur even when we have only integrated our age
 
 This part of the tutorial demonstrates how to integrate the sample connectivity scenario to the "central edit" level. The following figure highlights the objects that are necessary for the sample connectivity scenario to take it from the "simple execution" level to the "central edit" level.
 
-image:/502005954/502235327.gif=571[attachments/502005954/502235327,width=571]
+image:/502005954/502235327.gif[attachments/502005954/502235327,width=571]
 
 To integrate our sample connectivity scenario to "central edit", we'll perform the following tasks:
 
