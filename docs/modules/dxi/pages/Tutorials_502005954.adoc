@@ -1,7 +1,7 @@
-. link:index.html[DirX Identity Knowledge Base]
-. link:DirX-Identity-V8.10-SP2_497680389.html[DirX Identity V8.10 SP2]
-. link:Documentation_501940226.html[Documentation]
-. link:Tutorial_501842013.html[Tutorial]
+. link:../index[DirX Identity Knowledge Base]
+. link:DirX-Identity-V8.10-SP2_497680389[DirX Identity V8.10 SP2]
+. link:Documentation_501940226[Documentation]
+. link:Tutorial_501842013[Tutorial]
 
 [[title-heading]]
 == [#title-text]# DirX Identity Knowledge Base : Tutorials #
@@ -189,7 +189,7 @@ The topics presented in this section describe how to use the agent integration f
 
 DirX Identity's agent integration framework allows for different levels of integration, as shown in the following figure.
 
-image:attachments/502005954/501350590.jpeg?width=533[attachments/502005954/501350590,width=533]
+image:/502005954/501350590.jpeg?width=533[attachments/502005954/501350590,width=533]
 
 The next sections summarize the tasks involved in each integration level and the time it takes to complete the integration. Note that all of these integration tasks assume that your existing connectivity scenario is operating properly and works correctly prior to its integration into DirX Identity. The level of effort that is required to write special scripts for the specific customer connectivity environment is not included in the time estimates provided here.
 
@@ -278,7 +278,7 @@ The *-t* parameter is optional and creates a trace file if present.
 
 Now let's begin to set up the sample connectivity scenario in the DirX Identity Connectivity configuration. We won't perform the entire task in one big step. Instead we'll go through several phases, test, and then go on to the next phase. This process reduces complexity and illustrates each integration level that DirX Identity provides. First, we'll identify and order the tasks to be performed in each phase before we start to enter any data into the Connectivity configuration. Please note that the guidelines given here do not represent the only way to perform the sequence of tasks, but they are straightforward.
 
-[[Tutorials-PlanningforSimpleExecution(Level1)]]
+[[Tutorials-PlanningforSimpleExecution_Level1]]
 ====== Planning for Simple Execution (Level 1)
 
 To achieve this level of integration, we set up the new agent, the connected directory and a sample import workflow with a job that calls the new agent in the Connectivity configuration. The sample workflow imports from the identity store to the *MyDatabase* connected directory in full mode and contains two steps:
@@ -336,7 +336,7 @@ You primarily use DirX Identity Manager's Expert View to enter Connectivity conf
 
 do not forget to put as much descriptive information as possible into the configuration objects, because documentation is important in a complex environment. Use the description field in each object for this purpose.
 
-[[Tutorials-IntegratingtoSimpleExecution(Level1)]]
+[[Tutorials-IntegratingtoSimpleExecution_Level1]]
 ===== Integrating to Simple Execution (Level 1)
 
 This part of the tutorial explains how to integrate the sample connectivity scenario to the "simple execution" level. In this exercise, we'll perform the following tasks:
@@ -419,11 +419,11 @@ Seven large objects together with a lot of detailed information have been copied
 First, let's use the workflow structure view to modify the created workflow:
 
 * Click *Edit*. Please note that it is a good idea to click all table cells at the very beginning because otherwise you may perform one of the button operations immediately (you can undo this mistake by clicking *Reset* and then *Edit* again).
-* Click the activity *Ident2ODBC_metaCP* and then click image:attachments/502005954/501088454.gif[attachments/502005954/501088454]. The activity object opens. Change the name to *MyMetaCP* and click *OK*.
-* Click the activity *Ident2ODBC_ODBCImport* and then click image:attachments/502005954/501350586.gif[attachments/502005954/501350586]. The activity object opens. Change the name to *MyAgentActivity* and click *OK*.
-* Click the job *Ident2ODBC_metaCP* and then click image:attachments/502005954/502235323.gif[attachments/502005954/502235323]. The job object opens. Change the name to *MyMetaCP*.
+* Click the activity *Ident2ODBC_metaCP* and then click image:/502005954/501088454.gif[attachments/502005954/501088454]. The activity object opens. Change the name to *MyMetaCP* and click *OK*.
+* Click the activity *Ident2ODBC_ODBCImport* and then click image:/502005954/501350586.gif[attachments/502005954/501350586]. The activity object opens. Change the name to *MyAgentActivity* and click *OK*.
+* Click the job *Ident2ODBC_metaCP* and then click image:/502005954/502235323.gif[attachments/502005954/502235323]. The job object opens. Change the name to *MyMetaCP*.
 * Click the *Operation* tab and uncheck *Delta synchronization*. (For easier testing it makes sense to switch off this feature.) Click *OK*.
-* Click the *Ident2ODBC* channel and then click image:attachments/502005954/501842209.gif[attachments/502005954/501842209]. The channel object opens. Change the name from *Ident2ODBC* to *MyWorkflow* and click *OK*. We set the names of channels at a connected directory to the workflow name to help us understand better where a specific channel is used when we look at the channel folder of a connected directory.
+* Click the *Ident2ODBC* channel and then click image:/502005954/501842209.gif[attachments/502005954/501842209]. The channel object opens. Change the name from *Ident2ODBC* to *MyWorkflow* and click *OK*. We set the names of channels at a connected directory to the workflow name to help us understand better where a specific channel is used when we look at the channel folder of a connected directory.
 * Click the *OutData* channel and open it. Select the *Entry Handling* tab. Set *Add Entries* to *ADD* otherwise the job will not create any entries in the intermediate file. Click *OK*.
 * Click *Save* to exit the edit mode.
 * It is not necessary and does not make sense to edit the second job Ident2ODBC_ODBCImport and the connected directory ODBC because we will replace this job with a job that runs our agent and the ODBC connected directory with our new MyDatabase.
@@ -456,8 +456,8 @@ MyAgent is the new agent that we must set up:
 
 You have now created the new agent with the agent type *MyAgentType* that can handle the connected directory type *MyDirType*.
 
-* In *Configuration* -> *DirX Identity Servers* -> *C Servers*, open the object with the name of your computer and link the new agent object to it: click the *Agents* tab, click *Edit*, in the Agents box, click image:attachments/502005954/502169793.gif[attachments/502005954/502169793], then select *MyAgent* from the object browser.
-* In the Versions box, click image:attachments/502005954/501383299.gif[attachments/502005954/501383299] and enter *MyAgent 1.0* into the text field that appears at the bottom of the list.
+* In *Configuration* -> *DirX Identity Servers* -> *C Servers*, open the object with the name of your computer and link the new agent object to it: click the *Agents* tab, click *Edit*, in the Agents box, click image:/502005954/502169793.gif[attachments/502005954/502169793], then select *MyAgent* from the object browser.
+* In the Versions box, click image:/502005954/501383299.gif[attachments/502005954/501383299] and enter *MyAgent 1.0* into the text field that appears at the bottom of the list.
 * Click *Save* to store the object.
 
 This step indicates that this agent can be run on this DirX Identity server and which version is installed. The DirX Identity installation procedure performs this step automatically for all DirX Identity agents. You must perform this step by hand for any other agents.
@@ -522,11 +522,11 @@ Now we can use the workflow structure view to complete our configuration:
 
 * In *Connectivity* -> *Global* *View*, select the workflow line in the scenario *MyScenario* and open the structure view for *MyWorkflow*.
 * You can see that the second activity *MyAgentActivity* does not refer to the correct job, channel and connected directory.
-* Click *Edit* and select the job. Click image:attachments/502005954/501645455.gif[attachments/502005954/501645455] to open the object browser and select *MyJob* from the folder *MyScenario* -> *Source Schedule*-> *MyAgent* in the folder *Jobs*. Click *OK*. The link is shown in the structure view but the channel and connected directory objects are no longer displayed.
+* Click *Edit* and select the job. Click image:/502005954/501645455.gif[attachments/502005954/501645455] to open the object browser and select *MyJob* from the folder *MyScenario* -> *Source Schedule*-> *MyAgent* in the folder *Jobs*. Click *OK*. The link is shown in the structure view but the channel and connected directory objects are no longer displayed.
 * Open *MyJob*, select the *Input/Output Channels* tab and create a new line in the *Input Channel* field.
-* Click image:attachments/502005954/501612703.gif[attachments/502005954/501612703] to open the object browser and select the *InData* channel from the *Jobs* -> *Source* *Scheduled* -> *My* *Agent* -> *MyMetaCP* -> *Data* -> *Channels* folder. Click *OK*.
+* Click image:/502005954/501612703.gif[attachments/502005954/501612703] to open the object browser and select the *InData* channel from the *Jobs* -> *Source* *Scheduled* -> *My* *Agent* -> *MyMetaCP* -> *Data* -> *Channels* folder. Click *OK*.
 * Create a new line in the *Output Channel* field.
-* Click image:attachments/502005954/502366345.gif[attachments/502005954/502366345] to open the object browser and select the *MyChannel* channel from the *Connected Directories* -> *MyScenario* -> *MyDatabase* -> *Channels* folder. Click *OK*.
+* Click image:/502005954/502366345.gif[attachments/502005954/502366345] to open the object browser and select the *MyChannel* channel from the *Connected Directories* -> *MyScenario* -> *MyDatabase* -> *Channels* folder. Click *OK*.
 * Click *OK* to store the job object.
 
 Now you can see the complete structure of your workflow. Click *Save* to store it.
@@ -534,7 +534,7 @@ Now you can see the complete structure of your workflow. Click *Save* to store i
 Our scenario does not yet contain our *MyDatabase* connected directory and our workflow line still connects *MyIdentityStore* and *HR-ODBC*. Let's change it:
 
 * In *Connectivity* -> *Expert* *View*, select the workflow *MyWorkflow* again. Click *Edit*.
-* Click image:attachments/502005954/501547221.gif[attachments/502005954/501547221] to the right of the *Endpoints* field. This action forces DirX Identity to calculate the endpoints to determine which workflows fit between two connected directories. The value should now be set to *LDAP-MyDirType*.
+* Click image:/502005954/501547221.gif[attachments/502005954/501547221] to the right of the *Endpoints* field. This action forces DirX Identity to calculate the endpoints to determine which workflows fit between two connected directories. The value should now be set to *LDAP-MyDirType*.
 * In *Connectivity* -> *Global* *View*, select *MyScenario* again.
 * Create a new connected directory icon (perform *New Connected Directory*).
 * Assign *MyDatabase* to it.
@@ -576,12 +576,12 @@ In our case, there is a message in the *MyAgentActivity* status entry. It gives 
 
 You can see that a lot of events occur even when we have only integrated our agent at level 1. Let's now go on to integration level 2.
 
-[[Tutorials-IntegratingtoCentralEdit(Level2)]]
+[[Tutorials-IntegratingtoCentralEdit_Level2]]
 ===== Integrating to Central Edit (Level 2)
 
 This part of the tutorial demonstrates how to integrate the sample connectivity scenario to the "central edit" level. The following figure highlights the objects that are necessary for the sample connectivity scenario to take it from the "simple execution" level to the "central edit" level.
 
-image:attachments/502005954/502235327.gif?width=571[attachments/502005954/502235327,width=571]
+image:/502005954/502235327.gif?width=571[attachments/502005954/502235327,width=571]
 
 To integrate our sample connectivity scenario to "central edit", we'll perform the following tasks:
 
@@ -603,7 +603,7 @@ To register and import the INI file for *MyJob*:
 * Click *OK* to save the new INI file object. .
 * Now the INI file is located under the *MyJob* object, but it's not yet linked to it correctly. To link it to the job object:
 * Click the *MyJob* object again. Select the *Input/Output Channels* tab and click *Edit*.
-* Click image:attachments/502005954/502300880.gif[attachments/502005954/502300880] to the right of the *Inifile* field.
+* Click image:/502005954/502300880.gif[attachments/502005954/502300880] to the right of the *Inifile* field.
 * A dialog opens that allows you to navigate through the DirX Identity Connectivity configuration data to the required object to be linked (the current location should be the job object). Open it, click the INI file object that you previously created, and then click *OK*.
 * Click *Save* to store the object.
 
@@ -668,14 +668,14 @@ Run the modified workflow again and look at the result in the Monitor View. Noth
 * Click the *MyAgentActivity* status entry and select the *Files* tab.
 * You can see that there are new entries for the trace file (open it) and the INI file (open it to see that your name is present). This shows that you no longer need to know where your files reside.
 
-[[Tutorials-IntegratingtoDetailedCustomization(Level3)]]
+[[Tutorials-IntegratingtoDetailedCustomization_Level3]]
 ===== Integrating to Detailed Customization (Level 3)
 
 Recall that when we set up the central configuration object, we defined a new agent type and a new connected directory type. Now we can use these definitions and define extensions for them at the DirX Identity Manager user interface level. We will only perform this task for the agent type object by defining an XML description for jobs that are based on agents of this type. This way, we can extend the generic job object by defining additional properties in existing tabs or completely new properties for this type of job object. We can also remove properties or complete tabs from this object. See section "Customizing Connectivity Objects" in the _DirX Identity Customization Guide_ for details about the possibilities.
 
 Next, we will use these new properties at the user interface level to provide for easy editing. But at the moment there is no mechanism that manages the proper setting of the corresponding attributes in the INI file. To solve this problem, you can use references to connect the definition in the INI file with the property at the user interface level. At runtime, the C++-based DirX Identity Server takes care of the correct substitution of the corresponding values before it starts the agent. The agent is unaware that the INI file is generated each time directly before each execution. Performing this task guarantees consistency between properties at the user interface level and information in configuration files. See section "Customizing Object References" in the _DirX Identity Customization Guide_ for further details. The following figure highlights the objects that are necessary for the sample connectivity scenario to take it from the "central edit" level to the "detailed customization" level.
 
-image:attachments/502005954/502431893.gif?width=552[attachments/502005954/502431893,width=552]
+image:/502005954/502431893.gif?width=552[attachments/502005954/502431893,width=552]
 
 To integrate our sample connectivity scenario to "detailed customization", we'll perform the following tasks:
 
@@ -876,7 +876,7 @@ The next task is to define a wizard for the workflow *MyWorkflow*. The best way 
 * *Save* the object.
 * We have created the wizard but it is not yet referenced from our workflow. These steps set the reference:
 * Select *MyWorkflow* and click *Edit*.
-* Click image:attachments/502005954/501088458.gif[attachments/502005954/501088458] to select the *wf-LDAP-MyDirType.xml* wizard.
+* Click image:/502005954/501088458.gif[attachments/502005954/501088458] to select the *wf-LDAP-MyDirType.xml* wizard.
 
 Now you can test the wizard.
 
@@ -920,7 +920,7 @@ You can distribute your scenario by exporting it to an LDIF file. There are diff
 * Click *Collections*.
 * Select *New* -> *Collection* (you could first create a folder for your collections).
 * Enter *MyScenario Collection* into *Name* and enter a *Description*.
-* Click image:attachments/502005954/500990071.gif[attachments/502005954/500990071] to the right of *Path*. Select a location at which to store the LDIF file and set the name for the file.
+* Click image:/502005954/500990071.gif[attachments/502005954/500990071] to the right of *Path*. Select a location at which to store the LDIF file and set the name for the file.
 * *Save* the new object.
 
 Now you can define the collection in detail:
@@ -958,7 +958,7 @@ Before we start to maintain the privilege structure, we'll tour My-Company's *Pr
 
 * Click *Provisioning* -> *Privileges*. You'll see folders for *Roles*, *Permissions* and *Groups*.
 
-[[Tutorials-CheckingMy-Company'sDepartment-SpecificRoles]]
+[[Tutorials-CheckingMy-CompanysDepartment-SpecificRoles]]
 ===== Checking My-Company's Department-Specific Roles
 
 First, we'll look at My-Company's Department-Specific role structure and compare it with the roles assigned to a Professional Services user:
@@ -972,16 +972,16 @@ First, we'll look at My-Company's Department-Specific role structure and compare
 * Click *Cancel* and then *Reset*.
 * Click the *Assigned Groups* tab. You can see the *FS Sales* group, which is strange because the error message told you that there is no matching group.
 
-[[Tutorials-CheckingMy-Company'sGroupFileSharePermission]]
+[[Tutorials-CheckingMy-CompanysGroupFileSharePermission]]
 ===== Checking My-Company's Group File Share Permission
 
 Now we'll take a look at the Group File Share permission and the roles and groups assigned to it to find the reason for that error message:
 
 * Click *Provisioning* -> *Privileges* and open *Permissions* -> *Corporate Permissions* -> *General*. Click *Group File Share* and then click the *Roles* tab. You can see that the role Internal Employee uses this permission.
 * Now click the *Match Rules* tab. You can see that the ou and c attributes are used to resolve this permission. For Jean-Marc, the values are *ou=PS* and *c=ES*.
-* Click the *Assigned Groups* tab. You can see two FS Sales groups. Click image:attachments/502005954/501481666.gif[attachments/502005954/501481666] at the end of the row to check these two groups. The first one matches c=US and OU=SA. The second one matches c=DE, ES, FR, GB, IT and OU=SA. This explains the error message. There is no matching group for ou=PS (you can check the other groups as well to verify this). But where does the FS Sales group come from?
+* Click the *Assigned Groups* tab. You can see two FS Sales groups. Click image:/502005954/501481666.gif[attachments/502005954/501481666] at the end of the row to check these two groups. The first one matches c=US and OU=SA. The second one matches c=DE, ES, FR, GB, IT and OU=SA. This explains the error message. There is no matching group for ou=PS (you can check the other groups as well to verify this). But where does the FS Sales group come from?
 
-[[Tutorials-CheckingMy-Company'sSalesTasksPermission]]
+[[Tutorials-CheckingMy-CompanysSalesTasksPermission]]
 ===== Checking My-Company's Sales Tasks Permission
 
 To find where the FS-Sales group comes from, let's take a look at My-Company's Sales Tasks permission structure:
@@ -1055,7 +1055,7 @@ Next, we'll add the new file share groups to the Group File Share permission:
 * Open *Permissions* -> *Corporate Permissions* -> *General*.
 * Click *Group File Share* and then the *Assigned Groups* tab.
 * Click *Edit*.
-* Select *Name* in *Search for* and enter *fs* into the value field. Click image:attachments/502005954/501579961.gif[attachments/502005954/501579961]. Four groups are displayed in the upper pane. Select both *FS Professional Services groups* and then click image:attachments/502005954/501121252.gif[attachments/502005954/501121252] to move them to the lower pane.
+* Select *Name* in *Search for* and enter *fs* into the value field. Click image:/502005954/501579961.gif[attachments/502005954/501579961]. Four groups are displayed in the upper pane. Select both *FS Professional Services groups* and then click image:/502005954/501121252.gif[attachments/502005954/501121252] to move them to the lower pane.
 * Click *Save*. DirX Identity processes the change. All users that have this permission assigned are resolved anew.
 * Check Fani Shelby from the Sales department again to see that no new group has been added during the resolution. Check Auffret Jean**-**Marc from the Professional Services department to see the result. He has the new FS Professional Services group (the FS Sales group is still in the DELETE state). All the other members of this department have one of the two groups depending on the country in which they reside.
 
@@ -1084,7 +1084,7 @@ Next, we'll update the Sales Tasks provisioning rule to remove Professional Serv
 * Click the *Policies* view.
 * Open *Policies* -> *Rules* -> *My-Company* -> *Role based scenario* -> *Corporate* and select the *Sales Tasks*.
 * Click the *Filter* tab. This policy works for all users in the My-Company tree that are either in department Sales (SA) or Professional Services (PS). We need to change this policy.
-* Click *Edit* and open the filter editor with the image:attachments/502005954/501383303.gif[attachments/502005954/501383303] button. Click the image:attachments/502005954/501022924.gif[attachments/502005954/501022924] button at the end of the PS line, select *Delete row* and then *OK*. Change the description field (remove "and Professional Services") and then click *Save*.
+* Click *Edit* and open the filter editor with the image:/502005954/501383303.gif[attachments/502005954/501383303] button. Click the image:/502005954/501022924.gif[attachments/502005954/501022924] button at the end of the PS line, select *Delete row* and then *OK*. Change the description field (remove "and Professional Services") and then click *Save*.
 * Click *Sales Tasks* in the tree again and select *Copy Object*. A dialog opens. Change the name to *Professional Services Tasks* and click *OK*.
 * Click *Edit*, change the *Search Filter* in the *Filter* tab to *PS*, select the *Professional Services Tasks* role in the *Privileges* tab instead of the *Sales* *Tasks* role and change *Description*. Click *Save* to store the object.
 * Now both policies fit with the new privileges structure. We need to run the policy execution service.
@@ -1116,12 +1116,12 @@ To change the Professional Services Tasks permission:
 * Select the *Professional Services Tasks* permission again, click the *Assigned Groups* tab and click *Edit*. Add the *Professional* *Services* *Portal* group. Click *Save*.
 * Verify that all users of the Professional Services department now have this group.
 
-[[Tutorials-ChangingaWorkflow'sStructure]]
+[[Tutorials-ChangingaWorkflowsStructure]]
 === Changing a Workflow's Structure
 
 You can use DirX Identity Manager's Global View wizards to access most of a workflow's properties. If you need to access specific options or the workflow's configuration files, you can use the Expert View, which presents all of a workflow's objects for viewing and editing. In this section, we'll describe the elements of a workflow's structure using the NewHR2Ident workflow as an example, then we'll show how to use the Expert View's configuration objects from a workflow's structure view to make a change to this workflow.
 
-[[Tutorials-UnderstandingaWorkflow'sStructure]]
+[[Tutorials-UnderstandingaWorkflowsStructure]]
 ==== Understanding a Workflow's Structure
 
 Usually, you're only interested in the objects that belong to the workflow with which you're currently working. In this case, you can use the workflow's structure view from DirX Identity Manager's Global View to access the objects in the Manager's Expert View. To access the NewHR2Ident workflow's structure from the Global View:
@@ -1135,7 +1135,7 @@ Usually, you're only interested in the objects that belong to the workflow with 
 
 The next activity *ODBC2Ident_metaCP* reads the information from the intermediate file directory *Data* via the channel *InData* and writes it via the channel *ODBC2Ident* to the connected directory *Identity Store*.
 
-[[Tutorials-ChangingaJob'sTimeoutValue]]
+[[Tutorials-ChangingaJobsTimeoutValue]]
 ==== Changing a Job's Timeout Value
 
 As you can see, a workflow's structure view allows you to view all of the objects that belong to a workflow definition and the internal relationships between them. You can also use this view to edit all aspects of your workflow or simply view more details. In this section, we'll show you how to make a change to one of the HR2Ident workflow's job objects.
@@ -1230,7 +1230,7 @@ We can use DirX Identity Manager's *Provisioning* -> *Workflows* -> *Monitor* vi
 * Click the *Status* *Information* tab. In the Participants field, you can see the approvers. You can see Olivier Hungs and Gabriela Morton in the participant list.
 * Click *Close*.
 
-[[Tutorials-CheckingtheUser'sSoDInformation]]
+[[Tutorials-CheckingtheUsersSoDInformation]]
 ===== Checking the User's SoD Information
 
 Now let's look at Lavina Pitton's user information in DirX Identity Manager's *Provisioning* -> *Users* view:
@@ -1268,7 +1268,7 @@ First let's return to DirX Identity Manager's *Workflows* -> *Monitor* view and 
 * Click the *Status* *Information* tab. In the Status field, you can see that the approval activity was successfully accepted.
 * Click *Close*.
 
-[[Tutorials-CheckingtheEffectontheUser'sPrivileges]]
+[[Tutorials-CheckingtheEffectontheUsersPrivileges]]
 ===== Checking the Effect on the User's Privileges
 
 Next, let's go to DirX Identity Manager's Users view to look at Lavina Pitton's privileges:
@@ -1326,7 +1326,7 @@ Now we'll use DirX Identity Manager's Provisioning view to select the Trainer ro
 * In *Re-approval* *period*, enter *5* in *Day(s)*. Now all assignments of the *Trainer* role are scheduled to expire in 5 days unless they are re-approved.
 * Click *Save*.
 
-[[Tutorials-IdentifyingthePrivilege'sUsers]]
+[[Tutorials-IdentifyingthePrivilegesUsers]]
 ==== Identifying the Privilege's Users
 
 Next, we'll use Manager's *Provisioning* -> *Privileges* view to run a report on the *Trainer* role that will identify the people in My-Company who are assigned the role and thus who will be affected by the re-approval process.
@@ -1697,7 +1697,7 @@ Because the campaign start date is set in the past, the campaign is ready to sta
 
 After the Certification Campaign Controller workflow starts the campaign, the folder for the certification campaign has the following structure:
 
-image:attachments/502005954/501907609.gif?width=224[attachments/502005954/501907609,width=224]
+image:/502005954/501907609.gif?width=224[attachments/502005954/501907609,width=224]
 
 The workflow creates a new folder *User* *Certification* with a list of certification task entries: one for each user that matches the user filter configured in the campaign entry.
 
@@ -1726,7 +1726,7 @@ Because Notifications templates are available for this campaign, the following e
 
 The following figure lists these notifications for *Hungs* *Olivier*:
 
-image:attachments/502005954/501776582.gif?width=606[attachments/502005954/501776582,width=606]
+image:/502005954/501776582.gif?width=606[attachments/502005954/501776582,width=606]
 
 Because user *Hungs* *Olivier* has English as his preferred language (*Provisioning*-> *Users* -> *My*-*Company* -> *Hungs* *Olivier* -> *Communication -> Preferred* *Language*), notifications will be sent in English. For user *Dalmar* *Christopher*, the preferred language is set to German.
 
@@ -1744,13 +1744,13 @@ One approver is *Dalmar* *Christopher*. Log in to Web Center as *Dalmar* *Christ
 
 * Click *Tutorial* *User* *Certification*. The list of users that *Dalmar* *Christopher* needs to certify is displayed.
 +
-image:attachments/502005954/501645459.gif?width=525[attachments/502005954/501645459,width=525]
+image:/502005954/501645459.gif?width=525[attachments/502005954/501645459,width=525]
 
 *Dalmar* *Christopher* has two certification tasks: one for user *Abele* *Marc* and one for *Tinker* *Boris*.
 
 * Click the *Abele* *Marc* entry. The following figure shows the result:
 +
-image:attachments/502005954/501088462.gif?width=525[attachments/502005954/501088462,width=525]
+image:/502005954/501088462.gif?width=525[attachments/502005954/501088462,width=525]
 * Check *Accept* and then click *Save* *changes and finish certification*.
 * For user *Tinker* *Boris*, apply the same actions: accept the current role as *DXR* *Audit* *Administrator*.
 * Select *Accept* and then click *Save changes and finish certification*.
@@ -1761,7 +1761,7 @@ Now log out from Web Center and then log in as *Hungs* *Olivier* with the defaul
 * Ignore all the privileges for *Dalmar* *Christopher* and leave them uncertified.
 * For *Bellosa* *Marco*, reject the *Test* *Tasks* privilege and then click *Save* *changes* *and* *finish* *certification*.
 +
-image:attachments/502005954/501285073.gif?width=476[attachments/502005954/501285073,width=476]
+image:/502005954/501285073.gif?width=476[attachments/502005954/501285073,width=476]
 
 In DirX Identity Manager, check the campaign *Tutorial* *User* *Certification*:
 
@@ -1781,10 +1781,10 @@ One approver is Dalmar Christopher. Log in to the Business User Interface as *Da
 * Select *Tutorial* *User* *Certification* from the certification campaign lists. The list of users that Dalmar Christopher needs to certify is displayed.
 * Dalmar Christopher has two certification tasks: one for user *Abele* *Marc* and one for *Tinker* *Boris*.
 +
-image:attachments/502005954/501285077.gif?width=525[attachments/502005954/501285077,width=525]
+image:/502005954/501285077.gif?width=525[attachments/502005954/501285077,width=525]
 * Click the *Abele* *Marc* entry. The following figure shows the result:
 +
-image:attachments/502005954/501514370.gif?width=525[attachments/502005954/501514370,width=525]
+image:/502005954/501514370.gif?width=525[attachments/502005954/501514370,width=525]
 * Check *Approve* and then *click* *Save* changes and finish certification.
 * For user *Tinker* *Boris*, apply the same actions: approve the current role as DXR Audit Administrator.
 * Check *Approve* and then click *Save* *changes* and finish certification.
@@ -1813,7 +1813,7 @@ Now you can finish the campaign by changing the Due Date in the campaign entry (
 * Run the *CertificationCampaignController* workflow from the *Connectivity* view group. +
 After the workflow has finished, check the campaign status. All the certification tasks should be in the state *FINISHED* except for the *FAILED* one and the certification campaign should be in the state *Campaign finished successfully (SUCCEEDED)*.
 +
-image:attachments/502005954/502399127.gif?width=290[attachments/502005954/502399127,width=290]
+image:/502005954/502399127.gif?width=290[attachments/502005954/502399127,width=290]
 * In the *Provisioning* view group, select the Certification Campaigns view and then select the campaign *Tutorial* *User* *Certification*. +
 The *End* *Date* is set to the current date. +
 Because we did not explicitly set the *Status* *Expiration* *Date* field during the campaign, the value was set by the Certification Campaign controller as *End Date* plus 30 days. After the campaign status expires, the campaign will be automatically moved to the *Campaign is marked for deletion (DELETED)* state and deleted later on by the Cleanup Objects workflow.
@@ -1845,7 +1845,7 @@ In *Output* *file*, select a location in which to save the report.
 * Click *Run* *report*.
 * Browse to the location where the report was saved and open the generated HTML report with your favorite web browser. You will see something like this:
 +
-image:attachments/502005954/502169797.gif?width=525[attachments/502005954/502169797,width=525]
+image:/502005954/502169797.gif?width=525[attachments/502005954/502169797,width=525]
 
 [[Tutorials-DeletingaCertificationCampaign]]
 ==== Deleting a Certification Campaign
@@ -2032,7 +2032,7 @@ First we'll use the policy execution workflow's open window to check the results
 * Note that assignment of permission *Signature Level 1* failed since we’ve stopped the Java-based server. Let’s ignore this for this tutorial chapter.
 * Close the trace window and the Policy Execution and Run Workflow windows.
 
-[[Tutorials-CheckingRubenBriner'sPrivileges]]
+[[Tutorials-CheckingRubenBrinersPrivileges]]
 ==== Checking Ruben Briner's Privileges
 
 Use the DirX Identity Manager to check the result of the policy execution workflow run.
@@ -2051,12 +2051,12 @@ Now we'll resolve the privileges that the policy execution service assigned to R
 * Click the *Structure* tab to check whether the workflow has performed successfully. The workflow activity *PrivilegeResolution* must be displayed in green.
 * Close the Run Workflow window.
 
-[[Tutorials-Re-CheckingRubenBriner'sPrivileges]]
+[[Tutorials-Re-CheckingRubenBrinersPrivileges]]
 ==== Re-Checking Ruben Briner's Privileges
 
 Now we return to the DirX Identity Manager's *Provisioning* -> *Users* view and examine Ruben Briner's privileges again. In DirX Identity Manager -> *Provisioning* -> *Users* -> *My-Company* -> *Sales*:
 
-* Click the *Assigned Permissions* tab. Now the *Contractor* permission is visible (you may need to click the refresh button image:attachments/502005954/502399123.gif[attachments/502005954/502399123] first).
+* Click the *Assigned Permissions* tab. Now the *Contractor* permission is visible (you may need to click the refresh button image:/502005954/502399123.gif[attachments/502005954/502399123] first).
 * Click the *Assigned Groups* tab. Several new group assignments have been created. Note that a new *Contractor* group is visible (*Windows* *Domain* *USA*) as well as the *Contractor* *Portal* group in the *Intranet Portal* target system.
 
 This exercise shows how you can resolve inconsistencies in the Identity Store.
@@ -2078,7 +2078,7 @@ First, we'll use DirX Identity Manager's Expert View to copy a default workflow 
 * Select this object and then select *Copy Object*. Set the name to *NewHR2Ident+Maintenance* and click *OK*.
 * The location of the copied object is not correct. Select *Move Object* and set *Workflows* -> *My-Company* -> *NewCompany* -> *Source Scheduled* -> *ODBC* as the target. Click *OK* and wait until the move is performed. DirX Identity checks and adapts all references pointing to the moved object to guarantee the integrity of the Connectivity configuration, so this action requires some time.
 
-[[Tutorials-ReconfiguringtheDefaultWorkflow'sActivities]]
+[[Tutorials-ReconfiguringtheDefaultWorkflowsActivities]]
 ==== Reconfiguring the Default Workflow's Activities
 
 Next, we'll reconfigure the activities in the default workflow to point to our scenario's objects:
@@ -2722,7 +2722,7 @@ To enable persona management:
 
 This part of the exercise demonstrates how to handle personas in Web Center.
 
-[[Tutorials-CreatingaUser'sMainIdentity]]
+[[Tutorials-CreatingaUsersMainIdentity]]
 ===== Creating a User's Main Identity
 
 To create a user's main identity, you simply create a user. We create the user John Smith, who will act as the main identity in our tutorial:
@@ -2747,7 +2747,7 @@ E-Mail: *John.Smith@My-Company.com*
 * Assign the role *Internal Employee* and then click *Save* to submit the data.
 * The workflow now creates the new user *John Smith*.
 
-[[Tutorials-VerifyingJohnSmith'sMainIdentity]]
+[[Tutorials-VerifyingJohnSmithsMainIdentity]]
 ===== Verifying John Smith's Main Identity
 
 To verify John Smith's main identity:
@@ -2779,7 +2779,7 @@ E-Mail: *John.Smith@My-Company.us*
 * Assign the role *Internal Employee* and then click *Save* to submit the data.
 * The workflow now creates the new persona *John Smith*.
 
-[[Tutorials-ViewingJohnSmith'sMainIdentityandPersona]]
+[[Tutorials-ViewingJohnSmithsMainIdentityandPersona]]
 ===== Viewing John Smith's Main Identity and Persona
 
 In Web Center, specify *Smith* in the quick search panel and press *Enter*.
@@ -2969,7 +2969,7 @@ Now the user has two accounts in the same target system: the primary account *Jo
 
 The state of the non-primary Administrator account and the group membership of the Administrator group are IMPORTED.
 
-[[Tutorials-VerifyingJohnSmith'sAccounts]]
+[[Tutorials-VerifyingJohnSmithsAccounts]]
 ===== Verifying John Smith's Accounts
 
 Verify John Smith's data:
@@ -3218,7 +3218,7 @@ To create a trainee for a department:
 
 In DirX Identity Manager, verify that the functional user *Trainee for the Human Resources Department* is created in the *Human Resources* folder:
 
-image:attachments/502005954/501940381.gif?width=329[attachments/502005954/501940381,width=329]
+image:/502005954/501940381.gif?width=329[attachments/502005954/501940381,width=329]
 
 [[Tutorials-UsingRiskManagement]]
 === Using Risk Management
@@ -3438,41 +3438,3 @@ Let's run the Risk Calculation workflow again and then re-check Dalmar Christoph
 * Right-click *RiskGvnController* and then select *Run* *Workflow*.
 * Return to the user entry *Dalmar* *Christopher* in *Provisioning* -> *Users*. Refresh the *Risk* *Parameters* tab and look at the *Compound* *score* value. This value is now higher than *2.1* and the *Risk* *Level* has been changed to *High*.
 
-=== Attachments:
-
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/501088454.gif[att_1_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/501547221.gif[att_10_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/501579961.gif[att_17_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/502366345.gif[att_9_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/502169793.gif[att_5_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/501088458.gif[att_14_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/501350586.gif[att_2_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/501842209.gif[att_4_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/502235323.gif[att_3_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/502300880.gif[att_12_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/501645455.gif[att_7_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/501383299.gif[att_6_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/500990071.gif[att_15_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/501481666.gif[att_16_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/502235327.gif[att_11_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/501383303.gif[att_19_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/501612703.gif[att_8_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/501022924.gif[att_20_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/501121252.gif[att_18_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/502399123.gif[att_23_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/501285073.gif[att_28_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/501940381.gif[att_24_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/502431893.gif[att_13_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/501907609.gif[att_21_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/502399127.gif[att_22_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/501776582.gif[att_25_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/501088462.gif[att_27_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/501645459.gif[att_26_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/501285077.gif[att_29_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/501350590.jpeg[att_30_for_502005954.jpeg] (image/jpeg) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/502169797.gif[att_31_for_502005954.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502005954/501514370.gif[att_32_for_502005954.gif] (image/gif) +
-
-Document generated by Confluence on Jul 03, 2024 14:01
-
-http://www.atlassian.com/[Atlassian]

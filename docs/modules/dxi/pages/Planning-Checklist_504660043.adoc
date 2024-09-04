@@ -1,7 +1,7 @@
-. link:index.html[DirX Identity Knowledge Base]
-. link:DirX-Identity-V8.10-SP2_497680389.html[DirX Identity V8.10 SP2]
-. link:Documentation_501940226.html[Documentation]
-. link:Provisioning-Administration-Guide_504201235.html[Provisioning Administration Guide]
+. link:../index[DirX Identity Knowledge Base]
+. link:DirX-Identity-V8.10-SP2_497680389[DirX Identity V8.10 SP2]
+. link:Documentation_501940226[Documentation]
+. link:Provisioning-Administration-Guide_504201235[Provisioning Administration Guide]
 
 [[title-heading]]
 == [#title-text]# DirX Identity Knowledge Base : Planning Checklist #

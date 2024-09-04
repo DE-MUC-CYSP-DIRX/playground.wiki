@@ -1,7 +1,7 @@
-. link:index.html[DirX Identity Knowledge Base]
-. link:DirX-Identity-V8.10-SP2_497680389.html[DirX Identity V8.10 SP2]
-. link:Documentation_501940226.html[Documentation]
-. link:Introduction_501022729.html[Introduction]
+. link:../index[DirX Identity Knowledge Base]
+. link:DirX-Identity-V8.10-SP2_497680389[DirX Identity V8.10 SP2]
+. link:Documentation_501940226[Documentation]
+. link:Introduction_501022729[Introduction]
 
 [[title-heading]]
 == [#title-text]# DirX Identity Knowledge Base : Challenge #
@@ -37,7 +37,7 @@ This structure has negative consequences for user and access management:
 
 To address the key business drivers and overcome the present limitations requires an enterprise-wide, cross-platform, centralized and automated user management, provisioning and access management system that governs access to IT resources according to business roles, policies and processes. The system must provide ways to be aligned with business processes and off-load routine administrative functions and decisions from IT staff to users and their managers so that requests and decisions about what users really need are made by the people who know best. Identity and access management (IAM) technology offers an effective way to satisfy these requirements.
 
-[[Challenge-WhatIsIdentityandAccessManagement?]]
+[[Challenge-WhatIsIdentityandAccessManagement]]
 === What Is Identity and Access Management?
 
 Identity and access management (IAM) provides for a process-driven, centralized, automated, and integrated solution, making user and access management transparent across the different systems in the enterprise's IT infrastructure. *Identity management* processes address the administration of users and their access rights across the IT infrastructure according to business principles, practices, policies and processes. *Access* *management* processes address the real-time enforcement of user access to the systems, services, and applications that make up the enterprise IT infrastructure according to their established access rights. *Audit* processes running outside of the IAM process stream address the need to record, review, analyze and report on the IAM processes themselves to mitigate risk, demonstrate accountability, prove compliance and provide feedback for corporate decision-making on IAM design and performance.
@@ -161,7 +161,7 @@ An *identity-based audit trail* automatically collects information about all use
 
 Audit ensures that the activities associated with identity and access management are logged for day-to-day monitoring, to prove regulatory compliance, and for input to corporate decision-making and continuous improvement processes.
 
-[[Challenge-HowDoesIAMWork?]]
+[[Challenge-HowDoesIAMWork]]
 === How Does IAM Work?
 
 Here are some real-life user and access management scenarios that illustrate how IAM works. We'll discuss how to use IAM to:
@@ -178,7 +178,7 @@ Here are some real-life user and access management scenarios that illustrate how
 
 This example shows how the IAM system works when a new employee is hired, as illustrated in the following figure.
 
-image:attachments/502300686/502169645.png?width=582[image-20240702-100120.png,width=582]
+image:/502300686/502169645.png?width=582[image-20240702-100120.png,width=582]
 
 As shown in the figure:
 
@@ -191,12 +191,12 @@ As shown in the figure:
 
 The employee now has the access rights defined in the roles assigned to him and is ready to work productively.
 
-[[Challenge-ChanginganEmployee'sJobFunction]]
+[[Challenge-ChanginganEmployeesJobFunction]]
 ==== Changing an Employee's Job Function
 
 In this scenario, an employee is switching from the Sales department to the Marketing department effective February 1st. He is currently authorized to perform sales activities in the sales portal, but will need to use the marketing portal as of February 1st. The following figure illustrates how the IAM system handles the access rights changes required.
 
-image:attachments/502300686/501252132.png?width=646[image-20240702-100451.png,width=646]
+image:/502300686/501252132.png?width=646[image-20240702-100451.png,width=646]
 
 As shown in the figure:
 
@@ -213,7 +213,7 @@ The Marketing Portal is made available to the employee, and the Sales Portal is 
 
 This example illustrates what happens in the IAM system when a password that can be used for several applications is changed.
 
-image:attachments/502300686/502136899.png?width=633[image-20240702-100620.png,width=633]
+image:/502300686/502136899.png?width=633[image-20240702-100620.png,width=633]
 
 As shown in the figure:
 
@@ -227,7 +227,7 @@ As shown in the figure:
 
 In this example, a sales employee needs access to an analyst report, and this access must be approved. The following figure illustrates how the IAM system handles this case using a request workflow.
 
-image:attachments/502300686/502202405.png?width=585[image-20240702-100701.png,width=585]
+image:/502300686/502202405.png?width=585[image-20240702-100701.png,width=585]
 
 As shown in the figure:
 
@@ -242,7 +242,7 @@ As shown in the figure:
 
 In this example, an outside consultant who works for the Marketing department needs access to the Marketing portal and requests that he be registered as a new Marketing user via the Internet.
 
-image:attachments/502300686/502300753.png?width=628[image-20240702-100829.png,width=628]
+image:/502300686/502300753.png?width=628[image-20240702-100829.png,width=628]
 
 As shown in the figure:
 
@@ -256,12 +256,12 @@ As shown in the figure:
 
 The consultant can now access the requested resources defined in the roles assigned to him and is ready to work productively.
 
-[[Challenge-CertifyingaUser'sAssignments]]
+[[Challenge-CertifyingaUsersAssignments]]
 ==== Certifying a User's Assignments
 
 In this example, compliance requirements dictate that privilege assignments to users in the Finance department must be certified by the users' managers.
 
-image:attachments/502300686/502169651.png?width=580[image-20240702-100927.png,width=580]
+image:/502300686/502169651.png?width=580[image-20240702-100927.png,width=580]
 
 As shown in the figure:
 
@@ -271,12 +271,12 @@ As shown in the figure:
 . At the end of the campaign, the IAM system processes the results of the certification review. It revokes the access rights that were rejected by the approvers, and then informs the affected users about the change.
 . The compliance officer uses the IAM system to monitor the certification campaign and generate a report on the results.
 
-[[Challenge-WhatisDirX?]]
+[[Challenge-WhatisDirX]]
 === What is DirX?
 
 Atos’ DirX suite of highly scalable and automated IAM solutions allow customers to choose from on-premise, managed and cloud-based delivery models and to benefit from enhanced regulatory compliance and audit capabilities, greater security, higher efficiency and reduced overall costs. The DirX portfolio ranges from identity management and access governance, identity analytics and intelligence to Web access management and single sign-on, authorization, identity federation, and directory services. Analysts recognize Atos as a world leader in role management and SAP integration.
 
-image:attachments/502300686/501940256.png?width=760[image-20240702-101018.png,width=760]
+image:/502300686/501940256.png?width=760[image-20240702-101018.png,width=760]
 
 With the DirX product family an integrated product suite for identity and access management solutions is provided, which consists of
 
@@ -296,30 +296,7 @@ DirX Access protects access to resources by providing central security services 
 * Intelligence Process +
 DirX Audit delivers analytical insight and transparency in the identity and access management processes.
 
-image:attachments/502300686/501547098.png?width=617[image-20240702-101551.png,width=617]
+image:/502300686/501547098.png?width=617[image-20240702-101551.png,width=617]
 
 The rest of this document describes DirX Identity features, functions, and components. See the user documentation for DirX Audit, DirX Directory and DirX Access for detailed information about these products.
 
-=== Attachments:
-
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502300686/501972997.gif[att_5_for_502300686.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502300686/501612558.gif[att_4_for_502300686.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502300686/502071305.gif[att_7_for_502300686.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502300686/502136838.gif[att_2_for_502300686.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502300686/501514259.gif[att_3_for_502300686.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502300686/501907462.gif[att_6_for_502300686.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502300686/501973001.gif[att_1_for_502300686.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502300686/501973005.gif[att_8_for_502300686.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502300686/502169645.png[image-20240702-100120.png] (image/png) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502300686/501940250.png[image-20240702-100234.png] (image/png) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502300686/501252132.png[image-20240702-100451.png] (image/png) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502300686/502136899.png[image-20240702-100620.png] (image/png) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502300686/502202405.png[image-20240702-100701.png] (image/png) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502300686/502300753.png[image-20240702-100829.png] (image/png) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502300686/502169651.png[image-20240702-100927.png] (image/png) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502300686/501940256.png[image-20240702-101018.png] (image/png) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502300686/501547098.png[image-20240702-101551.png] (image/png) +
-
-Document generated by Confluence on Jul 03, 2024 14:01
-
-http://www.atlassian.com/[Atlassian]

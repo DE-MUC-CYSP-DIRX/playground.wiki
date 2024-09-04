@@ -1,5 +1,5 @@
-. link:index.html[DirX Identity Knowledge Base]
-. link:DirX-Identity-V8.10-SP2_497680389.html[DirX Identity V8.10 SP2]
+. link:../index[DirX Identity Knowledge Base]
+. link:DirX-Identity-V8.10-SP2_497680389[DirX Identity V8.10 SP2]
 
 [[title-heading]]
 == [#title-text]# DirX Identity Knowledge Base : Documentation #

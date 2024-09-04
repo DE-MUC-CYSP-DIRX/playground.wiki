@@ -1,7 +1,7 @@
-. link:index.html[DirX Identity Knowledge Base]
-. link:DirX-Identity-V8.10-SP2_497680389.html[DirX Identity V8.10 SP2]
-. link:Documentation_501940226.html[Documentation]
-. link:Tutorial_501842013.html[Tutorial]
+. link:../index[DirX Identity Knowledge Base]
+. link:DirX-Identity-V8.10-SP2_497680389[DirX Identity V8.10 SP2]
+. link:Documentation_501940226[Documentation]
+. link:Tutorial_501842013[Tutorial]
 
 [[title-heading]]
 == [#title-text]# DirX Identity Knowledge Base : Getting Started #
@@ -50,7 +50,7 @@ To log in to the DirX Identity Manager:
 * Select *Start* -> *All Programs/Apps* -> *DirX Identity V*_n.n_ -> *Manager*.
 * Click *Provisioning*.
 * In *Server*, click the down arrow and select *My-Company* from the list. Ensure that *User DN* is set to *cn=DomainAdmin,cn=My-Company*. If it is not, click the down arrow and select it from the list.
-* If *My-Company* does not appear in the *Server* list, click image:attachments/502267994/501416062.gif[attachments/502267994/501416062] to open the *Manage* *Server Profiles* dialog. Click *New* to create a new server profile. Enter the following values into the fields in the *Server* dialog: +
+* If *My-Company* does not appear in the *Server* list, click image:/502267994/501416062.gif[attachments/502267994/501416062] to open the *Manage* *Server Profiles* dialog. Click *New* to create a new server profile. Enter the following values into the fields in the *Server* dialog: +
 Name = "My-Company with Domain Admin" +
 Description = "Profile for My-Company to enter with Domain Admin account" +
 Host = "localhost" +
@@ -147,7 +147,7 @@ To enable encryption (optional), follow these steps:
 * Set *encryptionMode* to *1* in _install_path_*/server/conf/dxmmsssvr.ini*.
 * Reset all the existing passwords, which now need to be encrypted. For example, return to DirX Identity Manager (Connectivity). Select *Global* *View*-> *Scenarios*-> *My-Company*-> *Main*; select *Identity* *Store*. Select *Configure…* from the context-sensitive menu. Go to *Bind Profile: Domain_Admin:*. Set *Password* again to *dirx* and then save it.
 
-[[GettingStarted-AddingaCertificateforSignedAuditing(Optional)]]
+[[GettingStarted-AddingaCertificateforSignedAuditing_Optional]]
 ==== Adding a Certificate for Signed Auditing (Optional)
 
 Although none of the tutorial exercises demonstrate signed auditing, you might want to enable it to see how it works:
@@ -163,7 +163,7 @@ To verify the successful generation of the certificate:
 * Go to *Data* *View* -> *Connectivity* (Connectivity dxmc=DirXmetahub) -> *dxmc=Users* -> *cn=My-Company* -> *cn=DomainAdmin*.
 * Open the All Attributes tab. You should see a *userCertificate* and a value for *keyOwnerPSE* containing …*:cn=DomainAdmin,*…
 
-[[GettingStarted-EnablingAuditing(Optional)]]
+[[GettingStarted-EnablingAuditing_Optional]]
 ==== Enabling Auditing (Optional)
 
 You may also want to enable DirX Identity's basic auditing feature - this type of audit does not require you to create any certificates. You enable auditing from DirX Identity Manager's *Provisioning* view:
@@ -197,7 +197,7 @@ To work with auditing properly, some audit policies must be active. The My-Compa
 
 You can view other audit policies to analyze their settings.
 
-[[GettingStarted-SettingupEmailNotification(Optional)]]
+[[GettingStarted-SettingupEmailNotification_Optional]]
 ==== Setting up Email Notification (Optional)
 
 In a production environment, DirX Identity normally sends email to all of the participants in an approval scenario. We are (almost) sure that the people in our sample domain do not exist in your environment as real people who have email accounts. Sending email to these people during the quick start will result in returned email at your mail server, which makes your administrators unhappy. To work around this problem, generation of email from request or Java-based workflows is turned off by default. You can leave the default as it is, or you can turn on email generation and direct it to be sent to your email address during the quick start exercises.
@@ -212,7 +212,7 @@ To configure DirX Identity to send approval email to your email address:
 * In *Map mail address*, specify your email address to direct approval mail to be sent to your account.
 * Click *Save* to store your changes.
 
-[[GettingStarted-SettingupMenuPolicies(Optional)]]
+[[GettingStarted-SettingupMenuPolicies_Optional]]
 ==== Setting up Menu Policies (Optional)
 
 By default, all users can see all Web Center menus and submenus once they have logged in. You can define menu policies for controlling the visibility of Web Center menus and submenus. To enable these menu policies:
@@ -319,7 +319,7 @@ We'll use DirX Identity Web Center's self-registration facility to register with
 
 A few seconds after we click Register, Web Center displays a dialog for entering mandatory and optional data about the person whose identity is to be created in the DirX Identity store. Fields that are mandatory are highlighted in red. We use this dialog to enter required and optional information about Nico Farfello:
 
-* First, we must adjust the *Folder* path to point to the Mercato Aurum part of My-Company's Users directory tree. This is the location in My-Company's identity store (user tree) at which Nico's identity (user entry) is to be created. Click image:attachments/502267994/502399044.gif[attachments/502267994/502399044] to the right of *Folder*. Navigate to the *Customers* node, and then select *Mercato* *Aurum*.
+* First, we must adjust the *Folder* path to point to the Mercato Aurum part of My-Company's Users directory tree. This is the location in My-Company's identity store (user tree) at which Nico's identity (user entry) is to be created. Click image:/502267994/502399044.gif[attachments/502267994/502399044] to the right of *Folder*. Navigate to the *Customers* node, and then select *Mercato* *Aurum*.
 * In the fields displayed in the dialog:
 ** Leave *Title* empty.
 ** Enter *Farfello* in *Last* *Name*. Click the TAB key to move to the next field.
@@ -366,7 +366,7 @@ We can use DirX Identity Manager's Monitor view to see the progress of Nico Farf
 * Click *Workflows*, and then click *Workflows* -> *Monitor* -> *My-Company* -> *Users* -> *Customer* *Self* *Registration*. In a production environment, this folder contains sub-folders named with dates; for example, *2016-07-17*. Each sub-folder contains status information about the request workflows that have executed on these dates.
 * In our case, we have one folder with today's date. Click this folder, and then look for *Nico* *Farfello* in the list of workflows (it should be the only one there). Click it. In the *General* tab, Manager displays a graphical representation of the user self-registration request workflow that is processing Nico's registration request, as shown in the following figure.
 +
-image:attachments/502267994/501350497.gif?width=525[attachments/502267994/501350497,width=525]
+image:/502267994/501350497.gif?width=525[attachments/502267994/501350497,width=525]
 
 You can see that the steps we have just completed are all highlighted in green, which means that these activities have completed successfully. The next step – approving the self-registration request - is highlighted in grey to indicate that it is the activity that is currently being processed.
 
@@ -427,16 +427,16 @@ Simply enter *F* in the User Quick Search bar and press RETURN. Follow on with t
 As an alternative, you can select the user by using the menubar options:
 
 * Select *Users* -> *Select* *user*.
-* Since Nico is an employee of Mercato Aurum, his user entry should be located in the Mercato Aurum part of the My-Company directory tree. Click image:attachments/502267994/501907532.gif[attachments/502267994/501907532] to the right of *Search* *base*, then select *Mercato Aurum* under *Customers* from the tree view.
+* Since Nico is an employee of Mercato Aurum, his user entry should be located in the Mercato Aurum part of the My-Company directory tree. Click image:/502267994/501907532.gif[attachments/502267994/501907532] to the right of *Search* *base*, then select *Mercato Aurum* under *Customers* from the tree view.
 * Enter *F* in *Search* *for* and then click *Search*.
 * An entry appears for Nico. Click it. If Nico is not yet visible, wait a short time until and try again. The reason is that the workflow task is not yet completed.
 * Click *Roles*. You can see four entries:
 ** Two for the services that Nico has requested (indicated by *Manual* in the last column *Mode*): one for the customer newsletter, and one for the hardware beta program service.
-** Additionally two roles were assigned by rules: a silver customer and a platinum customer role. The first comes from the rule that all users of type *Customer* get the silver customer status, the second was assigned due to the fact that all users of Mercato Aurum are treated as platinum customers (excellence bonus program).
-* Click on the *Download all tabs* button (image:attachments/502267994/501940270.gif[attachments/502267994/501940270]) from the button group placed left to the Roles button to see all tabs.
+** Additionally, two roles were assigned by rules: a silver customer and a platinum customer role. The first comes from the rule that all users of type *Customer* get the silver customer status, the second was assigned due to the fact that all users of Mercato Aurum are treated as platinum customers (excellence bonus program).
+* Click on the *Download all tabs* button (image:/502267994/501940270.gif[attachments/502267994/501940270]) from the button group placed left to the Roles button to see all tabs.
 * Look at the *State* column for the four roles. The state for *Customer* *Newsletter*, *Silver Customer* and *Platinum Customer* is ENABLED, which means that Nico has successfully obtained this service. The state for *Hardware* *Beta* *Programs* is _ADD_, which means there is more to do before Nico can gain access to this service.
-* Select *Users* -> *Show* *subscription* *status*. Per default you can see a running workflow for the hardware beta programs.
-* Click on the *Download all tabs* button (image:attachments/502267994/501284971.gif[attachments/502267994/501284971]) left to the *Running Workflows* button to see all tabs.
+* Select *Users* -> *Show* *subscription* *status*. Per default, you can see a running workflow for the hardware beta programs.
+* Click on the *Download all tabs* button (image:/502267994/501284971.gif[attachments/502267994/501284971]) left to the *Running Workflows* button to see all tabs.
 * You can still see the running hardware beta programs workflow but additionally the already completed self-registration workflow that has the state *Succeeded*.
 * Click the running workflow entry *Farfello* *Nico* –> *Hardware* *Beta* *Programs*. In *Running* *Workflows*, you can see that the current activity is *Approval* *by* *Sales* *Manager*, with Briner Ruben listed as a *Participant*. This means that Mr. Briner must approve Nico's request for the Hardware Beta Programs service. We'll talk more about this in the next section.
 * There is nothing more to do, so click *Logout*.
@@ -454,7 +454,7 @@ My-Company's Sales manager Ruben Briner is the person responsible for My-Company
 DirX Identity is now running a new, completely separate request workflow to handle the approval of Nico's request for the hardware beta programs service. We can use DirX Identity Manager's Provisioning -> Workflows Monitor View to check the progress of this new and separate approval workflow:
 
 * In *Provisioning* -> *Workflows*, go to *Monitor* -> *My*-*Company* *-> Approval ->* *Approve* *Customer* *Self* *Services* and look for a folder with today's date. +
-If *My-Company* is not displayed it is necessary to refresh your data: Click *Monitor* and the refresh button image:attachments/502267994/502169704.gif[attachments/502267994/502169704].
+If *My-Company* is not displayed it is necessary to refresh your data: Click *Monitor* and the refresh button image:/502267994/502169704.gif[attachments/502267994/502169704].
 * Select the *Farfello Nico* -> *Hardware* *Beta* *Programs* workflow - this workflow is handling the approval of the hardware beta programs service.
 * In the *General* tab, you'll see the workflow's graphical representation. The activity "Approval by Sales Manager" is highlighted in grey, which means it is currently being processed.
 
@@ -543,7 +543,7 @@ In DirX Identity Manager -> *Provisioning* -> *Users* -> *My*-*Company* -> *Prof
 * On the *Organization* tab, you can see that he works for Professional Services.
 * On the *General* tab, you can see in the *Description* field that he handles the Southern Europe area. His employee number is 7836 and he is an Internal employee.
 * On the *Operational* tab, you can see that he is in the ENABLED state, which means he is an active user.
-* On the *Relationships* tab you can see that his manager is Lionel Bellanger. Click image:attachments/502267994/502005885.gif[attachments/502267994/502005885] to the right of this entry to display this person's information.
+* On the *Relationships* tab you can see that his manager is Lionel Bellanger. Click image:/502267994/502005885.gif[attachments/502267994/502005885] to the right of this entry to display this person's information.
 
 [[GettingStarted-CheckingBellangerLionel]]
 ===== Checking Bellanger Lionel
@@ -567,7 +567,7 @@ In DirX Identity Manager -> *Provisioning* -> *Users* -> *My*-*Company* -> *Prof
 
 Now let's take a look at this user's privileges.
 
-[[GettingStarted-CheckingBlander'sPrivileges]]
+[[GettingStarted-CheckingBlandersPrivileges]]
 ===== Checking Blander's Privileges
 
 In DirX Identity Manager -> *Provisioning* -> *Users* -> *My-Company* -> *Professional* *Services* -> *Blander* *Dyan*:
@@ -578,7 +578,7 @@ In DirX Identity Manager -> *Provisioning* -> *Users* -> *My-Company* -> *Profes
 
 Now let's take a look at this user's accounts.
 
-[[GettingStarted-CheckingBlander'sAccounts]]
+[[GettingStarted-CheckingBlandersAccounts]]
 ===== Checking Blander's Accounts
 
 In DirX Identity Manager -> *Provisioning* -> *Users* -> *My*-*Company* -> *Professional* *Services* -> *Blander Dyan*:
@@ -602,7 +602,7 @@ We'll use the DirX Identity Web Center to create the new identity for Mark Teach
 
 A dialog appears to enter the new user's properties. Mandatory fields are shown in red. Use the TAB key to move to the next input field.
 
-* Click image:attachments/502267994/501940274.gif[attachments/502267994/501940274] to the right of *Folder* to select the location in the sample domain's user tree at which to create the user. A dialog opens and shows the available organization tree. Open *My-Company*, and then select *Professional Services*.
+* Click image:/502267994/501940274.gif[attachments/502267994/501940274] to the right of *Folder* to select the location in the sample domain's user tree at which to create the user. A dialog opens and shows the available organization tree. Open *My-Company*, and then select *Professional Services*.
 * Enter *Teacher* in *Last* *name*. Click TAB to move to the next field.
 * Enter *Mark* in *First* *name*. Click TAB to move to the next field.
 * Enter *Trainer* *for* *Asia* in *Description*. Click several TABs to move to the *Employee type* field.
@@ -641,7 +641,7 @@ The last administrative task that Nik Taspatch needs to perform is to specify a 
 * Click *Save*. DirX Identity starts a password management workflow that assigns the password you specified to the new user Mark Teacher.
 * There is no more for Nik Taspatch to do, so click *Logout*.
 
-[[GettingStarted-ApprovingtheUser'sPrivileges]]
+[[GettingStarted-ApprovingtheUsersPrivileges]]
 ==== Approving the User's Privileges
 
 In this section, we'll show how to use the Web Center to approve the privileges that Nik Taspatch has requested for Mark Teacher, and how to monitor the progress of these approvals from three different tools: the Web Center, DirX Identity Manager, and DirX Identity Web Admin.
@@ -654,7 +654,7 @@ Recall that DirX Identity automatically creates an approval workflow to handle t
 * In *Provisioning* -> *Workflows* click *Monitor* -> *My-Company* -> *Approval* -> *4-Eye* *Approval*. You will see a folder with today's date. This folder contains the created workflow. Open it.
 * Click *Teacher* *Mark* -> *Trainer*. The *General* tab displays the workflow's structure.
 +
-image:attachments/502267994/501284975.gif?width=525[attachments/502267994/501284975,width=525]
+image:/502267994/501284975.gif?width=525[attachments/502267994/501284975,width=525]
 * In the structure view, you see two parallel steps: Approval by User Manager and Approval by Privilege Manager. In the My-Company sample domain, both a user's manager and the manager of the privilege must approve a role assignment. Right-click *Approval* *by* *User* *Manager*, and then select *Open*.
 * Click the *Status* *Information* tab. In *Participants*, you see the name *Bellanger* *Lionel*. Mr. Bellanger is Mark Teacher's manager, and so he must approve the role assignment.
 * Click *Close*. Manager returns you to the workflow structure view.
@@ -697,7 +697,7 @@ We can check the result of Mr. Bellanger's approval in several ways. First, let'
 Next, let's check it with the DirX Identity Manager.
 
 * Go to the folder with today's date in *Provisioning* -> *Workflows* -> *Monitor* -> *My-Company* -> *Approval* -> *4-Eye* *Approval* and click *Teacher* *Mark* *–* *Trainer* workflow again.
-* Click the refresh button image:attachments/502267994/502235259.gif[attachments/502267994/502235259] if necessary. You can see that the approval activity for Mr. Bellanger is now green, indicating success.
+* Click the refresh button image:/502267994/502235259.gif[attachments/502267994/502235259] if necessary. You can see that the approval activity for Mr. Bellanger is now green, indicating success.
 
 [[GettingStarted-CheckingApprovalwithWebAdmin]]
 ===== Checking Approval with Web Admin
@@ -724,19 +724,19 @@ Now we'll complete the approval process by approving the request from the Web Ce
 
 Now we'll check the results of the approval process: we'll check the workflow's structure and the user Teacher's privileges.
 
-[[GettingStarted-Re-CheckingtheWorkflow'sStructure]]
+[[GettingStarted-Re-CheckingtheWorkflowsStructure]]
 ====== Re-Checking the Workflow's Structure
 
 First, we'll re-check the request workflow's structure (we assume that you have kept a DirX Identity Manager session open during this exercise):
 
 * Switch to the DirX Identity Manager and select *Provisioning* -> *Workflows* -> *Monitor* -> *My-Company* -> *Approval* -> *4-Eye Approval* -> _today's_ _date_ -> *Teacher Mark - Trainer*. You can view the workflow structure again.
-* Click the refresh button image:attachments/502267994/501317708.gif[attachments/502267994/501317708] to view the updated figure.
+* Click the refresh button image:/502267994/501317708.gif[attachments/502267994/501317708] to view the updated figure.
 +
-image:attachments/502267994/501874824.gif?width=525[attachments/502267994/501874824,width=525]
+image:/502267994/501874824.gif?width=525[attachments/502267994/501874824,width=525]
 * You can see that all of the workflow’s approval steps are now highlighted in green, and so is the Apply Approved Privilege Change activity, which has assigned the Trainer role to Mark Teacher. This means that the approval workflow has completed successfully.
 * Click the *Status* *Information* tab. You can use *Status* *expiration* to see the expiration date at which an administrative task can delete the status entry for the role assignment of Trainer to Mark Teacher. In our case, the administrative task can automatically remove the entry after 1 day (24 hours). After this time, you will find information about this role assignment and the corresponding approval only in the generated audit trail (if audit is activated).
 
-[[GettingStarted-Re-CheckingUserTeacher'sPrivileges]]
+[[GettingStarted-Re-CheckingUserTeachersPrivileges]]
 ====== Re-Checking User Teacher's Privileges
 
 Now let's use the Web Center to check Mark Teacher's privileges after the approval process has run. To do this, we'll log in as Mark:
@@ -778,8 +778,8 @@ Because Mark shall be a member of the project MoreCustomers, we'll assign the Pr
 
 Now let's check the results of the role assignment with DirX Identity Manager:
 
-* Click *Provisioning* -> *Users* and open *My-Company* -> *Professional Services* (click the refresh button image:attachments/502267994/502366260.gif[attachments/502267994/502366260] if it's not visible). Click *Teacher Mark* and then the tab *Assigned Roles*.
-* Mark is now a project member of the *MoreCustomers* project. This parameter is visible in the column *Role* *Parameters*. Alternatively, you can click image:attachments/502267994/501383221.gif[attachments/502267994/501383221] at the end of the row. A window opens where you can view all parameters of the assignment of the user Mark Teacher to the role *Project* *Member*. The role parameter *Project* (*MoreCustomers*) is visible in the *Role Parameters* tab.
+* Click *Provisioning* -> *Users* and open *My-Company* -> *Professional Services* (click the refresh button image:/502267994/502366260.gif[attachments/502267994/502366260] if it's not visible). Click *Teacher Mark* and then the tab *Assigned Roles*.
+* Mark is now a project member of the *MoreCustomers* project. This parameter is visible in the column *Role* *Parameters*. Alternatively, you can click image:/502267994/501383221.gif[attachments/502267994/501383221] at the end of the row. A window opens where you can view all parameters of the assignment of the user Mark Teacher to the role *Project* *Member*. The role parameter *Project* (*MoreCustomers*) is visible in the *Role Parameters* tab.
 * The role parameter is displayed as cn: *cn=MoreCustomers*. This is an example of a role parameter that is derived from an object structure.
 
 Besides the *Trainer* and *Project Member* role Mark Teacher has two additional roles (*Contractor* and *Sales Tasks*) that were automatically assigned by DirX Identity. In the next step, we will show how automatic provisioning works based on the powerful features of DirX Identity.
@@ -878,7 +878,7 @@ This section shows how a user attribute influences provisioning via rules.
 * Start the Web Center by entering the URL *http://localhost:8080/webCenter-My-Company* in your Internet browser (or switch back to it if you left it running).
 * Enter *Bellanger Lionel* in *Name* and the password *dirx*.
 * Search for *Teacher Mark* either by using the user quick search bar or by using *Users* -> *Select user*. Perform a display summary to view the user.
-* Click the *Download all tabs* button (image:attachments/502267994/501907536.gif[attachments/502267994/501907536]) from the button group placed left to the Roles button to see all tabs.
+* Click the *Download all tabs* button (image:/502267994/501907536.gif[attachments/502267994/501907536]) from the button group placed left to the Roles button to see all tabs.
 * Verify that Mark is an employee of type *Contractor* and that the *Contractor* role is assigned to him.
 * Make notes about the assigned permissions and groups.
 
@@ -886,7 +886,7 @@ We assume that Mark's work has been excellent for some time and so the company h
 
 * Select *Users* -> *Modify user data* and then change the employee type to *Internal*.
 * Click *Save* to store the entry.
-* Click the *Download all tabs* button (image:attachments/502267994/501645366.gif[attachments/502267994/501645366]) again and view the result.
+* Click the *Download all tabs* button (image:/502267994/501645366.gif[attachments/502267994/501645366]) again and view the result.
 * After some seconds, the role *Contractor* is replaced with the role *Internal Employee* (click the button several times if this has not yet happened). This is the result of the event that was triggered by the attribute change and that executed the *EventBasedUserResolution* workflow. One of the tasks of this workflow was the execution of all rules.
 * Look at the permissions. The *Contractor* permission is replaced with the *Internal Employee* permission and Mark has three other permissions automatically assigned (*Accounting*, *Group File Share* and *Standard Tools*).
 * Check the groups. You can see that the *Contractor* group and the *Restricted File Share* groups are in state DELETED (both in the Windows Domain USA). Mark has a set of groups assigned that are required by internal employees.
@@ -1024,7 +1024,7 @@ In the Global View, a connectivity scenario consists of connected directories (t
 * Now click the line between *HR-ODBC* and *Identity Store* with the left mouse button. The line becomes dark blue and the arrows turn to red.
 * Right-click the line between *HR-ODBC* and *Identity Store*. You can see the menu options *New* and *Assign*, which allow you to create or assign new synchronization workflows, and a list of synchronization workflows: *Ident2ODBC, ODBC2Ident* and *ODBC_Ident*. The last workflow is a nested workflow that simply runs other two workflows. The *ODBC2Ident* and *Ident2ODBC* workflows are not nested. As you can see, a workflow line can contain any number of workflows.
 
-[[GettingStarted-ViewingaWorkflow'sStructurewiththeGlobalView]]
+[[GettingStarted-ViewingaWorkflowsStructurewiththeGlobalView]]
 ===== Viewing a Workflow's Structure with the Global View
 
 Now we'll look at the structure of one of the default connectivity scenario's workflows. In the Global View:
@@ -1042,7 +1042,7 @@ You can see that the structure view presents all elements of a synchronization w
 
 * Click *Close* to exit the structure view.
 
-[[GettingStarted-ViewingaWorkflow'sStructurewithaReport]]
+[[GettingStarted-ViewingaWorkflowsStructurewithaReport]]
 ===== Viewing a Workflow's Structure with a Report
 
 Another way to view a connectivity scenario and its parts is to use the DirX Identity report generator:
@@ -1087,7 +1087,7 @@ To create the NewCompany scenario from the My-Company Main scenario:
 * Right-click the *My-Company* folder in the middle pane, and then select *New* -> *Scenario*. Enter *NewCompany* into *Name*, enter *Additional* *scenario* *for* *My-Company* in *Description*, check *Use Grid* and enter *10* into *Grid-X* and *Grid-Y*. Click *OK*.
 * We forgot to set the background image correctly. Select *NewCompany* in the middle pane and right-click in an empty area of the right pane, and then select *Properties*. The *Work area properties* dialog appears.
 +
-image:attachments/502267994/502071390.gif?width=290[attachments/502267994/502071390,width=290]
+image:/502267994/502071390.gif?width=290[attachments/502267994/502071390,width=290]
 * In the Work area properties dialog, open the file browser and select a picture file to use as the scenario map background (any large picture in JPEG or GIF format is sufficient). This action loads the picture as the background image. You can for example use some of the sample picture files from the _install_path_\*GUI\images* folder.
 * Click *OK* to close the Work area properties dialog.
 
@@ -1211,7 +1211,7 @@ This step allows you to define general parameters for the connected directory. T
 
 The service field shows where your physical connected directory (in this case, the ODBC database) is located. In this quick start scenario, New-HR is located on the service HR ODBC Service. We'll now change this to the New-HR Service:
 
-* Click image:attachments/502267994/502005889.gif[attachments/502267994/502005889] to open the service object.
+* Click image:/502267994/502005889.gif[attachments/502267994/502005889] to open the service object.
 * Change *Name* from *HR ODBC Service* to *New-HR Service*.
 * Change *Server Name* from *personal* to *new-hr*. This is the name of the Microsoft Windows ODBC system data source we created in "Setting up the ODBC Database".
 * Click *OK*.
@@ -1239,7 +1239,7 @@ We need to update the ODBC template attribute definitions shown here to reflect 
 
 This dialog allows you to change the properties of the bind profile that the ODBC agent uses to access the ODBC database. This step contains only one bind profile.
 
-* Click the ODBC Admin line and then click image:attachments/502267994/502235263.gif[attachments/502267994/502235263].
+* Click the ODBC Admin line and then click image:/502267994/502235263.gif[attachments/502267994/502235263].
 * By default, the password is displayed in a scrambled form. It is set to *dirx* and this is the password necessary to access the *new-hr.mdb* database. You can change the password of the *new-hr.mdb* database to another value, but you must then change the value here accordingly
 * Click *OK* and then *Next*.
 
@@ -1335,11 +1335,11 @@ This step allows you to set general parameters for the workflow, such as its nam
 
 This step (Source Selected Attributes) allows you to choose the attributes that the workflow is to export from the New**-**HR connected directory. The workflow template selects a default set of attributes from the attribute configuration defined in the template ODBC connected directory. Because we replaced this default attribute configuration with our New-HR attribute configuration when we configured the New-HR connected directory, some of the selected source attributes on the right side are displayed in red because they do not exist in the New-HR database; for example, *EmployeeID*. We need to remove the default attributes from the selected source attribute list that aren't supported in the New-HR attribute configuration and add the New-HR attributes that correspond to the default ones. To make these changes:
 
-* Click *EmployeeID* on the right side and then click image:attachments/502267994/501514298.gif[attachments/502267994/501514298]. The red field is removed from the right pane.
-* Click *EMPL.PersonalNr* on the left side and then click image:attachments/502267994/501842035.gif[attachments/502267994/501842035]. The field *EMPL.PersonalNr* is displayed at the right side as the last field.
+* Click *EmployeeID* on the right side and then click image:/502267994/501514298.gif[attachments/502267994/501514298]. The red field is removed from the right pane.
+* Click *EMPL.PersonalNr* on the left side and then click image:/502267994/501842035.gif[attachments/502267994/501842035]. The field *EMPL.PersonalNr* is displayed at the right side as the last field.
 * Perform the same procedure for the rest of the attributes. Exchange *GivenName* with *EMPL.FirstName*, *Surname* with *EMPL.LastName,* *Country* with *EMPL.Land* (the German term for country).
-* Click *EMPL.DepartmentNo* on the left side and then click image:attachments/502267994/501874820.gif[attachments/502267994/501874820].
-* The Role and Type attributes do not have corresponding attributes at the left side. Simply remove them. Click *Role*, hold down the CTRL key and click *Type*. Both attributes are now selected. Click image:attachments/502267994/501842031.gif[attachments/502267994/501842031] to remove them. Now there are no more red attributes displayed.
+* Click *EMPL.DepartmentNo* on the left side and then click image:/502267994/501874820.gif[attachments/502267994/501874820].
+* The Role and Type attributes do not have corresponding attributes at the left side. Simply remove them. Click *Role*, hold down the CTRL key and click *Type*. Both attributes are now selected. Click image:/502267994/501842031.gif[attachments/502267994/501842031] to remove them. Now there are no more red attributes displayed.
 * Click *Next*.
 
 [[GettingStarted-SelectingtheMappingAttributes]]
@@ -1347,8 +1347,8 @@ This step (Source Selected Attributes) allows you to choose the attributes that 
 
 This step (Target Selected Attributes) allows you to choose the attributes from the target connected directory (the Identity Store directory) to be used for the mapping step. The template selects a default set of attributes, and you can use this dialog to tailor the default selection to your requirements:
 
-* Click *dxrOULink* on the left side and then click image:attachments/502267994/502235267.gif[attachments/502267994/502235267]. The field *dxrOULink* is displayed at the right side as the last field.
-* Click *dxrOrganizationLink* on the left side and then click image:attachments/502267994/501547116.gif[attachments/502267994/501547116]. The field *dxrOrganizationLink* is displayed at the right side as the last field.
+* Click *dxrOULink* on the left side and then click image:/502267994/502235267.gif[attachments/502267994/502235267]. The field *dxrOULink* is displayed at the right side as the last field.
+* Click *dxrOrganizationLink* on the left side and then click image:/502267994/501547116.gif[attachments/502267994/501547116]. The field *dxrOrganizationLink* is displayed at the right side as the last field.
 * Click *Next*.
 
 Now you have selected the attributes from the source and target directory that you want to use. If you find that you need to change these selections later on in the workflow configuration process, click *Previous* to return to these dialogs.
@@ -1372,7 +1372,7 @@ Note the red fields in the *Input* *Arguments* column. These are the same attrib
 * Click into the field *file.GivenName*. Select *file.EMPL.FirstName* from the drop-down list in that field.
 * Perform the same procedure for these fields: *file.Surname* to *file.EMPL.LastName*, *file.EmployeeID* to *file.EMPL.PersonalNr* and *file.Country* to *file.EMPL.Land*.
 * Scroll down to exchange the *file.Surname* and *file.GivenName* attributes that are arguments of the lStringCompose function.
-* Click the *file.Role* field. Click image:attachments/502267994/502366264.gif[attachments/502267994/502366264] to delete the entire column.
+* Click the *file.Role* field. Click image:/502267994/502366264.gif[attachments/502267994/502366264] to delete the entire column.
 * Click the *file.Type* field. Replace its content with *"Internal"* (do not forget to enter the quotes into the text field!). This value means that the field *ldap.employeeType* is filled with the constant "Internal" because all of the identities coming from New-HR are treated as internal employees.
 * Scroll up and down the mapping list to make sure that no red attributes remain You will find *file.Country* again. Replace it with *file.EMPL.Land*.
 * Locate the line that composes the cn (see the *Output* column). This is an example of a predefined mapping function *lStringCompose*. It combines the two attributes LastName and FirstName from the file and separates them with a blank. If one of these attributes is empty, it does not add the blank. The value is then stored in a variable 'cn' to be used in the next function.
@@ -1498,7 +1498,7 @@ Now you can start the workflow run. In DirX Identity Manager -> *Connectivity* -
 
 * Click the *Structure* tab in the running workflow's open status window. Two icons for the two activities of the workflow are displayed. The icons change color during the workflow run from yellow (not yet started) to blue (running). After the run, the icons should either be green (the workflow run was successful) or red (the run was not successful). When the icon is light red, it indicates that minor problems occurred (warning). Perhaps some entries could not be processed correctly but most of the workflow ran correctly.
 +
-image:attachments/502267994/501317716.gif?width=486[attachments/502267994/501317716,width=486]
+image:/502267994/501317716.gif?width=486[attachments/502267994/501317716,width=486]
 
 Leave the Structure window open for now (do not click *Close*). We'll need it for the next exercise.
 
@@ -1522,23 +1522,23 @@ Now we'll look at the status information provided for this activity.
 
 Click the *Activity* *Status* *Data* tab (if it is not already displayed). This tab displays some general information, for example the start and end time of this run and the result (Status) which is *closed.completed.ok*. You can also see the exit code the agent returned to DirX Identity. For details, click *Help*.
 
-[[GettingStarted-ViewingInput/OutputData]]
+[[GettingStarted-ViewingInput-OutputData]]
 ====== Viewing Input/Output Data
 
 Now click one of the other tabs to display the files for this specific workflow run that have been saved in the status area. The saved files can be configuration files ("ini" files or script files) in the *Config* tab, input and output files in the *Input/Output* tab and trace or report files in the *Trace* tab.
 
-* Select one of the list entries and then click image:attachments/502267994/502071386.gif[attachments/502267994/502071386] to view the content of each file. Note that you can select the editor with which you view the file with the *file.editor* property in the *dxi.cfg* file. See "Customizing DirX Identity Manager" in the _DirX Identity Connectivity Administration Guide_ for details.
-* In the *Input/Output* tab, click the entry *data.txt* in *Input* and then click image:attachments/502267994/502268007.gif[attachments/502267994/502268007] (if you leave the cursor over this button, the help pop-up text *Displays the file content* is displayed for a few seconds). This action displays the TXT file content that was imported into the directory. Close the editor window.
+* Select one of the list entries and then click image:/502267994/502071386.gif[attachments/502267994/502071386] to view the content of each file. Note that you can select the editor with which you view the file with the *file.editor* property in the *dxi.cfg* file. See "Customizing DirX Identity Manager" in the _DirX Identity Connectivity Administration Guide_ for details.
+* In the *Input/Output* tab, click the entry *data.txt* in *Input* and then click image:/502267994/502268007.gif[attachments/502267994/502268007] (if you leave the cursor over this button, the help pop-up text *Displays the file content* is displayed for a few seconds). This action displays the TXT file content that was imported into the directory. Close the editor window.
 +
-image:attachments/502267994/501973145.gif?width=447[attachments/502267994/501973145,width=447]
+image:/502267994/501973145.gif?width=447[attachments/502267994/501973145,width=447]
 
 [[GettingStarted-ViewingTraceInformation]]
 ====== Viewing Trace Information
 
 The *Trace* tab contains a *Process Data* field that contains information about the workflow run that the DirX Identity server has generated. The entry shows the executable that has been run and the corresponding command line parameters.
 
-* Click the *Trace* tab, then click image:attachments/502267994/501612629.gif[attachments/502267994/501612629] to the right of *Process Data:*. You can see a lot of information like the *AgentRunTime* (the job needed about 6 seconds), the generated *CommandLine* and the *Executable* that was run. In this case, the meta controller (*metacp*) was started. Close the editor window.
-* Now select the *trace.trc* file in the *Trace:* field. Click image:attachments/502267994/502136945.gif[attachments/502267994/502136945] to open the trace file. Because minimum trace information was configured and no error occurred during the workflow run, the statistics are the interesting part of the information here. The meta controller reports *Number of file entries*: 9 and *Successful Additions*: 9.
+* Click the *Trace* tab, then click image:/502267994/501612629.gif[attachments/502267994/501612629] to the right of *Process Data:*. You can see a lot of information like the *AgentRunTime* (the job needed about 6 seconds), the generated *CommandLine* and the *Executable* that was run. In this case, the meta controller (*metacp*) was started. Close the editor window.
+* Now select the *trace.trc* file in the *Trace:* field. Click image:/502267994/502136945.gif[attachments/502267994/502136945] to open the trace file. Because minimum trace information was configured and no error occurred during the workflow run, the statistics are the interesting part of the information here. The meta controller reports *Number of file entries*: 9 and *Successful Additions*: 9.
 
 [[GettingStarted-ViewingStatistics]]
 ====== Viewing Statistics
@@ -1596,11 +1596,11 @@ This section also provides information how automatic assignment works.
 Now let's look at the created data entries. In DirX Identity Manager -> *Provisioning* -> *Users*:
 
 * Open the tree *Users* -> *My-Company* -> *Product Testing*.
-* There should be 17 entries now including the user facet (click the refresh button image:attachments/502267994/501022836.gif[attachments/502267994/501022836] if they're not visible). Our new workflow added 9 additional entries.
+* There should be 17 entries now including the user facet (click the refresh button image:/502267994/501022836.gif[attachments/502267994/501022836] if they're not visible). Our new workflow added 9 additional entries.
 * Click the entry *Bader Hans* and then the tab *General* (if not yet selected).
 * Check that the attributes *Name*, *Last* *Name*, *First* *Name*, *Title*, *Employee Type* and *Employee* *Number* are set correctly as well as the *Master* (NEWHR) and *Identifier* (NHH8753) attributes.
 * The *Location* tab shows the *Country* attribute.
-* The *Organization* tab shows the *Organizational Unit* attribute which represents the link to the related business object. Click the link button image:attachments/502267994/501547120.gif[attachments/502267994/501547120] to view this object. View the title, the description and the *Department Number* attribute. Close the Window. The user attribute Department Number in the Organization tab is set to the same value. This shows that users can inherit attributes from business objects.
+* The *Organization* tab shows the *Organizational Unit* attribute which represents the link to the related business object. Click the link button image:/502267994/501547120.gif[attachments/502267994/501547120] to view this object. View the title, the description and the *Department Number* attribute. Close the Window. The user attribute Department Number in the Organization tab is set to the same value. This shows that users can inherit attributes from business objects.
 * The *Operational* tab shows that the entry is in the ENABLED state. In our mapping for the workflow we have set the dxrState attribute to NEW. The change to the ENABLED state was performed by the EventBasedUserResolution workflow that was triggered by the meta controller and that ran in background. If you are fast enough you can see the NEW state for some time during the import operation.
 
 Now let's look at the user's privileges.
@@ -1653,7 +1653,7 @@ Another concept is, to assign roles directly from the import workflow (for examp
 
 This exercise shows how to change a workflow's configuration. In this example, we will change the NewHR2Ident workflow to set some additional attributes.
 
-[[GettingStarted-CheckingUserBader'sAttributes]]
+[[GettingStarted-CheckingUserBadersAttributes]]
 ==== Checking User Bader's Attributes
 
 First, we'll use DirX Identity Manager's *Provisioning* -> *User* view to look at user Bader's attributes:
@@ -1661,7 +1661,7 @@ First, we'll use DirX Identity Manager's *Provisioning* -> *User* view to look a
 * In *Provisioning* -> *Users* -> *My-Company* -> *Product* *Testing*, open *Bader Hans*.
 * On the *General* tab, the *Description* field, and on the *Relationships* tab, the *Manager* field is not set.
 
-[[GettingStarted-ChangingtheWorkflow'sParameters]]
+[[GettingStarted-ChangingtheWorkflowsParameters]]
 ==== Changing the Workflow's Parameters
 
 Now we'll use DirX Identity Manager's *Connectivity* view and run the Configure a Workflow wizard to change some of the *NewHR2Ident* workflow's parameters:
@@ -1684,10 +1684,10 @@ In the Configure a Workflow wizard, click the *Target Selected Attributes* step 
 
 In the Configure a Workflow wizard, click the *Attribute* *Mapping* step to change the mapping definition:
 
-* In *Input* *arguments*, click *file.EMPL.EntryDate*, then click image:attachments/502267994/501252160.gif[attachments/502267994/501252160] to create a new empty mapping line above it. Select *file.EMPL.Comment* in *Input arguments*, *lStringEscape* in *Mapping* *function* (it escapes some special characters if present) and *ldap.description* in *Output*.
-* In *Input* *arguments*, click *"dxrUser"* then click image:attachments/502267994/502005893.gif[attachments/502267994/502005893] to create a new empty mapping line.
+* In *Input* *arguments*, click *file.EMPL.EntryDate*, then click image:/502267994/501252160.gif[attachments/502267994/501252160] to create a new empty mapping line above it. Select *file.EMPL.Comment* in *Input arguments*, *lStringEscape* in *Mapping* *function* (it escapes some special characters if present) and *ldap.description* in *Output*.
+* In *Input* *arguments*, click *"dxrUser"* then click image:/502267994/502005893.gif[attachments/502267994/502005893] to create a new empty mapping line.
 * In *Mapping* *function*, select *lDNcreate.*
-* In *Input* *arguments*, add these fields, using image:attachments/502267994/501481572.gif[attachments/502267994/501481572] to create additional lines in the column: +
+* In *Input* *arguments*, add these fields, using image:/502267994/501481572.gif[attachments/502267994/501481572] to create additional lines in the column: +
 "CN" +
 file.EMPL.Manager +
 "OU" +
@@ -1752,7 +1752,7 @@ Now restart DirX Identity's Java-based Identity Server (IdS-J) to reload the obj
 [[GettingStarted-CheckingtheNewConnectedSystem]]
 ===== Checking the New Connected System
 
-Open the new tree *ou=new-ldap* (click the refresh button image:attachments/502267994/501153912.gif[attachments/502267994/501153912] if it's not visible). You'll see an accounts and a groups subtree. The accounts subtree contains 9 accounts, while the groups subtree contains two groups. Four accounts are linked to the Firmware Tests group, and five accounts are linked to the Software Tests group.
+Open the new tree *ou=new-ldap* (click the refresh button image:/502267994/501153912.gif[attachments/502267994/501153912] if it's not visible). You'll see an accounts and a groups subtree. The accounts subtree contains 9 accounts, while the groups subtree contains two groups. Four accounts are linked to the Firmware Tests group, and five accounts are linked to the Software Tests group.
 
 [[GettingStarted-AddingtheTargetSystem]]
 ==== Adding the Target System
@@ -1874,7 +1874,7 @@ First we'll use DirX Identity Manager to run the New-LDAP target system's valida
 
 Next, we'll view the created entries under the New-LDAP target system node:
 
-* In *Provisioning* -> *Target* *Systems* -> *New-LDAP*, open the *accounts* and *groups* folders. You can see the 9 accounts and the two groups (click the refresh button image:attachments/502267994/502431812.gif[attachments/502267994/502431812] if they're not visible).
+* In *Provisioning* -> *Target* *Systems* -> *New-LDAP*, open the *accounts* and *groups* folders. You can see the 9 accounts and the two groups (click the refresh button image:/502267994/502431812.gif[attachments/502267994/502431812] if they're not visible).
 * Click *Bader Hans*. You can see on the *Operational* tab that this account is in the state IMPORTED and in the connected system state ENABLED, which means that the account is active (not disabled) and it is currently controlled from the target system (IMPORTED).
 * The *LDAP* tab shows the employee number in *Employee number* and the distinguished name in the connected system in *PrimaryKey*.
 * In the *Member of* tab you can see that this account is a member of the *Software Tests* group. *Assignment* *State* is IMPORTED, too and it is marked as a direct assignment, which means that this membership is controlled by the target system.
@@ -1991,7 +1991,7 @@ A simple way to assign the Software Tests group to all Product Testing departmen
 
 * Select *Privileges* -> *Permissions* -> *Corporate Permissions* -> *Department Specific*.
 * Click *Test Tasks* and then *Edit*.
-* In *Assigned* *Groups*, search for *Name* *begins with* *s*. Click the *Software* *Tests* group of the *New-LDAP* target system and use image:attachments/502267994/501940278.gif[attachments/502267994/501940278] to assign it to this permission.
+* In *Assigned* *Groups*, search for *Name* *begins with* *s*. Click the *Software* *Tests* group of the *New-LDAP* target system and use image:/502267994/501940278.gif[attachments/502267994/501940278] to assign it to this permission.
 * Click *Save*.
 
 DirX Identity resolves the affected users immediately and assigns new users to this group.
@@ -2006,7 +2006,7 @@ Now we'll look at the New-LDAP target system's accounts and the Software Tests g
 
 From this information, you can see that assignment of a group to a permission is sufficient to bring the accounts and group memberships under DirX Identity's control.
 
-[[GettingStarted-CreatingaNewPermission"FirmwareTests"]]
+[[GettingStarted-CreatingaNewPermission-FirmwareTests]]
 ===== Creating a New Permission "Firmware Tests"
 
 For the Firmware Tests group, we'll create a role by hand, including a permission. First we'll create the permission:
@@ -2015,7 +2015,7 @@ For the Firmware Tests group, we'll create a role by hand, including a permissio
 * Right-click *Department* *Specific* and select *New* -> *Permission*.
 * Set *Name* to *Firmware* *Tests* and enter a description for the permission. Select the *Assigned Groups* tab and assign the *Firmware* *Tests* group from the *New-LDAP* target system. Click *OK*.
 
-[[GettingStarted-CreatingaNewRole"FirmwareTests"]]
+[[GettingStarted-CreatingaNewRole-FirmwareTests]]
 ===== Creating a New Role "Firmware Tests"
 
 Now we'll create the Firmware Tests role and assign the Firmware Tests permission to it:
@@ -2148,7 +2148,7 @@ First we need to add a new resource family of the New-LDAP target system to the 
 * Create a new resource family in the *My-Company* folder. Enter *New-LDAP* in *Name* and provide a description of the resource family.
 * Open *Connectivity Configuration Data* -> *Configuration* -> *DirX Identity Servers* -> *Java Servers* -> *My-Company*.
 * Click the *My-Company-S1-*_machine_ server with your machine name and click *Edit.*
-* Select the *Resource Families* tab and select *New-LDAP* from the *Available* resources. Add this to the *Selected* resource families by clicking the image:attachments/502267994/501317712.gif[attachments/502267994/501317712] button. By default, a number of two threads is added to the Java server for the selected resource family. You may change this number in the column *Thread number*. Click *Save*.
+* Select the *Resource Families* tab and select *New-LDAP* from the *Available* resources. Add this to the *Selected* resource families by clicking the image:/502267994/501317712.gif[attachments/502267994/501317712] button. By default, a number of two threads is added to the Java server for the selected resource family. You may change this number in the column *Thread number*. Click *Save*.
 
 [[GettingStarted-RestartingtheJava-basedIdentityServer]]
 ===== Restarting the Java-based Identity Server
@@ -2187,7 +2187,7 @@ Before we try to change a password, we should first make sure that the *New-LDAP
 ** *Connectivity Configuration Data* -> *Workflows* -> *My-Company* -> *Main* -> *Target Realtime* -> *Intranet Portal* -> *SetPassword in Intranet*
 ** *Connectivity Configuration Data* -> *Workflows* -> *My-Company* -> *Main* -> *Target Realtime* -> *LDAP* -> *SetPassword in LDAP*
 
-[[GettingStarted-ChangingUserDuplan'sPassword]]
+[[GettingStarted-ChangingUserDuplansPassword]]
 ===== Changing User Duplan's Password
 
 Now we'll use the DirX Identity Web Center to change a user password:
@@ -2277,51 +2277,3 @@ You can also use Web Admin to look at the server log files when something in pas
 
 * Click *Java Server* -> *Logging* -> *View log files*
 
-=== Attachments:
-
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501907532.gif[att_3_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501940270.gif[att_4_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501284971.gif[att_5_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/502399044.gif[att_2_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501416062.gif[att_1_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501317708.gif[att_10_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501940274.gif[att_8_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/502169704.gif[att_6_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/502366260.gif[att_11_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/502366264.gif[att_24_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501645366.gif[att_14_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501907536.gif[att_13_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/502235259.gif[att_9_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501383221.gif[att_12_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/502005885.gif[att_7_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501547116.gif[att_23_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/502005889.gif[att_16_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/502005893.gif[att_32_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501940278.gif[att_36_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501874820.gif[att_20_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/502235263.gif[att_17_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501317712.gif[att_37_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/502268007.gif[att_26_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/502071386.gif[att_25_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/502235267.gif[att_22_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/502136945.gif[att_28_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501022836.gif[att_29_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501153912.gif[att_34_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/502071390.gif[att_15_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501547120.gif[att_30_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501481572.gif[att_33_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/502431812.gif[att_35_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501350497.gif[att_42_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501612629.gif[att_27_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501842031.gif[att_21_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501252160.gif[att_31_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501842035.gif[att_19_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501973145.gif[att_39_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501317716.gif[att_38_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501874824.gif[att_41_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501284975.gif[att_40_for_502267994.gif] (image/gif) +
-image:images/icons/bullet_blue.gif[images/icons/bullet_blue,width=8,height=8] link:attachments/502267994/501514298.gif[att_18_for_502267994.gif] (image/gif) +
-
-Document generated by Confluence on Jul 03, 2024 14:01
-
-http://www.atlassian.com/[Atlassian]
