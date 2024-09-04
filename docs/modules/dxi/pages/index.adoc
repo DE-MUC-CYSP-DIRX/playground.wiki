@@ -1,3 +1,5 @@
+= index
+
 [[title-heading]]
 == [#title-text]#Space Details:#
 
@@ -12,18 +14,18 @@
 
 === Available Pages:
 
-* link:pages/DirX-Identity-V8.10-SP2_497680389[DirX Identity V8.10 SP2]
-** link:pages/Documentation_501940226[Documentation]
-*** link:pages/Introduction_501022729[Introduction]
-**** link:pages/Challenge_502300686[Challenge]
-**** link:pages/Overview_501350431[Overview]
-**** link:pages/Glossary_501678118[Glossary]
-*** link:pages/Tutorial_501842013[Tutorial]
-**** link:pages/Getting-Started_502267994[Getting Started]
-**** link:pages/Tutorials_502005954[Tutorials]
-**** link:pages/Sample-Domain_503283770[Sample Domain]
-*** link:pages/Provisioning-Administration-Guide_504201235[Provisioning Administration Guide]
-**** link:pages/Managing-the-Provisioning-System_504463382[Managing the Provisioning System]
-**** link:pages/Planning-Checklist_504660043[Planning Checklist]
-**** link:pages/User-Management_506724354[User Management]
+* link:DirX-Identity-V8.10-SP2_497680389[DirX Identity V8.10 SP2]
+** link:Documentation_501940226[Documentation]
+*** link:Introduction_501022729[Introduction]
+**** link:Challenge_502300686[Challenge]
+**** link:Overview_501350431[Overview]
+**** link:Glossary_501678118[Glossary]
+*** link:Tutorial_501842013[Tutorial]
+**** link:Getting-Started_502267994[Getting Started]
+**** link:Tutorials_502005954[Tutorials]
+**** link:Sample-Domain_503283770[Sample Domain]
+*** link:Provisioning-Administration-Guide_504201235[Provisioning Administration Guide]
+**** link:Managing-the-Provisioning-System_504463382[Managing the Provisioning System]
+**** link:Planning-Checklist_504660043[Planning Checklist]
+**** link:User-Management_506724354[User Management]
 
