@@ -1,0 +1,18 @@
+.Overview
+* xref:ROOT:pages:index.adoc[Start]
+
+.xref:dxi:index.adoc[DirX Identity]
+* xref:DirX-Identity-V8.10-SP2_497680389.adoc[DirX Identity V8.10 SP2]
+** xref:Documentation_501940226.adoc[Documentation]
+*** xref:Introduction_501022729.adoc[Introduction]
+**** xref:Challenge_502300686.adoc[Challenge]
+**** xref:Overview_501350431.adoc[Overview]
+**** xref:Glossary_501678118.adoc[Glossary]
+*** xref:Tutorial_501842013.adoc[Tutorial]
+**** xref:Getting-Started_502267994.adoc[Getting Started]
+**** xref:Tutorials_502005954.adoc[Tutorials]
+**** xref:Sample-Domain_503283770.adoc[Sample Domain]
+*** xref:Provisioning-Administration-Guide_504201235.adoc[Provisioning Administration Guide]
+**** xref:Managing-the-Provisioning-System_504463382.adoc[Managing the Provisioning System]
+**** xref:Planning-Checklist_504660043.adoc[Planning Checklist]
+**** xref:User-Management_506724354.adoc[User Management]
