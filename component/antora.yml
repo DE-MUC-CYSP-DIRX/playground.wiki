@@ -1,0 +1,3 @@
+name: DirX Docs Test with Antora
+version: 1.0.0
+start_page: component:ROOT:firsttestpage.asciidoc
