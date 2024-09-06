@@ -1,7 +1,7 @@
-[#_request_workflows_]
+[#request_workflows]
 = Request Workflows
 
-[#_using_request_workflows_]
+[#using_request_workflows]
 == Using Request Workflows
 
 You can use request workflows for a variety of tasks, including:
@@ -13,7 +13,7 @@ You can use request workflows for a variety of tasks, including:
 * Performing certifications
 * Performing service management tasks
 
-[#_understanding_creation_workflows_]
+[#understanding_creation_workflows]
 === Understanding Creation Workflows
 
 Creation workflows allow you to place controls on the object creation process.Let's look at several typical examples:
@@ -147,7 +147,7 @@ Because role creation is a complex task, the workflow takes a two-step approach.
 
 *Notification if EXPIRED (automatic)* - sends an e-mail to an administrator that the workflow has expired (the participants did not respond in time).
 
-[#_understanding_modification_workflows_]
+[#understanding_modification_workflows]
 === Understanding Modification Workflows
 
 This type of workflow allows approval of object modifications if critical attributes are changed.You use attribute policies to define the list of critical attributes for an object type.Managing attribute modification approval comprises these steps:
@@ -191,7 +191,7 @@ The workflow checks these rules and if it detects a violation, it reports it as 
 
 *Warning:* You can bypass these checks by editing the attributes for approval in the attribute policy with a native LDAP editor (for example, DirX Identity's Data View).However, this action may result in unexpected problems that are not covered by product support.
 
-[#_understanding_assignment_workflows_]
+[#understanding_assignment_workflows]
 === Understanding Assignment Workflows
 
 This type of workflow only handles the approval of privilege assignments.In this section, we:
@@ -325,7 +325,7 @@ You should thoroughly define which privileges need approval and only define appr
 
 The re-approval feature is even more critical than the approval feature because it generates approval requests fairly frequently.Thus we recommend that you make sure that it's really necessary to set up re-approval for a specific privilege.Re-approval makes sense for highly critical access to business-critical applications as well as for compliance-relevant access rights.
 
-[#_understanding_deletion_workflows_]
+[#understanding_deletion_workflows]
 === Understanding Deletion Workflows
 
 This type of workflow allows approval of object deletions.You use delete policies to define approval for deletion of a specific object type.
@@ -437,7 +437,7 @@ The object deletion workflow functions as follows:
 * The deletion procedure used depends on the type of object and the audit settings.Users and Privileges are not directly deleted.Instead the status is set to DELETED and the end date is set.The CleanupObjects rule (typically part of a Tcl-based workflow) needs to be run to delete the object completely.This deletion may be delayed until the history (audit) information is removed from the object entry.
 * Other objects are immediately deleted.
 
-[#_understanding_certification_workflows_]
+[#understanding_certification_workflows]
 === Understanding Certification Workflows
 
 Certification workflows allow you to certify various object types.DirX Identity currently supports workflows for certification campaigns, which means that you can verify and clean up the manual assignments of a privilege to users.
@@ -454,7 +454,7 @@ For details about certification campaigns, read the DirX Identity Use Case Docum
 
 The certification campaign workflows are normal assignment workflows.For more information about this type of workflow, see the section "Guidelines for Approving Privilege Assignments".
 
-[#_understanding_service_management_workflows_]
+[#understanding_service_management_workflows]
 === Understanding Service Management Workflows
 
 Service management workflows help to perform tasks in a service management environment (ticket-based workflows).

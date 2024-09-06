@@ -1,7 +1,7 @@
-[#_workflow_architectures_]
+[#workflow_architectures]
 = Workflow architectures
 
-[#_understanding_the_default_application_workflow_technology_]
+[#understanding_the_default_application_workflow_technology]
 == Understanding the Default Application Workflow Technology
 
 The default applications are constructed from three different workflow architectures:
@@ -16,7 +16,7 @@ This chapter provides the following information about these workflows:
 * "Understanding Java-based Workflows" describes the architecture used for the Java-based default connectivity workflows and how to customize them to your requirements.
 * "Understanding Tcl-based Workflows" describes the architecture used for the Tcl-based default connectivity workflows and how to customize them to your requirements.
 
-[#_understanding_request_workflows_]
+[#understanding_request_workflows]
 === Understanding Request Workflows
 
 This section provides information about Java-based workflows, including information about:
@@ -2756,7 +2756,7 @@ Request workflows can be quite complex.Therefore we recommend intensive testing.
 * Test the workflow in a test environment.Use collections in conjunction with the transport feature to transfer tested workflows between test and production environments.
 * While in a development or test environment, set up the Map Mail Address field to your mail address.Then you can evaluate and adjust notification mails easily.
 
-[#_understanding_java_based_workflows_]
+[#understanding_java_based_workflows]
 === Understanding Java-based Workflows
 
 This section provides information about Java-based workflows, including information about:
@@ -4181,7 +4181,7 @@ You can start a combined workflow with the DirX Identity Manager by using Run wo
 
 Using a combined workflow (instead of scheduling each workflow separately with a given start time) guarantees that the workflows are started in sequence one after the other and ensures that there are no overlays or gaps between the workflows.For example, you can define a combined workflow that first performs a source import from a database, next performs a source import from SAP and then performs user resolution for these imported users.
 
-[#_understanding_tcl_based_workflows_]
+[#understanding_tcl_based_workflows]
 === Understanding Tcl-based Workflows
 
 The sections in this chapter include information about Tcl-based workflows:
