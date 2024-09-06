@@ -16,3 +16,18 @@
 **** xref:Managing-the-Provisioning-System_504463382.adoc[Managing the Provisioning System]
 **** xref:Planning-Checklist_504660043.adoc[Planning Checklist]
 **** xref:User-Management_506724354.adoc[User Management]
+
+.Application Development Guide
+* xref:dxi:ch1_applsref.adoc#Workflow architectures[Workflow architectures]
+** xref:dxi:ch1_applsref.adoc#Understanding the Default Application Workflow Technology[Understanding the Default Application Workflow Technology]
+*** xref:dxi:ch1_applsref.adoc#Understanding Request Workflows[Understanding Request Workflows]
+*** xref:dxi:ch1_applsref.adoc#Understanding Java-based Workflows[Understanding Java-based Workflows]
+*** xref:dxi:ch1_applsref.adoc#Understanding Tcl-based Workflows[Understanding Tcl-based Workflows]
+* xref:dxi:ch2_reqWFs.adoc#Request Workflows[Request Workflows]
+** xref:dxi:ch2_reqWFs.adoc#Using Request Workflows[Using Request Workflows]
+*** xref:dxi:ch2_reqWFs.adoc#Understanding Creation Workflows[Understanding Creation Workflows]
+*** xref:dxi:ch2_reqWFs.adoc#Understanding Modification Workflows[Understanding Modification Workflows]
+*** xref:dxi:ch2_reqWFs.adoc#Understanding Assignment Workflows[Understanding Assignment Workflows]
+*** xref:dxi:ch2_reqWFs.adoc#Understanding Deletion Workflows[Understanding Deletion Workflows]
+*** xref:dxi:ch2_reqWFs.adoc#Understanding Certification Workflows[Understanding Certification Workflows]
+*** xref:dxi:ch2_reqWFs.adoc#Understanding Service Management Workflows[Understanding Service Management Workflows]
