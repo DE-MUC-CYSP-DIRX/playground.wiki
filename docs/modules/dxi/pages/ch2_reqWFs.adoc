@@ -1,5 +1,7 @@
+[#_request_workflows_]
 = Request Workflows
 
+[#_using_request_workflows_]
 == Using Request Workflows
 
 You can use request workflows for a variety of tasks, including:
@@ -11,9 +13,10 @@ You can use request workflows for a variety of tasks, including:
 * Performing certifications
 * Performing service management tasks
 
+[#_understanding_creation_workflows_]
 === Understanding Creation Workflows
 
-Creation workflows allow you to place controls on the object creation process. Let's look at several typical examples:
+Creation workflows allow you to place controls on the object creation process.Let's look at several typical examples:
 
 *User Self Registration Workflows* - the *Customer Self Registration* workflow allows for self registration of a customer
 
@@ -136,7 +139,7 @@ Because role creation is a complex task, the workflow takes a two-step approach.
 
 *Notification if Rejected* (automatic) - typically sends an e-mail notification to the initiator of this workflow if the participants of *Approve* *Role* *Creation* reject the role creation request.
 
-*Perform Administrative Tasks* (people) - notifies the role administrator that a preliminary role object has been created and requests that he completes the role definition. This action may include tasks like setting the role ID, assigning permissions, role parameters and senior roles (and perhaps these additional objects must be created first), assigning users as owners and role administrators and defining approval and re-approval parameters.
+*Perform Administrative Tasks* (people) - notifies the role administrator that a preliminary role object has been created and requests that he completes the role definition.This action may include tasks like setting the role ID, assigning permissions, role parameters and senior roles (and perhaps these additional objects must be created first), assigning users as owners and role administrators and defining approval and re-approval parameters.
 
 *Notification if Role Request Completed* (automatic) - typically sends an e-mail notification to the initiator of this workflow when the role administrator can complete the role definition successfully.
 
@@ -144,9 +147,10 @@ Because role creation is a complex task, the workflow takes a two-step approach.
 
 *Notification if EXPIRED (automatic)* - sends an e-mail to an administrator that the workflow has expired (the participants did not respond in time).
 
+[#_understanding_modification_workflows_]
 === Understanding Modification Workflows
 
-This type of workflow allows approval of object modifications if critical attributes are changed. You use attribute policies to define the list of critical attributes for an object type. Managing attribute modification approval comprises these steps:
+This type of workflow allows approval of object modifications if critical attributes are changed.You use attribute policies to define the list of critical attributes for an object type.Managing attribute modification approval comprises these steps:
 
 * Enabling attribute modification approval via the *Attribute* *Modification* *Approval* flag of the domain object.
 * Configuring the corresponding attribute policies for each object type (critical attributes). +
@@ -154,7 +158,7 @@ Note: either create your own attribute policies or copy the default policies to 
 
 Each matching policy results in the start of one workflow.
 
-The next section provides an example for a user attribute modification workflow. You can set up similar modification workflows for other object types.
+The next section provides an example for a user attribute modification workflow.You can set up similar modification workflows for other object types.
 
 ==== User Modification Workflows
 
@@ -178,18 +182,19 @@ The attribute modification workflow functions as follows:
 
 This feature is not applicable for:
 
-* Properties that depend on a master object. In this case, the change of the master attribute must be approved rather than the change of the dependent attribute. For more information, see the section "Using the Master Attribute" in the section "Customizing Objects" in the _DirX Identity Customization Guide_.
-* Properties that are used as system properties for privilege assignment. The privilege assignments are handled by extra assignment approval workflows.
+* Properties that depend on a master object.In this case, the change of the master attribute must be approved rather than the change of the dependent attribute.For more information, see the section "Using the Master Attribute" in the section "Customizing Objects" in the _DirX Identity Customization Guide_.
+* Properties that are used as system properties for privilege assignment.The privilege assignments are handled by extra assignment approval workflows.
 * Properties that are calculated automatically by the system to set some states or other system relevant values.
-* Properties that are specific properties holding a set of individual properties. For example, dxrRPValues cannot be chosen, select dxrRPValues(c) or dxrRPValues(l) instead.
+* Properties that are specific properties holding a set of individual properties.For example, dxrRPValues cannot be chosen, select dxrRPValues(c) or dxrRPValues(l) instead.
 
 The workflow checks these rules and if it detects a violation, it reports it as an error message when the policy is saved.
 
-*Warning:* You can bypass these checks by editing the attributes for approval in the attribute policy with a native LDAP editor (for example, DirX Identity's Data View). However, this action may result in unexpected problems that are not covered by product support.
+*Warning:* You can bypass these checks by editing the attributes for approval in the attribute policy with a native LDAP editor (for example, DirX Identity's Data View).However, this action may result in unexpected problems that are not covered by product support.
 
+[#_understanding_assignment_workflows_]
 === Understanding Assignment Workflows
 
-This type of workflow only handles the approval of privilege assignments. In this section, we:
+This type of workflow only handles the approval of privilege assignments.In this section, we:
 
 * Describe how approval works.
 * Examine the 4-eye approval, automatic (notification-only) approval and risk approval workflows.
@@ -310,27 +315,28 @@ Note that links between privileges allow only the operations *assign* and *remov
 When talking about approval of assignments, you should be aware that many privilege assignments in a company do not require approval. For example, consider the following policies:
 
 * All of your employees - internal and external ones - are to have a Windows account and an e-mail box. This policy is best implemented with a provisioning rule that provides a basic role. Approval does not make sense in this case.
-* All of your internal employees are to have access to public pages in your intranet. This policy is best handled with a provisioning rule that acts on the attribute value employeeType=Internal. Approval does not make sense in this case.
+* All of your internal employees are to have access to public pages in your intranet.This policy is best handled with a provisioning rule that acts on the attribute value employeeType=Internal.Approval does not make sense in this case.
 
-There are a lot of other cases where approval does not make sense. A good rule of thumb is to determine whether or not you required approval for a privilege when your process was paper-based. Another important issue is to check whether a privilege is compliance-relevant and should therefore be approved.
+There are a lot of other cases where approval does not make sense.A good rule of thumb is to determine whether or not you required approval for a privilege when your process was paper-based.Another important issue is to check whether a privilege is compliance-relevant and should therefore be approved.
 
-You should thoroughly define which privileges need approval and only define approval workflows for these items. Otherwise you end up with a lot of unnecessary overhead, which results in additional costs and time-consuming processes because approval costs time.
+You should thoroughly define which privileges need approval and only define approval workflows for these items.Otherwise you end up with a lot of unnecessary overhead, which results in additional costs and time-consuming processes because approval costs time.
 
 ==== Guidelines for Re-Approving Privilege Assignments
 
-The re-approval feature is even more critical than the approval feature because it generates approval requests fairly frequently. Thus we recommend that you make sure that it's really necessary to set up re-approval for a specific privilege. Re-approval makes sense for highly critical access to business-critical applications as well as for compliance-relevant access rights.
+The re-approval feature is even more critical than the approval feature because it generates approval requests fairly frequently.Thus we recommend that you make sure that it's really necessary to set up re-approval for a specific privilege.Re-approval makes sense for highly critical access to business-critical applications as well as for compliance-relevant access rights.
 
+[#_understanding_deletion_workflows_]
 === Understanding Deletion Workflows
 
-This type of workflow allows approval of object deletions. You use delete policies to define approval for deletion of a specific object type.
+This type of workflow allows approval of object deletions.You use delete policies to define approval for deletion of a specific object type.
 
 Managing object deletion approval comprises these steps:
 
 * Configuring a *Delete Policy* that contains all object types whose deletion is to be approved. +
 Note: either create your own attribute policies or copy the default policies to prevent overwritten policies during upgrade installation.
-* Defining one or more deletion request workflows for each of these object types. In the When Applicable section of the workflow, set the operation to *delete* and the subject field to the corresponding object type.
+* Defining one or more deletion request workflows for each of these object types.In the When Applicable section of the workflow, set the operation to *delete* and the subject field to the corresponding object type.
 
-Note that you can only define a deletion policy for an object type (for example, roles). It is not possible to define a policy for a portion of the objects.
+Note that you can only define a deletion policy for an object type (for example, roles).It is not possible to define a policy for a portion of the objects.
 
 Hint: You can specify different object descriptions as a workaround, but this task requires that you set up a mapping section. For example, you could add a custom flag to the object "Request workflow for deletion" and then include this flag into the mapping section of your object descriptions.
 
@@ -422,18 +428,19 @@ image::ch2_reqWFs/image12.gif[Delete Role Workflow]
 The workflow shown in the figure contains the following activities:
 
 * *Approval of Object Deletion* (people) - requests that the role administrators must approve the deletion of a role.
-* *Apply Change* (automatic) - changes the LDAP role entry if the participants of the previous step accepted the deletion. Up to this point, the deletion request existed only as an order object within the workflow instance.
+* *Apply Change* (automatic) - changes the LDAP role entry if the participants of the previous step accepted the deletion.Up to this point, the deletion request existed only as an order object within the workflow instance.
 * *Notification if Rejected* (automatic) - typically sends an e-mail notification to the initiator of this workflow if the participants reject the modification request.
 * *Notification if EXPIRED (automatic)* - sends an e-mail to an administrator that the workflow has expired (the participants did not respond in time).
 
 The object deletion workflow functions as follows:
 
-* The deletion procedure used depends on the type of object and the audit settings. Users and Privileges are not directly deleted. Instead the status is set to DELETED and the end date is set. The CleanupObjects rule (typically part of a Tcl-based workflow) needs to be run to delete the object completely. This deletion may be delayed until the history (audit) information is removed from the object entry.
+* The deletion procedure used depends on the type of object and the audit settings.Users and Privileges are not directly deleted.Instead the status is set to DELETED and the end date is set.The CleanupObjects rule (typically part of a Tcl-based workflow) needs to be run to delete the object completely.This deletion may be delayed until the history (audit) information is removed from the object entry.
 * Other objects are immediately deleted.
 
+[#_understanding_certification_workflows_]
 === Understanding Certification Workflows
 
-Certification workflows allow you to certify various object types. DirX Identity currently supports workflows for certification campaigns, which means that you can verify and clean up the manual assignments of a privilege to users.
+Certification workflows allow you to certify various object types.DirX Identity currently supports workflows for certification campaigns, which means that you can verify and clean up the manual assignments of a privilege to users.
 
 To use this type of certification, perform these steps:
 
@@ -445,8 +452,9 @@ For details about certification campaigns, read the DirX Identity Use Case Docum
 
 ==== Certification Campaign Workflows
 
-The certification campaign workflows are normal assignment workflows. For more information about this type of workflow, see the section "Guidelines for Approving Privilege Assignments".
+The certification campaign workflows are normal assignment workflows.For more information about this type of workflow, see the section "Guidelines for Approving Privilege Assignments".
 
+[#_understanding_service_management_workflows_]
 === Understanding Service Management Workflows
 
 Service management workflows help to perform tasks in a service management environment (ticket-based workflows).

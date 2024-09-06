@@ -1,12 +1,14 @@
+[#_workflow_architectures_]
 = Workflow architectures
 
+[#_understanding_the_default_application_workflow_technology_]
 == Understanding the Default Application Workflow Technology
 
 The default applications are constructed from three different workflow architectures:
 
-* Request workflows, which handle self-service and delegated administration requests that may require authorization by one or more human approvers. Request workflows operate inside the DirX Identity Store and allow you to define processes like creating a new user or modifying a user's attributes and manage the approvals that are often required as part of these processes. Request workflows can work with any DirX Identity object type, for example, roles or policies. Request workflows can automatically trigger Java-based or Tcl-based workflows to provision the resulting identity data updates to the connected systems. The default request workflows provided with DirX Identity are available in the DirX Identity Manager's *Provisioning* view group.
-* Java-based workflows, which handle both real-time and scheduled provisioning and synchronization. Java-based workflows work mainly with the user, account and group objects in the Identity Store and the source and connected systems. They operate primarily outside of the Identity Store and perform the provisioning / synchronization of identity data between source systems and the Identity Store and between connected systems and the Identity Store. (Note that it is possible to build Java-based workflows that work from the Identity Store to the Identity Store; the DirX Identity maintenance workflows are representatives of this type.) The runtime environment for Java-based workflows is provided by the Java-based Identity Server (IdS-J). The default Java-based workflows provided with DirX Identity are available in Identity Manager's *Connectivity* view group
-* Tcl-based workflows, which handle scheduled provisioning and synchronization using the DirX Identity meta controller (*metacp*) and agents. Like the Java-based workflows, Tcl-based workflows work mainly with the user, account and group objects in the Identity Store and the source and connected systems, operate primarily outside of the Identity Store (the maintenance workflows are the exception) and provision and synchronize between the source systems, connected systems, and Identity Store. The runtime environment for Tcl-based workflows is provided by the C++-based Identity Server (IdS-C). Like the Java-based workflows, the default Tcl-based workflows provided with DirX Identity are available in Identity Manager's *Connectivity* view group.
+* Request workflows, which handle self-service and delegated administration requests that may require authorization by one or more human approvers.Request workflows operate inside the DirX Identity Store and allow you to define processes like creating a new user or modifying a user's attributes and manage the approvals that are often required as part of these processes.Request workflows can work with any DirX Identity object type, for example, roles or policies.Request workflows can automatically trigger Java-based or Tcl-based workflows to provision the resulting identity data updates to the connected systems.The default request workflows provided with DirX Identity are available in the DirX Identity Manager's *Provisioning* view group.
+* Java-based workflows, which handle both real-time and scheduled provisioning and synchronization.Java-based workflows work mainly with the user, account and group objects in the Identity Store and the source and connected systems.They operate primarily outside of the Identity Store and perform the provisioning / synchronization of identity data between source systems and the Identity Store and between connected systems and the Identity Store.(Note that it is possible to build Java-based workflows that work from the Identity Store to the Identity Store; the DirX Identity maintenance workflows are representatives of this type.) The runtime environment for Java-based workflows is provided by the Java-based Identity Server (IdS-J).The default Java-based workflows provided with DirX Identity are available in Identity Manager's *Connectivity* view group
+* Tcl-based workflows, which handle scheduled provisioning and synchronization using the DirX Identity meta controller (*metacp*) and agents.Like the Java-based workflows, Tcl-based workflows work mainly with the user, account and group objects in the Identity Store and the source and connected systems, operate primarily outside of the Identity Store (the maintenance workflows are the exception) and provision and synchronize between the source systems, connected systems, and Identity Store.The runtime environment for Tcl-based workflows is provided by the C++-based Identity Server (IdS-C).Like the Java-based workflows, the default Tcl-based workflows provided with DirX Identity are available in Identity Manager's *Connectivity* view group.
 
 This chapter provides the following information about these workflows:
 
@@ -14,6 +16,7 @@ This chapter provides the following information about these workflows:
 * "Understanding Java-based Workflows" describes the architecture used for the Java-based default connectivity workflows and how to customize them to your requirements.
 * "Understanding Tcl-based Workflows" describes the architecture used for the Tcl-based default connectivity workflows and how to customize them to your requirements.
 
+[#_understanding_request_workflows_]
 === Understanding Request Workflows
 
 This section provides information about Java-based workflows, including information about:
@@ -2748,11 +2751,12 @@ If you need additional jar files, place them into the same folder.
 
 ==== Testing Request Workflows
 
-Request workflows can be quite complex. Therefore we recommend intensive testing. Use these methods:
+Request workflows can be quite complex.Therefore we recommend intensive testing.Use these methods:
 
-* Test the workflow in a test environment. Use collections in conjunction with the transport feature to transfer tested workflows between test and production environments.
-* While in a development or test environment, set up the Map Mail Address field to your mail address. Then you can evaluate and adjust notification mails easily.
+* Test the workflow in a test environment.Use collections in conjunction with the transport feature to transfer tested workflows between test and production environments.
+* While in a development or test environment, set up the Map Mail Address field to your mail address.Then you can evaluate and adjust notification mails easily.
 
+[#_understanding_java_based_workflows_]
 === Understanding Java-based Workflows
 
 This section provides information about Java-based workflows, including information about:
@@ -4167,16 +4171,17 @@ You can combine a set of Java-based workflows into a "combined workflow" and def
 
 For a combined workflow, you select a sequence of workflows. All activities of the selected workflows are copied into the combined workflow (the referenced workflow is only referenced, not changed). Start conditions are adapted so that the activities are started in the defined sequence.
 
-The activities are named _worklow_name_*-*_join_*-*_sequence**-**nr_. Activity __n__+1 is started after activity _n_ has finished.
+The activities are named _worklow_name_*-*_join_*-*_sequence**-**nr_.Activity __n__+1 is started after activity _n_ has finished.
 
 For every workflow that is included in the combined workflow, you can also define whether or not it should stop if the preceding workflow or activity finishes with the state WARNING.
 
-To create a combined workflow, use the New menu and select *Combined* *Realtime* *Workflow*. In the Workflow Sequence tab, insert the workflows in the order you want to run them.
+To create a combined workflow, use the New menu and select *Combined* *Realtime* *Workflow*.In the Workflow Sequence tab, insert the workflows in the order you want to run them.
 
 You can start a combined workflow with the DirX Identity Manager by using Run workflow from the context menu at the combined workflow object or you can define a schedule for the combined workflow.
 
-Using a combined workflow (instead of scheduling each workflow separately with a given start time) guarantees that the workflows are started in sequence one after the other and ensures that there are no overlays or gaps between the workflows. For example, you can define a combined workflow that first performs a source import from a database, next performs a source import from SAP and then performs user resolution for these imported users.
+Using a combined workflow (instead of scheduling each workflow separately with a given start time) guarantees that the workflows are started in sequence one after the other and ensures that there are no overlays or gaps between the workflows.For example, you can define a combined workflow that first performs a source import from a database, next performs a source import from SAP and then performs user resolution for these imported users.
 
+[#_understanding_tcl_based_workflows_]
 === Understanding Tcl-based Workflows
 
 The sections in this chapter include information about Tcl-based workflows:
@@ -4187,7 +4192,7 @@ The sections in this chapter include information about Tcl-based workflows:
 
 ==== Tcl-based Connectivity Architecture
 
-The Tcl-based connectivity architecture is based on a standard script that is designed to handle all transfers between two connected directories in one step. For two-step workflows (which require an additional agent to access the target connected directory’s API), the standard script handles the meta controller (*metacp*) step.
+The Tcl-based connectivity architecture is based on a standard script that is designed to handle all transfers between two connected directories in one step.For two-step workflows (which require an additional agent to access the target connected directory’s API), the standard script handles the meta controller (*metacp*) step.
 
 The connectivity standard script can be controlled by about 60 parameters and also by optional user hook routines. It is structured into the following logical sections:
 
