@@ -1,3 +1,4 @@
+[#configuring_custom_scenarios]
 = Configuring Custom Scenarios
 
 Creating a customized DirX Identity scenario both in the Provisioning and Connectivity configuration and maintaining its objects can be a complex task. DirX Identity provides easy-to-use, comprehensive tools to simplify this task. You can use the Identity Manager *Provisioning* and *Connectivity* views to create identity creation, maintenance, and provisioning workflows that are consistent with the target system structure in your Provisioning domain.

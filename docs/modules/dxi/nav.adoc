@@ -29,3 +29,4 @@
 ** xref:dxi:ch2_reqWFs.adoc#understanding_deletion_workflows[Understanding Deletion Workflows]
 ** xref:dxi:ch2_reqWFs.adoc#understanding_certification_workflows[Understanding Certification Workflows]
 ** xref:dxi:ch2_reqWFs.adoc#understanding_service_management_workflows[Understanding Service Management Workflows]
+* xref:dxi:ch3_configScen.adoc#configuring_custom_scenarios[Configuring Custom Scenarios]
