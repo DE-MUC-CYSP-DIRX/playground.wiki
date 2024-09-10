@@ -100,23 +100,26 @@ Before we start with the creation procedure, be aware that the structure for clu
 
 Here is an example that shows how you can use this structure:
 
-Target Systems +
-UNIX-Clusters +
-Linux-Cluster +
-Linux1 +
-Linux2 +
-... +
-Linux__n__ +
-Windows-Clusters +
-Europe-Cluster +
-ADS-EU1 +
-ADS-EU2 +
-... +
-US-Cluster +
-ADS-US1 +
-ADS-US2 +
-... +
+[literal]
+....
+Target Systems
+    UNIX-Clusters
+    Linux-Cluster
+        Linux1
+        Linux2
+        ...
+        Linux<n>
+    Windows-Clusters
+    Europe-Cluster
+        ADS-EU1
+        ADS-EU2
+        ...
+    US-Cluster
+        ADS-US1
+        ADS-US2
+        ...
 Other-Clusters +
+    ...
 ....
 
 The UNIX-Clusters folder comprises a Linux-Cluster with the target systems Linux1 to Linux__n__. The configuration of each cluster is identical except for some specific parameters like server addresses and bind profiles. The Windows clusters in this example are structured according to areas.
@@ -139,16 +142,17 @@ Now you can create additional cluster target systems:
 * Use the target system wizard again, but do not select additional workflows. Remember that you can use one provisioning workflow for all target systems in a cluster. Delete the *Configuration* folder beneath the target system created again by the target system wizard, because you'll use the one you moved up one level after you created the first target system.
 * For every created target system, set these parameters:
 * Set the *Connected Directory* link on the General tab to the same connected directory as the first target system.
-* Create an account object, for example, named *bindaccount*, for the purpose of binding to the connected system beneath the *Accounts* or *Accounts* *and* *Groups* container. Account objects are not allowed to be created under a different container. Then move it up one level in the Data View to exclude it from synchronization to the connected system. The link to this bind account is set in the *Bind* *Parameters* section in the *Server* *Connection* tab of the target system. Set the password of this account in the Data View *userPassword* attribute. This action sets the *dxmPassword* accordingly. Using an existing account that is linked to a user can cause problems because the workflow may no longer be able to log in to the connected system if the password is changed. Therefore we recommend using a separate bind account where you manage the password manually. As this account may be used as access for password modifications, it must have sufficient access rights (preferably an administrator account) in the connected system. +
- +
-Note: The *dxrName* attribute of the bind account must contain the bind user name in the form _domain_*\*_user name_.
+* Create an account object, for example, named *bindaccount*, for the purpose of binding to the connected system beneath the *Accounts* or *Accounts* *and* *Groups* container. Account objects are not allowed to be created under a different container. Then move it up one level in the Data View to exclude it from synchronization to the connected system. The link to this bind account is set in the *Bind* *Parameters* section in the *Server* *Connection* tab of the target system. Set the password of this account in the Data View *userPassword* attribute. This action sets the *dxmPassword* accordingly. Using an existing account that is linked to a user can cause problems because the workflow may no longer be able to log in to the connected system if the password is changed. Therefore we recommend using a separate bind account where you manage the password manually. As this account may be used as access for password modifications, it must have sufficient access rights (preferably an administrator account) in the connected system.
+
+NOTE: The *dxrName* attribute of the bind account must contain the bind user name in the form _domain_*\*_user name_.
+
 * Set all other necessary parameters on the Workflow Configuration (for some target system types this tab is called Server Connection), Connector Configuration and Environment Properties tabs. These parameters are specific to the target system. Keep in mind that all target systems in the cluster use the same cluster workflows configured in the Connectivity view group. +
  +
 If, for example, you want to specify some connection-specific properties like the following ones for the SapECCUMConnector: +
- +
-<property name="client" value=800/> +
-<property name="accessToCUA" value="FALSE"/> +
- +
++
+`<property name="client" value=800/> +
+<property name="accessToCUA" value="FALSE"/>` +
++
 you must specify those properties as _tag_*=*_value_ pairs (client=800, accessToCUA=FALSE) in the Connector Configuration tab - or directly dxmSpecificAttributes in the Data View - of the Provisioning Target System object. +
  +
 The _tag_*=*_value_ pairs specified in the Connector Configuration or Server Connection tabs are stored in the LDAP attribute dxmSpecificAttributes and added to the <connection> section of the specific target system connector on workflow execution. +
@@ -157,12 +161,12 @@ The _tag_*=*_value_ pairs specified in the Environment Properties tab are stored
  +
 Note that some attributes like the base nodes for accounts and groups exist both in the Provisioning-side target system and the Connectivity-side connected directory. The Connectivity-side attributes, if specified, are overwritten by the target system attributes when the workflow runs for that specific target system.
 * If the target system type of the cluster is *OpenICF*, every target system contains an additional tab where bind parameters and server address/port and the bundle-specific parameters are stored for the OpenICF server. Like the target system itself, the OpenICF server bind profile requires an additional account object which is referenced here; to exclude it from any synchronization, we recommend placing this account object alongside the target systems in the cluster. If several OpenICF servers belong to the cluster, but the bind password is the same for all of them, one such account object is sufficient; otherwise several must be created. One additional restriction applies to target systems in an OpenICF cluster: while DirX Identity can process the address *localhost*, the OpenICF server does not recognize a "root", so using localhost” results in an error.
-* All the specific attributes in the Workflow Configuration, Connector Configuration, Environment Properties and OpenICF Server Configuration (for OpenICF) tabs are read from the default configuration on the Connectivity side and need only be present on the Provisioning side if the value differs for the target system. If no value is present in the target system, the default is evaluated. For OpenICF, where the server configuration is comprised of several bundle-specific attributes and the necessary bind profile attributes, this means:
-
-{empty}1) If only one bundle is used (which we expect to be the main case), the bundle-specific attributes can be used from the workflow and need not be entered in every target system.
-
-{empty}2) If the same password is used in all OpenICF servers in the cluster, the bind profile can be used from the connected directory and need not be entered in every target system, thus also making the additional bind account redundant.
-
-{empty}3) If only one OpenICF server is used, the bind profile and the server address/port can be used from the connected directory/service and need not be entered in every target system, thus again making the additional bind account redundant.
-
+* All the specific attributes in the Workflow Configuration, Connector Configuration, Environment Properties and OpenICF Server Configuration (for OpenICF) tabs are read from the default configuration on the Connectivity side and need only be present on the Provisioning side if the value differs for the target system. If no value is present in the target system, the default is evaluated. For OpenICF, where the server configuration is comprised of several bundle-specific attributes and the necessary bind profile attributes, this means: +
++
+{empty}1) If only one bundle is used (which we expect to be the main case), the bundle-specific attributes can be used from the workflow and need not be entered in every target system. +
+ +
+{empty}2) If the same password is used in all OpenICF servers in the cluster, the bind profile can be used from the connected directory and need not be entered in every target system, thus also making the additional bind account redundant. +
+ +
+{empty}3) If only one OpenICF server is used, the bind profile and the server address/port can be used from the connected directory/service and need not be entered in every target system, thus again making the additional bind account redundant. +
++
 {empty}4) For all other cases, remember that the values entered on the Connectivity side are used. They must only be entered in the actual target system if they differ.
