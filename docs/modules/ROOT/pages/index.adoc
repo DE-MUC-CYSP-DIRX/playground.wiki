@@ -1,5 +1,0 @@
-= Nav
-
-== Content
-
-Check out the xref:dxi:index.adoc[Cool DXI AsciiDoc Pages] to get an impression of how the wiki works.
