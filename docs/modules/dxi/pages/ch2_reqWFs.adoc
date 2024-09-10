@@ -1,8 +1,5 @@
-[#request_workflows]
-= Request Workflows
-
 [#using_request_workflows]
-== Using Request Workflows
+= Using Request Workflows
 
 You can use request workflows for a variety of tasks, including:
 
@@ -14,7 +11,7 @@ You can use request workflows for a variety of tasks, including:
 * Performing service management tasks
 
 [#understanding_creation_workflows]
-=== Understanding Creation Workflows
+== Understanding Creation Workflows
 
 Creation workflows allow you to place controls on the object creation process.Let's look at several typical examples:
 
@@ -32,7 +29,7 @@ Creation workflows allow you to place controls on the object creation process.Le
 
 These examples of creation workflows show that you can build various types of creation workflows that satisfy your organizational and process requirements. We recommend that you streamline your processes when defining request workflows so that they are fast and flexible but still maintain regulatory compliance.
 
-==== User Self Registration Workflows
+=== User Self Registration Workflows
 
 Self registration workflows have a special function: they are triggered by a user that is not yet registered within DirX Identity. To handle this case, DirX Identity uses the special and reserved user ANYONE, which has the limited access rights defined by access policies that are sufficient to perform the self registration process. See the access policies for ANYONE under *Policies* -> *Access Policies* -> *Default ->* *Request Workflow Definitions* for more information. You need to supply a password for ANYONE in the file _install_path_*\web\webCenter\WEB-INF* to enable the self registration process.
 
@@ -63,7 +60,7 @@ The Customer Self Registration workflow contains the following activities
 
 *Notification if EXPIRED (automatic)* - sends an e-mail to an administrator that the workflow has expired. Obviously the participants did not react in time.
 
-==== Create User Workflows
+=== Create User Workflows
 
 You can create users in various ways. The following figure shows a typical workflow for administrative user creation:
 
@@ -86,7 +83,7 @@ The workflow shown in the figure contains the following activities:
 
 *Notification if EXPIRED (automatic)* - sends an e-mail to an administrator that the workflow has expired (the participants did not respond in time).
 
-==== Create Persona Workflows
+=== Create Persona Workflows
 
 You can create personas in various ways. The following figure shows a typical workflow for administrative persona creation:
 
@@ -101,13 +98,13 @@ All of the other activities for the create persona workflow are the same as the 
 
 See the section "Customizing Persona Create Workflows" in the chapter "Customizing Program Logic" in the _DirX Identity Customization Guide_ for information on how to configure the Persona from User activity.
 
-==== Create User Facet Workflows
+=== Create User Facet Workflows
 
 You can create user facets in the same ways as for personas. The workflow for creating a user facet is basically the same as the workflow for creating a persona described in the section "Create Persona Workflows". The only difference is the first automatic activity *User Facet from User*, which sets default values for the new user facet taken from the associated user and configured in the object description *UserFacetFromUser.xml*.
 
 See the section "Customizing User Facet Create Workflows" in the chapter "Customizing Program Logic" in the _DirX Identity Customization Guide_ for information on how to configure the *User Facet from User* activity.
 
-==== Create Functional User Workflows
+=== Create Functional User Workflows
 
 You can create functional users in various ways. The following figure shows a typical workflow for administrative functional user creation:
 
@@ -122,7 +119,7 @@ All of the other activities for the create functional user workflow are the same
 
 See the section "Customizing Functional User Create Workflows" in the chapter "Customizing Program Logic" in the _DirX Identity Customization Guide_ for information on how to configure the Functional User from User activity.
 
-==== Create Privilege Workflows
+=== Create Privilege Workflows
 
 There are also many ways to define a workflow for a role - or more generally, a privilege - request. The following figure shows a typical workflow definition:
 
@@ -148,7 +145,7 @@ Because role creation is a complex task, the workflow takes a two-step approach.
 *Notification if EXPIRED (automatic)* - sends an e-mail to an administrator that the workflow has expired (the participants did not respond in time).
 
 [#understanding_modification_workflows]
-=== Understanding Modification Workflows
+== Understanding Modification Workflows
 
 This type of workflow allows approval of object modifications if critical attributes are changed.You use attribute policies to define the list of critical attributes for an object type.Managing attribute modification approval comprises these steps:
 
@@ -160,7 +157,7 @@ Each matching policy results in the start of one workflow.
 
 The next section provides an example for a user attribute modification workflow.You can set up similar modification workflows for other object types.
 
-==== User Modification Workflows
+=== User Modification Workflows
 
 The following figure shows a typical attribute modification workflow that is triggered by a change of the dxroulink or dxrlocationlink attributes.
 
@@ -192,7 +189,7 @@ The workflow checks these rules and if it detects a violation, it reports it as 
 *Warning:* You can bypass these checks by editing the attributes for approval in the attribute policy with a native LDAP editor (for example, DirX Identity's Data View).However, this action may result in unexpected problems that are not covered by product support.
 
 [#understanding_assignment_workflows]
-=== Understanding Assignment Workflows
+== Understanding Assignment Workflows
 
 This type of workflow only handles the approval of privilege assignments.In this section, we:
 
@@ -201,7 +198,7 @@ This type of workflow only handles the approval of privilege assignments.In this
 * Explain how to set up approval workflows for different assignment operation types.
 * Give some guidelines for determining when to implement privilege assignment approval and re-approval.
 
-==== How Approval Works
+=== How Approval Works
 
 The following figure illustrates the approval process in DirX Identity Provisioning.
 
@@ -223,7 +220,7 @@ Changing an existing assignment or deleting an assignment also triggers an appro
 
 Let's look at three examples of approval workflows: 4-eye approval, automatic (notification only) approval and risk approval.
 
-===== 4-Eye Approval
+==== 4-Eye Approval
 
 You can approve privilege assignments in various ways. A typical approval type is 4-eye approval if you assign a privilege to a user. Both the manager of the user and the manager of the privilege must approve. The following figure shows an example of this workflow:
 
@@ -248,7 +245,7 @@ This workflow contains the following activities:
 
 Note: For details about configuration with access policies, see the subsection "Policies for Approvals" in the section "Delegated Administration" in the chapter "Managing Policies" in the _DirX Identity Provisioning Administration Guide_.
 
-===== Automatic (Notification Only) Approval
+==== Automatic (Notification Only) Approval
 
 Another example is a workflow that simply sends a notification when a privilege is assigned to a user. In this example, the workflow informs a user that he has received the "Signature Level 1" privilege with some valuable hints about using it:
 
@@ -261,7 +258,7 @@ This workflow consists of these activities:
 
 *Notification if EXPIRED (automatic)* - sends an e-mail to an administrator that the workflow has expired. Obviously the participants did not react in time.
 
-===== Risk Approval
+==== Risk Approval
 
 In a risk approval workflow, the first activity calculates the new risk level that would become effective if the assignment was approved. If the risk level is computed to high (is equal to 3), an additional approval step *Approval by Company Head* must be executed if *Approve* *by* *Privilege* *Manager* has been accepted. The following figure shows an example of this workflow:
 
@@ -292,7 +289,7 @@ This workflow contains the following activities:
 
 Note: For details about configuration with access policies, see the subsection "Policies for Approvals" in the section "Delegated Administration" in the chapter "Managing Policies" in the _DirX Identity Provisioning Administration Guide_.
 
-==== Understanding Assignment Operation Types
+=== Understanding Assignment Operation Types
 
 DirX Identity can distinguish between several operation types for assignments. These operation types are available:
 
@@ -310,7 +307,7 @@ You can set up workflows for specific operation types either from a privilege vi
 
 Note that links between privileges allow only the operations *assign* and *remove*.
 
-==== Guidelines for Approving Privilege Assignments
+=== Guidelines for Approving Privilege Assignments
 
 When talking about approval of assignments, you should be aware that many privilege assignments in a company do not require approval. For example, consider the following policies:
 
@@ -321,12 +318,12 @@ There are a lot of other cases where approval does not make sense.A good rule of
 
 You should thoroughly define which privileges need approval and only define approval workflows for these items.Otherwise you end up with a lot of unnecessary overhead, which results in additional costs and time-consuming processes because approval costs time.
 
-==== Guidelines for Re-Approving Privilege Assignments
+=== Guidelines for Re-Approving Privilege Assignments
 
 The re-approval feature is even more critical than the approval feature because it generates approval requests fairly frequently.Thus we recommend that you make sure that it's really necessary to set up re-approval for a specific privilege.Re-approval makes sense for highly critical access to business-critical applications as well as for compliance-relevant access rights.
 
 [#understanding_deletion_workflows]
-=== Understanding Deletion Workflows
+== Understanding Deletion Workflows
 
 This type of workflow allows approval of object deletions.You use delete policies to define approval for deletion of a specific object type.
 
@@ -346,7 +343,7 @@ The next sections provide
 * a list of object types that support deletion workflows.
 * an example of a role deletion workflow. You can set up similar modification workflows for other object types.
 
-==== Deletion Procedure
+=== Deletion Procedure
 
 The deletion procedure depends on the object type and whether auditing is enabled. The basic procedure is shown in the next figure.
 
@@ -364,7 +361,7 @@ The procedure comprises these steps:
 . If auditing is disabled, the object-specific procedure is performed immediately. In most cases, this is a direct deletion of the object.
 . If auditing is enabled, history / audit information is written to the objects into the attribute dxrHistory. This means that objects cannot be deleted immediately; they are set to the DELETED state. You must set up workflows for history extraction and object deletion, which guarantees that no audit information is lost.
 
-==== Supported Object Types
+=== Supported Object Types
 
 Deletion workflows are not yet supported for all object types. The following types are currently supported (the deletion procedure is briefly described):
 
@@ -418,7 +415,7 @@ Business Objects
 
 *Projects* - direct deletion
 
-==== Role Deletion Workflow
+=== Role Deletion Workflow
 
 The following figure shows a typical delete workflow that is triggered by a deletion of a role. This workflow is started when the delete policy for roles is active.
 
@@ -438,7 +435,7 @@ The object deletion workflow functions as follows:
 * Other objects are immediately deleted.
 
 [#understanding_certification_workflows]
-=== Understanding Certification Workflows
+== Understanding Certification Workflows
 
 Certification workflows allow you to certify various object types.DirX Identity currently supports workflows for certification campaigns, which means that you can verify and clean up the manual assignments of a privilege to users.
 
@@ -450,12 +447,12 @@ To use this type of certification, perform these steps:
 
 For details about certification campaigns, read the DirX Identity Use Case Document _Certification Campaigns_.
 
-==== Certification Campaign Workflows
+=== Certification Campaign Workflows
 
 The certification campaign workflows are normal assignment workflows.For more information about this type of workflow, see the section "Guidelines for Approving Privilege Assignments".
 
 [#understanding_service_management_workflows]
-=== Understanding Service Management Workflows
+== Understanding Service Management Workflows
 
 Service management workflows help to perform tasks in a service management environment (ticket-based workflows).
 
@@ -466,7 +463,7 @@ DirX Identity currently supports two use cases:
 
 For more information about service management use cases, read the DirX Identity Use Case Document Service Management.
 
-==== Manual Provisioning Workflows
+=== Manual Provisioning Workflows
 
 DirX Identity currently supports only workflows for manual provisioning, which means that you can handle manual provisioning for systems that are not (yet) connected to the Identity Store.
 
@@ -498,7 +495,7 @@ The manual provisioning workflow works as follows:
 
 For more information about manual provisioning, refer to the DirX Identity Use Case Document _Service Management_.
 
-==== Process Ticket Workflows
+=== Process Ticket Workflows
 
 DirX Identity supports workflows to process incoming tickets from source ticket systems. These tickets are converted into DirX Identity orders that are processed by a corresponding request workflow.
 

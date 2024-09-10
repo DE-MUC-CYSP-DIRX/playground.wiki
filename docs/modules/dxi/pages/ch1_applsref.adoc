@@ -1,8 +1,5 @@
-[#workflow_architectures]
-= Workflow architectures
-
 [#understanding_the_default_application_workflow_technology]
-== Understanding the Default Application Workflow Technology
+= Understanding the Default Application Workflow Technology
 
 The default applications are constructed from three different workflow architectures:
 
@@ -17,14 +14,14 @@ This chapter provides the following information about these workflows:
 * "Understanding Tcl-based Workflows" describes the architecture used for the Tcl-based default connectivity workflows and how to customize them to your requirements.
 
 [#understanding_request_workflows]
-=== Understanding Request Workflows
+== Understanding Request Workflows
 
 This section provides information about Java-based workflows, including information about:
 
 * Request workflow architecture
 * Customizing request workflows
 
-==== Request Workflow Architecture
+=== Request Workflow Architecture
 
 You can use request workflows for a variety of tasks, including:
 
@@ -53,7 +50,7 @@ DirX Identity Provisioning handles request workflows of any complexity with a wi
 
 The next section discusses the application of request workflows and provides some examples that explain the features in more detail.
 
-===== Understanding Activity Types
+==== Understanding Activity Types
 
 Request workflows consist of steps that we call "activities". Three basic types of request workflow activity exist:
 
@@ -107,7 +104,7 @@ DirX Identity supplies the following default *conditional activities*:
 
 * *Wait for child workflows* is a conditional activity that waits for completion of child workflows. It checks whether child workflows are started. If so, it stops further execution of the workflow. If a child workflow finishes, it notifies this activity about its completion, its states, and the changes it performed if the flag *Track Changes in Child Workflow* was checked at the preceding Apply Order activity. Parent and child workflows must be correctly and consistently configured. In the parent workflow, the *Wait for child workflows* activity requires a preceding *Apply Order* activity where you can set the aforementioned flag. If all child workflows are finished, workflow execution continues.
 
-===== About the Activity Sub-Structure
+==== About the Activity Sub-Structure
 
 Request workflow activities have a fixed sub-structure that makes workflow design easier and keeps workflow definitions simple. The following figure illustrates this sub-structure:
 
@@ -124,7 +121,7 @@ Activity sub-structure elements are:
 
 The main step is always present and must be defined. All other steps are optional. You can activate and deactivate them as required. An active step is shown in yellow, while an inactive step is shown in gray.
 
-===== Understanding Notifications
+==== Understanding Notifications
 
 You can define explicit or implicit notifications:
 
@@ -134,7 +131,7 @@ You can define explicit or implicit notifications:
 
 In some cases, it is up to you to choose between an explicit or implicit notification. Implicit notifications help to keep workflow definitions simple by reducing superfluous or recurring information.
 
-===== HTML Notifications
+==== HTML Notifications
 
 You can send notifications in plain text or in HTML format.
 
@@ -189,11 +186,11 @@ To play with this example, for example, in the My-Company sample domain:
 * Assign the privilege to a user.
 * An approval workflow should be started and the mail should be sent.
 
-===== Understanding Request Workflow States
+==== Understanding Request Workflow States
 
 The states of the request workflow and its activities are closely related. This section describes request workflow states and activity states.
 
-====== Types of Request Workflow States
+===== Types of Request Workflow States
 
 A request workflow object has two types of state:
 
@@ -232,7 +229,7 @@ If parallel activities must all succeed, this state is also reached if one of th
 
 See the section "Request Workflow Error Handling" for more information.
 
-====== Understanding Request Workflow Activity States
+===== Understanding Request Workflow Activity States
 
 The following figure illustrates the request workflow activity states:
 
@@ -272,13 +269,13 @@ The workflow calculates participants in an activity by evaluating:
 * If participant constraints are defined and the exception thrown is *ConstraintViolationException*, the routine (Java class) that the workflow designer has written to calculate the constraints can set the state and application state to any value and return it to the workflow engine. Thus in this case, the workflow designer has complete control over these values.
 * If participant constraints are defined and the exception thrown is _not_ *ConstraintViolationException*, the workflow's General Error activity starts and sets this activity and the workflow state to *Failed.Prepare* to indicates a serious error.
 
-===== Understanding the Full Checker
+==== Understanding the Full Checker
 
 The full checker is a built-in service to handle running request workflow instances. It runs on a regular basis and checks all entries that are still in a "running" state for special conditions.
 
 The full check that works on all running workflows is no longer needed, thus the checkallinterval is set to 0 to disable it by default.
 
-====== Full Check for Expired Workflows and Activities
+===== Full Check for Expired Workflows and Activities
 
 Checks for expired workflows and activities.
 
@@ -294,7 +291,7 @@ The filter for activity instances is:
 
 This type of the full checker runs every 30 minutes by default.
 
-====== Full Check for All Running Workflows
+===== Full Check for All Running Workflows
 
 Checks all instances in state running for these conditions:
 
@@ -308,7 +305,7 @@ The filter to search for these instances is:
 
 By default, this type of the full checker is disabled. If it is enabled, it is started automatically about 1 minute after server start.
 
-====== Full Checker Configuration
+===== Full Checker Configuration
 
 You can change the full checker intervals in the *server.xml* for request workflows under this path:
 
@@ -347,7 +344,7 @@ and
 [source,xml]
 <checkallinterval>0</checkallinterval> <!-- service disabled -->
 
-===== Request Workflow Error Handling
+==== Request Workflow Error Handling
 
 The request workflow service handles various types of errors. See the section "Understanding Request Workflow States" for details.
 
@@ -362,7 +359,7 @@ The request workflow service calls the *General* *Error* activity once during ea
 
 You can configure an *ErrorHandler* for workflow timeout (status FAILED.EXPIRED). Simply add this activity to your workflow definition. It should not be connected to any other activity. It sends an e-mail if the workflow times out.
 
-===== Nationalizing Request Workflows
+==== Nationalizing Request Workflows
 
 People activities within request workflows create dynamic pages in Web Center. For complete nationalization of Web Center pages, you need to
 
@@ -373,7 +370,7 @@ The next section describes the nationalization concept for dynamic pages.
 
 Note that DirX Identity is delivered by default with message items in the locales *en* and *de*.
 
-====== Understanding Request Workflow Nationalization
+===== Understanding Request Workflow Nationalization
 
 DirX Identity's concept for nationalization of dynamic Web Pages and also mail content is based on the Java concept for nationalization. A text element can keep one or more message items that are replaced during runtime with text that corresponds to the user's requested language.
 
@@ -432,7 +429,7 @@ This is an automatically generated mail. Please do not reply.
 
 Note that message items can contain variables, for example ${workflow.subject.cn} that are replaced during runtime with the corresponding value, in this case the common name of the subject. For more information about this concept, see the section "Using Variable Substitution" in the _DirX Identity Application Development Guide_.
 
-====== Using the Nationalization Wizard
+===== Using the Nationalization Wizard
 
 Some fields within DirX Identity support nationalization. Typical fields are the subject or the body of a mail definition.
 
@@ -450,7 +447,7 @@ In edit mode, these menu items are visible:
 
 *Show resolved text* - click this item to resolve all message items to the language definitions defined by the *Default Language* field in the domain object.
 
-====== Organizing Message Topics
+===== Organizing Message Topics
 
 To optimize nationalization message management, you can define messages at two locations:
 
@@ -459,7 +456,7 @@ To optimize nationalization message management, you can define messages at two l
 
 Use both methods to structure your message catalog. Try to reuse messages as much as possible.
 
-====== Customizing Request Workflow Nationalization
+===== Customizing Request Workflow Nationalization
 
 DirX Identity provides three methods for customizing request workflow nationalization:
 
@@ -469,7 +466,7 @@ DirX Identity provides three methods for customizing request workflow nationaliz
 
 *Custom default message items* (under the path *Nationalization -> Customer Extensions*) - if you need additional central message item definitions, define them under this folder. Use folders to structure the items accordingly. Set up items for all required locales.
 
-====== Using an External Nationalization Editor
+===== Using an External Nationalization Editor
 
 You can use the built-in features of the Identity Manager to create and maintain message items, particularly if you create new workflow definitions with the corresponding message items in the primary language.
 
@@ -571,7 +568,7 @@ To import exported and edited nationalization information files:
 
 Note that the import method automatically calculates the delimiter from the header line in the file.
 
-====== Determining the Language
+===== Determining the Language
 
 The process used to determine the correct language to use differs depending on the DirX Identity feature.
 
@@ -592,7 +589,7 @@ The language that is used to resolve a defined notification object is calculated
 * The Language field of the notification object is evaluated. If this field resolves to a valid language, this language is used. Keep in mind that the resolved message text is shown as *???*_original text_*???* if nationalized messages are not available for that language or if the _original text_ for that language doesn’t exist.
 * If the language cannot be evaluated and resolves to null, English is used by default.
 
-====== Handling Message Items during Runtime
+===== Handling Message Items during Runtime
 
 DirX Identity handles message items during runtime as follows:
 
@@ -635,7 +632,7 @@ Reading and processing the nationalization information during startup or during 
 * Check in the server log files for this string: +
 "Loading resource files takes … ms"
 
-===== Selecting Request Workflows
+==== Selecting Request Workflows
 
 Selection of request workflows is different for creation, modification and assignment workflows and also depends on the calling source (Web Center, Manager or Web Services). The next sections describe request workflow selection for:
 
@@ -643,7 +640,7 @@ Selection of request workflows is different for creation, modification and assig
 * Modification workflows
 * Assignment workflows
 
-====== Creation Workflow Selection
+===== Creation Workflow Selection
 
 The selection methods for creation workflows depend on the calling client:
 
@@ -722,7 +719,7 @@ If only one workflow is found, this workflow is started immediately. If more tha
 
 The same algorithm is applied if the creation for a different object type is requested (for example, a *Role*).
 
-====== Modification Workflow Selection
+===== Modification Workflow Selection
 
 This section describes the request workflow selection methods for modification workflows.
 
@@ -745,7 +742,7 @@ If an attribute policy contains multiple attributes and several of them are chan
 
 Note that Java-based workflows do not evaluate attribute policies due to performance reasons. They only send events if enabled for an object type.
 
-====== Assignment Workflow Selection
+===== Assignment Workflow Selection
 
 DirX Identity provides two mechanisms to select the correct workflow for a specific privilege:
 
@@ -836,7 +833,7 @@ The next steps depend on the direct workflow assignments at the privilege and th
 . If the list is empty and operation type is *create*, an error is returned to the calling routine.
 . Otherwise, it tries to use the workflow for create -> start again with step 2 and type *create*.
 
-===== Executing Request Workflows
+==== Executing Request Workflows
 
 To execute a request workflow, the services calculate the URL to which the HTTP request is to be sent. The steps are:
 
@@ -870,7 +867,7 @@ http://$(dxmAddress):$(dxmDataPort)//RequestWorkflow/reqwfsvc
 [source,url]
 https://$(dxmAddress):$(dxmSecurePort)//RequestWorkflow/reqwfsvc
 
-==== Customizing Request Workflows
+=== Customizing Request Workflows
 
 DirX Identity comes with a set of default request workflows that are sufficient for many purposes. Nevertheless, details must be adapted to the customer environment or new workflows should be created. The following sections explain how to customize the default request workflows:
 
@@ -881,7 +878,7 @@ DirX Identity comes with a set of default request workflows that are sufficient 
 
 For a discussion of request workflow management, see the chapter "Managing Request Workflows" in the _DirX Identity Provisioning Administration Guide_.
 
-===== Using Variable Substitution
+==== Using Variable Substitution
 
 DirX Identity provides an easy-to-use variable substitution mechanism that can be used to:
 
@@ -935,7 +932,7 @@ ${previousParticipants.manager} - retrieves the manager(s) of the previous activ
 
 Use the static selection of the Participants tab of an approval definition to setup such definitions. For a detailed description see the section Participant Calculation below.
 
-====== Elements
+===== Elements
 
 A variable definition looks like this:
 
@@ -966,7 +963,7 @@ $(workflow.subject.manager.mail)
 
 This statement retrieves the mail attribute of the subject's manager.
 
-====== Structures
+===== Structures
 
 This section explains the structures that can occur within request workflows. This has to do with the orders that such a workflow contains.
 
@@ -1013,7 +1010,7 @@ ${workflow.resources[0].dxrassignto@dxrLocationLink.manager.sn} - the surname of
 
 Note that in the examples we access a specific object if multiple objects are available (resources[0]). Use control structures to evaluate complete lists of objects.
 
-====== Server Variables
+===== Server Variables
 
 The Java-based Server reads some variables at startup. The following attributes are available:
 
@@ -1021,7 +1018,7 @@ The Java-based Server reads some variables at startup. The following attributes 
 
 *TechnicalDomain* - the technical domain name for which this server works
 
-====== Workflow Instance
+===== Workflow Instance
 
 The available attributes of a workflow instance are:
 
@@ -1106,7 +1103,7 @@ Examples: the user to be created, the user to assign a privilege, ...
 
 *UID* (string) - the workflow instance's unique ID.
 
-====== Activity Instance
+===== Activity Instance
 
 The available attributes of an activity instance are:
 
@@ -1171,7 +1168,7 @@ Keep in mind that all (string) context variables are stored as specific attribut
 
 *timeout* (string) - the timeout of this activity in milliseconds (ms) (calculated from 1.1.1970).
 
-====== Control Structures
+===== Control Structures
 
 Control structures allow you to generate more complex text structures. Controls are surrounded by <? _statement_ ?>, where the blank between <? and _statement_ is mandatory. Control structures consist of if/else statements for condition handling, for statements for loop handling, and Java statements for defining your own text structures.
 
@@ -1363,7 +1360,7 @@ public class GeneralizedTime2ISO8601 implements JavaPluginExt {
 }
 ----
 
-====== Reduced Run-time Activities
+===== Reduced Run-time Activities
 
 For approval activities, DirX Identity can run in two modes that depend on the setting of the *Reduce Runtime Activities* flag that is visible in the *Participants* tab of a request workflow definition. The meaning of the values is:
 
@@ -1422,7 +1419,7 @@ Dear Mrs. ${to.sn},
 Dear Mr. ${to.sn},
 <? endif ?>
 
-====== Filling the Address Fields
+===== Filling the Address Fields
 
 There are various methods to fill the address fields of a mail template (From, To, CC, BCC). This section explains the features and provides some examples.
 
@@ -1516,7 +1513,7 @@ Dear Mrs./Mr. ${to.sn},
 
 Keep in mind that this kind of approach only works if the *Separate mails* flag is turned on.
 
-====== Participant Calculation
+===== Participant Calculation
 
 You can define participants in many ways. The method described here is easy to understand, powerful and well suited to a directory object structure that works with links.
 
@@ -1573,7 +1570,7 @@ ${workflow.subject.manager} - retrieves the manager +
 ${workflow.subject.secretary} - additionally retrieves the secretary +
 ${workflow.subject.sponsor} - and finally evaluates the sponsor link
 
-====== Tips and Tricks
+===== Tips and Tricks
 
 This section provides some examples of variable substitution as well as valuable tips and tricks.
 
@@ -1635,7 +1632,7 @@ You can create escalation specific mail bodies by evaluating the variable *$\{es
 <? endif ?>
 <? endif ?>
 
-===== Implementing a New Activity
+==== Implementing a New Activity
 
 The preferred way to create a customized job implementation is to leverage the socketed job framework for automatic activities (see the chapter "Implementing a Socketed Job Framework-based Activity" for more details). You only need to define a brand-new activity if the socketed job framework is not sufficient for your needs. This section describes the general steps necessary to define and implement such an activity.
 
@@ -1659,7 +1656,7 @@ For sample sources, see the following folder on your DVD:
 
 *Additions\RequestWorkflows\samples*.
 
-====== Defining Configuration Parameters
+===== Defining Configuration Parameters
 
 The entire workflow configuration is passed to the server as an XML document. The configuration parameters for the job are part of this document. When the server starts the job, it passes am XML configuration object with the <job> element as the parent node. It should conform to the following structure:
 
@@ -1693,7 +1690,7 @@ params:
 
 The <params> element contains a list of <param> sub-elements with your configuration parameters. For each parameter, you specify its name and the value. It's the responsibility of your job implementation to evaluate them.
 
-====== Supplying a Component Description
+===== Supplying a Component Description
 
 To allow Identity Manager to configure an activity with your job, you must supply a component description. The component description extends an abstract object description of an activity. The activity creation wizard searches for activity component descriptions and presents them in a list.
 
@@ -1841,7 +1838,7 @@ The name of your parameter as it is displayed in the property page.
 
 If you entered a list of allowed values in the <element><property> definition, Identity Manager automatically presents them as a combo box.
 
-====== Implementing the Job
+===== Implementing the Job
 
 When an activity is to be started, the IdS-J server loads a class with the name configured in the <classname> sub-element of the <job>. The server expects that this class has a default constructor and implements the interface com.siemens.idm.api.Job.
 
@@ -1887,7 +1884,7 @@ For sample sources, see the following folder on your DVD:
 
 *Additions\RequestWorkflows\samples*.
 
-====== Reading the Job Configuration
+===== Reading the Job Configuration
 
 The IdS-J server provides a convenience class _XmlNodeMapImpl_ that holds the configuration parameters in a Map. Get a parameter string value using the parameter name as a key. Here is a sample snippet for a string and a boolean parameter:
 
@@ -1900,7 +1897,7 @@ _modifySubject = Boolean.valueOf(s);
 
 See also the readConfiguration() method in the sample.
 
-====== Reading the Workflow Instance Data
+===== Reading the Workflow Instance Data
 
 The configuration object passed in the run(...) method allows us to obtain the activity and the workflow instance object as in the following sample snippet:
 
@@ -2007,7 +2004,7 @@ String resourceString = resource.toXMLString();
 
 Note: if you want to modify the resource and store it persistently for further use in follow-up activities, don't use the setter methods. Use the modification object passed in the calling run(...) method. See the section "Modifying the Workflow Instance Data" for more details.
 
-====== Modifying the Workflow Instance Data
+===== Modifying the Workflow Instance Data
 
 Use caution when modifying a subject or a resource in a workflow instance. With a normal class, you expect to use the setter methods to store new or modified values. You can do this for orders, too, but the changes are not stored back in the workflow instance; they are lost when your job ends. To store your changes in the workflow instance and make them available to downstream activities, you must return them to the workflow engine as modifications.
 
@@ -2040,7 +2037,7 @@ modifications.put(RequestWorkflowInstance.KEY_ACT_APPLICATION_STATE, "success");
 
 For more details on changing an order see the section Reading and Changing Orders.
 
-====== Read and Write Context Properties
+===== Read and Write Context Properties
 
 You can use the workflow context to store application-specific information in a request flow activity and then read it later on in a downstream activity. The context allows you to store custom properties as you would in a Java map. You obtain the context from the request workflow instance as shown in the following snippet (for details, see "Reading the Workflow Instance Data"):
 
@@ -2066,7 +2063,7 @@ Obtaining a property from the context is as easy as reading it from a map:
 String test = (String) *ctx.get*("testtest"); +
 logger.info("retrieve testtest:" + ((test !=null) ? test: "nada"));
 
-====== Reading and Changing Orders
+===== Reading and Changing Orders
 
 Subjects and resources in a workflow instance are orders. The section "Reading the Workflow Instance Data" shows how to obtain them from the workflow. Orders implement the interface com.siemens.dxm.api.order.Order.
 
@@ -2122,7 +2119,7 @@ deletes the modification previously produced with *setProperty("delete-mail", "s
 
 A *setProperty("*_name_*",* _value_*)* is not expected here. As empty values delete modifications, only a *setProperty("*_name_*"," ")* can be accepted for the modification.
 
-====== Deploying the Job
+===== Deploying the Job
 
 When you have compiled your job classes and have produced a jar file, you must then deploy it to the IdS-J server. The class loader of the server searches the job-specific classes in a separate folder for your job underneath the server's "confdb/jobs" folder. Suppose we have a job named "sampleJob". We need to create the folder
 
@@ -2130,11 +2127,11 @@ _install_path_*/ids-j-*_domain_*-S*_n_*/confdb/jobs/sampleJob/lib*
 
 You need to place all the jar files your job needs underneath the *lib* subfolder. This is the jar file of your job implementation and optionally other third-party jar files that your job requires (and which are not yet available in the *confdb/common/lib* folder). If the class loader doesn't find a class here, it searches in the *confdb/common/lib* folder.
 
-====== Obtaining a Connection to the Identity Domain
+===== Obtaining a Connection to the Identity Domain
 
 Sometimes custom implementations need an LDAP connection to the Identity domain. There are two methods to obtain this information. We recommend using the job interface described in the following sections. The DomainSessionAccessor method is deprecated.
 
-====== Implementing a Job with access to the Identity Domain
+===== Implementing a Job with access to the Identity Domain
 
 A job interface is available that provides access to the Identity domain, the subject and resource orders, and the job configuration parameters.
 
@@ -2170,7 +2167,7 @@ Deployment
 
 The basic class *com.siemens.idm.jobs.BasicJob* is deployed in the jar file *orderImpl.jar*. Consequently, you can deploy your jar file to *confdb/jobs/order/lib*.
 
-====== Using the DomainSessionAccessor Method
+===== Using the DomainSessionAccessor Method
 
 You can obtain the connection parameters from the IdS-J server using the static method getSessionClone() of the singleton DomainSessionAccessor. Here is a code snippet that shows how to perform this task:
 
@@ -2183,7 +2180,7 @@ netscape.ldap.LDAPConnection ldapcon = session.getLDAPConnection().getLdapConnec
 
 Because this method clones the session, it can create memory problems and thus this method is deprecated. We recommend using the job interface described above.
 
-====== Implementing a User Hook for an applyChange Activity
+===== Implementing a User Hook for an applyChange Activity
 
 ApplyChange activities are used in a request workflow to apply the changes stored in the subject and/or resource orders to the data store. The applyChange activities allow you to add a user hook that is called before and after the application of each order. You can use this user hook to modify the data before the change is applied or to change the order after the change is processed. Changed orders are written back to the workflow instance and can be read in successive activities.
 
@@ -2303,7 +2300,7 @@ Deployment
 
 The interface *siemens.dxr.service.order.api.ApplyChangesUserHook* is deployed in the jar file *dxrServices.jar*. You should deploy your jar file to *confdb/commons/lib*.
 
-===== Implementing a Socketed Job Framework-based Activity
+==== Implementing a Socketed Job Framework-based Activity
 
 The socketed job framework allows you to implement your own automatic activity with minimal configuration effort and Java code writing. The idea is simple: you configure a predefined universal activity type *Run socketed job* which invokes your implementing Java class specified as a common parameter. The framework provides access to the Identity domain, the subject and resource orders and the predefined job configuration parameters, which means that no new component description is necessary.
 
@@ -2328,11 +2325,11 @@ For the specific API and sample sources, see the following folders on your DVD:
 
 Additions\SocketedJob\samples
 
-====== Adding the New Socketed Job Framework Activity
+===== Adding the New Socketed Job Framework Activity
 
 When defining a request workflow, select the universal automatic activity template *Run socketed job*. Connect it with other activities and define the start conditions. Use start conditions based on application state; for details, see the section "Understanding Request Workflow States" in the chapter "Request Workflow Architecture".
 
-====== Specifying Predefined Configuration Parameters
+===== Specifying Predefined Configuration Parameters
 
 The Run socketed job already contains the following predefined configuration parameter names:
 
@@ -2360,7 +2357,7 @@ These parameters are optional and can be used to pass any configuration paramete
 
 The number of parameters cannot be changed without modifying the component description for the Run socketed activity job (*Run socketed job.xml*). If necessary, define a new component description. Do not rewrite the default one. See the section "Supplying a Component Description" in the chapter "Implementing a New Activity" for more details.
 
-====== Implementing the Job
+===== Implementing the Job
 
 When running the activity, the IdS-J server will search for a class defined in the mandatory configuration parameter class name for socket job. This class must implement one of these very similar interfaces:
 
@@ -2415,7 +2412,7 @@ storage.jar
 
 Note that the list might not be complete since it depends on the customer extensions. You may also need to add jar files with missing dependencies to the deployment directory; see the section "Deploying the Job".
 
-====== Reading the Job Configuration
+===== Reading the Job Configuration
 
 The socketed job framework provides methods and keys to access the predefined configuration parameter values:
 
@@ -2434,27 +2431,27 @@ String p5 = SocketedJob.getParameterAsString(ActivityConstants._PARAM_FIVE_, par
 
 See also the *ParamListingJob* class in the sample directory.
 
-====== Reading the Workflow Instance Data
+===== Reading the Workflow Instance Data
 
 The socket job interfaces give you direct access to the request workflow instance, to the subject and to the resources if available. You can also read the participant of the previous people activities or read the initiator of the workflow. See the class *ParamListingJob* and *Utils* in the sample directory for these advanced examples.
 
-====== Modifying the Workflow Instance Data
+===== Modifying the Workflow Instance Data
 
 The socketed job framework is based on common request workflow API. Use the methods described in the section "Modifying the Workflow Instance Data" in the chapter "Implementing a New Activity" for more details.
 
-====== Read and Write Context Properties
+===== Read and Write Context Properties
 
 The socketed job framework is based on common request workflow API, use the methods described in the section "Read and Write Context Properties" in the section "Implementing a New Activity" for more details.
 
-====== Reading and Changing Orders
+===== Reading and Changing Orders
 
 The socketed job framework is based on common request workflow API. Use the methods described in the section "Reading and Changing Orders" in the section "Implementing a New Activity" for more details.
 
-====== Deploying the Job
+===== Deploying the Job
 
 The jar file containing compiled custom implementation of the socketed job APIs must be placed within the folder _install_path_*/ids-j-*_domain_*-S*_n_*/confdb/jobs/socketed/lib*. Do not add other jar files to this directory unless it is necessary due to class loader problems. It is mainly necessary when using other third-party dependencies.
 
-===== Implementing a Java Class for Finding Participants
+==== Implementing a Java Class for Finding Participants
 
 Instead of finding the participants of a people activity by approval policies or group lists, you can write your own Java class to do it. To create your own "find participants" implementation, you must:
 
@@ -2470,7 +2467,7 @@ For sample sources, see the following folder on your DVD:
 
 *Additions\RequestWorkflows\samples*.
 
-====== Defining Configuration Parameters
+===== Defining Configuration Parameters
 
 When you create or modify a people activity, select the type *class* from the drop-down list at the top of the Participants tab.
 
@@ -2480,7 +2477,7 @@ If your class needs configuration parameters, enter them in the "Parameters" tab
 
 See the section "Implementing the Java Class" for information on how to read them in your Java class.
 
-====== Implementing the Java Class
+===== Implementing the Java Class
 
 The Java class must provide a default constructor and implement the interface *com.siemens.idm.api.custom.Participants*. Optionally, it can implement the interface *com.siemens.idm.api.custom.ParticipantsExtended*: it enables the custom class to obtain a connection to the Identity Store.
 
@@ -2539,13 +2536,13 @@ For the API documentation**,** consult the following file on your DVD:
 
 *Documentation\DirXIdentity\RequestWorkflows\index.html*.
 
-====== Deploying the Java Class
+===== Deploying the Java Class
 
 When you have compiled your classes and produced a jar file, you must deploy it to the IdS-J server. Place it into the folder:
 
 _install_path_*/ids-j-*_domain_*-S*_n_*/confdb/common/lib*
 
-===== Implementing Participant Filters and Constraints
+==== Implementing Participant Filters and Constraints
 
 Each people activity allows for specifying a participant filter and participant constraints which are applied to the result of the "find participants" implementation. The filter allows for reducing the list of participants; for example, skipping the workflow initiator. The constraint implementation decides whether the number of participants meets the workflow's requirements ("4-eye-principle").
 
@@ -2575,7 +2572,7 @@ For sample sources, see the following folder on your DVD:
 
 *Additions\RequestWorkflows\samples*.
 
-====== Implementing a Participants Filter
+===== Implementing a Participants Filter
 
 Your participants filter implementation should have a default constructor and implement the interface *com.siemens.idm.requestworkflow.api.ParticipantsFilter*. The only method of the interface is *filterParticipants(*...*)*. The additional interface *com.siemens.idm.requestworkflow.api.ParticipantsFilterExtended* allows you to obtain a context with the LDAP connection to the Identity domain.
 
@@ -2633,7 +2630,7 @@ You can issue log messages that appear in the server's log files. The server's l
 
 *log.finest(*...*)*: debug message
 
-====== Implementing Participant Constraints
+===== Implementing Participant Constraints
 
 Your participant constraints implementation should have a default constructor and implement the interface *com.siemens.idm.requestworkflow.api.ParticipantConstraints*. Optionally it can also implement *com.siemens.idm.requestworkflow.api.ParticipantConstraintsExtended*. The only method of the interface is *checkParticipantConstraints(*...*)*.
 
@@ -2682,7 +2679,7 @@ You can issue log messages that appear in the server's log files. The server's l
 
 *log.finest(*...*)*: debug message
 
-====== Configuring a Joblet
+===== Configuring a Joblet
 
 A joblet is a Java class source code that is compiled by the Java-based Server (IdS-J) at runtime. The server includes the body of the configured Java source code into a template, compiles it and loads the compilation unit.
 
@@ -2717,7 +2714,7 @@ Code: The method body.
 
 See the section "Implementing a Joblet" for details.
 
-====== Implementing a Joblet
+===== Implementing a Joblet
 
 A joblet must implement the *com.siemens.idm.jobs.java.Joblet* interface with the method:
 
@@ -2741,7 +2738,7 @@ For the API documentation, consult the following file on your DVD:
 
 *Documentation\DirXIdentity\RequestWorkflows\index.html*.
 
-====== Deploying Filters and Constraints
+===== Deploying Filters and Constraints
 
 When you have compiled your filter and constraint classes, you must produce a jar file and then deploy it to the IdS-J server. The class loader of the server searches the filter and constraint classes in its common folder
 
@@ -2749,7 +2746,7 @@ _install_path_*/ids-j-*_domain_*-S*_n_*/confdb/common/lib*.
 
 If you need additional jar files, place them into the same folder.
 
-==== Testing Request Workflows
+=== Testing Request Workflows
 
 Request workflows can be quite complex.Therefore we recommend intensive testing.Use these methods:
 
@@ -2757,7 +2754,7 @@ Request workflows can be quite complex.Therefore we recommend intensive testing.
 * While in a development or test environment, set up the Map Mail Address field to your mail address.Then you can evaluate and adjust notification mails easily.
 
 [#understanding_java_based_workflows]
-=== Understanding Java-based Workflows
+== Understanding Java-based Workflows
 
 This section provides information about Java-based workflows, including information about:
 
@@ -2765,7 +2762,7 @@ This section provides information about Java-based workflows, including informat
 * Customizing Java-based workflows
 * Customizing event-based maintenance workflows
 
-==== Java-based Workflow Architecture
+=== Java-based Workflow Architecture
 
 Java-based workflows can be separated into "provisioning workflow" and "event-based maintenance workflow" categories.
 
@@ -2794,7 +2791,7 @@ The following sections describe:
 * Mapping
 * Cross-memberships
 
-===== Full, Delta and Event-based Workflows
+==== Full, Delta and Event-based Workflows
 
 This section gives information on workflow types that perform a full or delta export or those that are triggered by change events.
 
@@ -2810,7 +2807,7 @@ Compared to the delta features provided by Tcl-based workflows, the Java-based w
 * Additionally support reading deleted entries from Active Directory.
 * Store their delta state in the Identity domain rather than in the configuration database.
 
-===== Location of Delta State
+==== Location of Delta State
 
 If a delta workflow synchronizes accounts or groups of a target system, it stores the delta state beneath the target system's configuration folder. The DN is composed of the RDN display names of the workflow definition and the channel. For example: Windows Domain Europe / Configuration / Delta / My-Company / Target Realtime / ADS / ADS_Ident_Realtime_Delta / accounts.
 
@@ -2818,7 +2815,7 @@ If the workflow is not associated with a target system, it stores the delta stat
 
 Note that delta workflows read both the attributes requested in the channel and those that are needed to issue delta searches. For LDAP systems in particular, these are the operational attributes createTimestamp and modifyTimestamp. Make sure that the bind account has sufficient access rights to read them.
 
-===== Java-based Workflow Structure
+==== Java-based Workflow Structure
 
 The structure of Java-based workflows is nearly always the same. The following figure illustrates this structure:
 
@@ -2890,7 +2887,7 @@ Note that for performance reasons, Java-based workflows do not take attribute po
 
 The join engine writes audit logs for each update operation both at the Identity and at the connected system side. If the audit flag in the port configuration is set, the join engine searches the appropriate audit policy for the given object type. It includes the configured identifying attributes into the record and passes it through the audit channel (which is always internally configured) to the audit log listener(s).
 
-===== Controller Types
+==== Controller Types
 
 DirX Identity supports a set of different Java-based workflow types. The type of a workflow is determined by the controller of the join activity (see the section "Workflow Structure"). These controllers can be divided into the following categories:
 
@@ -2959,8 +2956,6 @@ As illustrated in the figure:
 
 [arabic]
 . The event contains the DN of the changed entry in the DirX Identity domain.
-
-[arabic, start=32]
 . The join engine reads this entry. Based on the DN or on other read attributes, it selects the appropriate channel. If no event is given, the join engine assumes it was started by a schedule or manually. It then performs a search evaluating the configuration in the <export> section. Then it processes the entries of the search result one by one the same way as it does in the event case. Note that in this case the channel sequence is determined by the sequence numbers of the destination channels, in this case the channels attached to the connected system.
 . The join engine searches the joined entry using the join conditions of the corresponding channel. The join conditions are performed one after the other until a single entry has been found. The join engine evaluates the join conditions in the following way: if the join condition defines a search base, then that object is read; if the join condition defines an SPML filter, then that filter is used and is combined with the search base defined in the <export> section. Depending on the search result, the join engine provides the (default) entry operation for the mapping step: ADD if no entry has been found), MODIFY if an entry has been found.
 . The join engine performs mapping and builds an add, modify or delete request depending on the mapping result. It updates the joined entry or creates a new one by passing this request to the connector.
@@ -3045,7 +3040,7 @@ The "password reset TS" controller resets the passwords of the accounts of a Dir
 
 The "password expiration" controller checks for expired passwords of privileged accounts in DirX Identity. The controller searches for passwords that are going to expire according to the configured filter. The number of days before expiration is configurable. The controller generates a new password, sets it at the account and sends the change event to trigger the password synchronization workflow. The controller does not handle change events.
 
-===== Channels and Mapping
+==== Channels and Mapping
 
 The channel configuration specifies how to find entries in the attached system and how to map them to corresponding system.
 
@@ -3099,7 +3094,7 @@ In the search request, the join engine extends the filter given in the export se
 
 *Operational Attributes*: A list of so-called "operational attributes" can be passed to the connector with each request. This list depends on the connector. In most cases, you can ignore them.
 
-===== Cross-Memberships
+==== Cross-Memberships
 
 In most applications and systems, user-group memberships are stored at the group. This is typical for LDAP and Active Directory systems: users are members in groups. Scenarios with large groups may face performance problems: the long member lists often must be read and updated. Storing the memberships at the user would normally be much faster.
 
@@ -3129,7 +3124,7 @@ For the connected directory representing the DirX Identity target system, the ch
 
 For the connected directory representing the connected system, it is the other way around: The groups must be imported after the users / accounts. Therefore, the "Export Sequence Number" in the accounts channel must be set to "1" and that of the groups channel must be set to "2". Also regarding the members channel assignment the default setting - members channel is assigned at the groups channel - can be left.
 
-===== Starting Java-based Workflows
+==== Starting Java-based Workflows
 
 Java-based workflows are started:
 
@@ -3139,7 +3134,7 @@ Java-based workflows are started:
 
 The next sections provide more information about these start-up methods.
 
-====== Event-Based Workflows
+===== Event-Based Workflows
 
 Conceptually, we distinguish between the following types of event-based workflows:
 
@@ -3197,7 +3192,7 @@ The client publishes a change event for an entry if the corresponding entry type
 
 If in the course of a user resolution an account or a group is modified, the workflow publishes a provision request that triggers a provisioning workflow.
 
-====== Scheduled Workflows
+===== Scheduled Workflows
 
 You can also define schedules for Java-based workflows. The IdS-J workflow scheduler starts the workflow at the scheduled times.
 
@@ -3210,7 +3205,7 @@ Note that starting a real-time workflow manually or on a schedule may not make s
 * Maintenance workflows: they only process events.
 * Password workflows: they require the new password in the event message.
 
-====== Starting a Workflow Manually
+===== Starting a Workflow Manually
 
 You can also start a workflow manually in Identity Manager in one of two ways:
 
@@ -3222,7 +3217,7 @@ Note that starting a real-time workflow manually or on a schedule may not make s
 * Maintenance workflows: they only process events.
 * Password workflows: they require the new password in the event message.
 
-==== Customizing Java-based Workflows
+=== Customizing Java-based Workflows
 
 This section describes how to customize the default set of Java-based workflows provided with DirX Identity. It explains how to:
 
@@ -3231,7 +3226,7 @@ This section describes how to customize the default set of Java-based workflows 
 * Test real-time workflow mapping
 * Create connector filters that intercept calls to connectors
 
-===== Using User Hooks
+==== Using User Hooks
 
 User hooks are extensions made by customers to DirX Identity common code that are independent of this code and which therefore do not change with product updates. The DirX Identity default application code is divided into common code (control and central scripts that can change with product updates) and user hooks (customer routines that are protected from product updates).
 
@@ -3269,7 +3264,7 @@ This section describes how to:
 * Deploy a user hook.
 * Run executables from a user hook.
 
-====== Configuring a User Hook
+===== Configuring a User Hook
 
 This section explains how to configure a global and a channel-specific user hook.
 
@@ -3301,7 +3296,7 @@ Some properties are denoted as property sub-elements as follows: <property name=
 *sourcepath:*
 The full path name of the Java file that contains the source of your user hook implementation. This property is supported for local testing.
 
-====== Implementing a Global User Hook
+===== Implementing a Global User Hook
 
 A global user hook is called at the beginning and at the end of a job. It must implement the interface *com.siemens.dxm.join.api.IGlobalUserHook* with the following methods:
 
@@ -3319,7 +3314,7 @@ Among other tasks, the global user hook can add its proprietary properties in th
 
 The epilog() method is called at the end of the job. It allows you to close any open resources, such as file or network handles.
 
-====== Implementing a Channel User Hook
+===== Implementing a Channel User Hook
 
 The join engine calls the channel user hook in various phases while it processes an entry. A user hook implements the interface _com.siemens.dxm.join.api.IUserHook_ and optionally _com.siemens.dxm.join.api.IUserHookExt_. The following figure provides an overview of the API operations and when they are called from the join engine:
 
@@ -3395,17 +3390,17 @@ Make sure the jar file containing your user hook implementation is deployed in t
 
 _install_path_*/ids-j-*_domain_*-S*_n_*/confdb/common/lib*
 
-====== Implementing a User Hook for Email Notifications
+===== Implementing a User Hook for Email Notifications
 
 It is possible to send an e-mail notification in a user hook. You can find the sample Java-based workflow using the mail notification for account creation in the sample workflows for Extranet Portal, which is the part of the sample My-Company connectivity scenario. See the chapter "Loading the Connectivity Scenario" in the _DirX Identity Tutorial_ for more information about the My-Company scenario. The provided user hook can be found on the DVD as Java class *NotifyMailAccountCreationUserHook.java*. It implements in particular the method *postUpdate,* which takes the *mail* attribute of the account and creates a specially-handled SPMLv1 request; this request is then sent to connector identified by the name "*notify*". If the provided mail is valid and the notify activity is correctly configured, it sends the notification to that mail address about account creation. Tailor this class to your needs if you intend to use special mail notifications in a Java-based workflow.
 
-====== Deploying a User Hook
+===== Deploying a User Hook
 
 Make sure the jar file that contains your user hook class is deployed in the correct folder of your IdS-J Server, which is:
 
 _install_path_*/ids-j-*_domain_*-S*_n_*/confdb/common/lib*
 
-====== Running Executables from a User Hook
+===== Running Executables from a User Hook
 
 DirX Identity provides a general user hook class *UserHookRunExecutable*, which allows running any executable configured in a realtime workflow channel object. It can be used immediately without any extra programming. Specify the class name com.siemens.dxm.join.userhook.common.UserHookRunExecutable in the General tab of the channel and specify the executable name and command line in the channel-specific attributes.
 
@@ -3485,7 +3480,7 @@ This coding example is already contained as a comment in the standard UserHookRu
 
 The bind parameters in the sample PowerShell scripts delivered with DirX Identity are kept in the scripts. The scripts read the password from a file that contains the password that you have saved encrypted with PowerShell.
 
-===== Mapping with Java Classes
+==== Mapping with Java Classes
 
 You can provide Java sources or pre-compiled Java classes to realize complex mapping functions. They can be configured for
 
@@ -3506,7 +3501,7 @@ You can find a sample source that implements all interfaces in the following fol
 
 *Additions\RealtimeWorkflows\samples*
 
-====== Identifier Mapping
+===== Identifier Mapping
 
 A class that realizes the mapping of an identifier must implement the interface _com.siemens.dxm.join.api.IMapIdentifier_. It consists of one method:
 
@@ -3530,7 +3525,7 @@ For details on how to handle these parameters, see the following sections:
 * Setting the Map Result
 * Handling Environment Properties
 
-====== Attribute Mapping
+===== Attribute Mapping
 
 A class that realizes the mapping of an attribute must implement the interface _com.siemens.dxm.join.api.IMapAttribute_. It consists of one method:
 
@@ -3563,7 +3558,7 @@ For details on how to handle the input parameters, see the following sections:
 * Setting the Map Result
 * Handling Environment Properties
 
-====== Post Mapping
+===== Post Mapping
 
 A class that realizes the post mapping of an entry must implement the interface _com.siemens.dxm.join.api.IPostMapping_. It consists of one method:
 
@@ -3591,13 +3586,13 @@ For details on how to handle these parameters, see the following sections:
 * Handling Environment Properties
 * Handling the Mapped Entry
 
-====== Deploying the Mapping Class
+===== Deploying the Mapping Class
 
 Make sure the jar file that contains your mapping class is deployed in the correct folder of your IdS-J server, which is:
 
 _install_path_*/ids-j-*_domain_*-S*_n_*/confdb/common/lib*
 
-====== Evaluating a Mapping Entry
+===== Evaluating a Mapping Entry
 
 A source or joined entry is represented as Java class *com.siemens.dxm.join.map.MappingEntry*. The mapping entry holds the entry's identifier, list of attributes and operational attributes.
 
@@ -3687,7 +3682,7 @@ Operational attributes, like the normal ones, can be multi-valued or binary.
 
 Note: Use lowercase notation for attribute names. When storing attributes internally in the hash map, the join engine uses the lowercase notation of the attribute name as a key.
 
-====== Handling Environment Properties
+===== Handling Environment Properties
 
 All mapping functions have access to environment properties, which are collected from the respective configuration entries (channel, connected directory, activity, workflow) or set by a global or channel user hook.
 
@@ -3709,7 +3704,7 @@ environment.put("com.siemens.map.ldap.myEnvProperty", "someValue");
 
 In order to avoid naming collisions, we recommend that you use an adequate prefix for your property names that is analogous to the one shown in the example: com.siemens.map.ldap.
 
-====== Handling the Mapped Entry
+===== Handling the Mapped Entry
 
 The mapped entry is first built up by the identifier mapping and the list of attribute mappings. After that, the join engine passes the result to the post mapping (if configured). The post mapping also has access to the source and the joined entry. It can change the complete mapping entry: the identifier, the attribute modifications, the operational attributes and the request type.
 
@@ -3765,7 +3760,7 @@ The post mapping can get the request type from the parameter list or read it fro
 [source,java]
 mappedEntry.setRequestType(reqType);
 
-====== Setting the Map Result
+===== Setting the Map Result
 
 The mapping result for an attribute consists of the following items:
 
@@ -3826,7 +3821,7 @@ dstOpAttr.setName("myOperationalAttribute");
 targetMapResult.addOperationalAttr(dstOpAttr);
 ----
 
-====== Logging
+===== Logging
 
 If you want to implement logging, you can use a log support that provides some simple log methods. The following code snippet shows how to obtain the log support and issue a debug log message:
 
@@ -3847,11 +3842,11 @@ For logging messages with other levels, use the appropriate methods:
 
 The messages are written to the same files as that of the other DirX Identity components.
 
-===== Testing the Real-Time Workflow Mapping Classes
+==== Testing the Real-Time Workflow Mapping Classes
 
 The following sections provide information on how to develop and test your own Java mapping classes for a specific real-time workflow.
 
-====== About the Mapping Test
+===== About the Mapping Test
 
 The Java Eclipse Project dxmTestMapping can help you develop and test your Java mapping classes needed for a specific real-time workflow. The project is delivered on the DirX Identity DVD as a zip file and can be unpacked to any location in the file system. It has all the necessary libraries in its own subfolder and is independent of any installed DirX Identity files.
 
@@ -3859,7 +3854,7 @@ The mapping can be tested either by running the batch file runTestMapping.bat or
 
 In both cases (batch file or Junit Test), the agent framework main class AgtSessionExe is called with the configuration file src.test/confs/sample/conf.xml. The resulting trace and response files can be inspected in the src.test/confs/sample subtree.
 
-====== About the Mapping Test Structure
+===== About the Mapping Test Structure
 
 The Java Eclipse Project dxmTestMapping consists of the following subtrees and files:
 
@@ -3885,7 +3880,7 @@ Folder for Java source code mapping files performing a group attribute mapping f
 * src/map/samplets/groups/from +
 Folder for Java source code mapping files performing a group attribute mapping from TS to Identity.
 
-====== Testing the LDAP Channel Configuration
+===== Testing the LDAP Channel Configuration
 
 After the single mappings have been tested as described, each channel as it is configured in LDAP can be tested as a whole the following way:
 
@@ -3895,7 +3890,7 @@ Now the standalone batch script can be run again to check whether the LDAP confi
 
 The environment property source path which you can see in the conf.xml sample no longer exists in the resolved channel, because at this time the compiled code exists in the channel section. As a result, the source path where the files to be compiled can be found if no byte code exists is no longer needed.
 
-===== Using Connector Filters
+==== Using Connector Filters
 
 Connector filters intercept calls from the Provisioning controller (that is, the "join engine") to connectors. They see all requests to and all responses from the connector. The following figure illustrates connector filters.
 
@@ -3912,7 +3907,7 @@ The framework passes the configuration options of a connector filter in its *ope
 
 Some filters might need to access the connected system directly and bypass the connector. In order to reduce configuration, they have access to the connector configuration, especially to address parameters and binding credentials. For this they must implement the interface *ConnectorFilterConfig*, through which the connector framework passes the connector configuration.
 
-====== Configuring a Connector Filter
+===== Configuring a Connector Filter
 
 The connector filter is configured as part of the job configuration, which itself is part of an activity configuration. This section describes the XML format of the configuration that is passed to the framework. For the presentation in Identity Manager, see a filter entry beneath a port.
 
@@ -3936,7 +3931,7 @@ The name of the configuration property; mandatory.
 *value:*
 The value of the configuration property.
 
-====== Deploying a Connector Filter
+===== Deploying a Connector Filter
 
 Make sure the jar file that contains your connector filter implementation is deployed in the correct folder of your IdS-J server, which is:
 
@@ -3949,7 +3944,7 @@ _install_path_*/ids-j-*_domain_*-S*_n_*/confdb/common/lib*
 
 For more details on the interfaces, see the chapter on "Java Connector Integration Framework" in the _DirX Identity Integration Framework Guide_. You can also find information about reading the configuration and working with requests and responses in this guide. A sample is provided on the product DVD in the folder: *Additions\SampleConnectorFilter*.
 
-==== Customizing Password Synchronization Workflows
+=== Customizing Password Synchronization Workflows
 
 This section describes how to customize the default set of Java-based workflows provided with DirX Identity for password management with user hooks. User hooks for password synchronization controllers are based on an extended global user hook interface used in common Java-based Provisioning workflows. Currently only User Password Event Manager workflow can use a user hook. The user hook can:
 
@@ -3963,7 +3958,7 @@ This section describes how to:
 * Implement a password user hook.
 * Deploy a password user hook.
 
-===== Configuring a Password User Hook
+==== Configuring a Password User Hook
 
 The password user hook is configured in the XML configuration of the job for the User Password Event Manager controller, which itself is part of an activity configuration.
 
@@ -3992,7 +3987,7 @@ Some properties are denoted as property sub-elements as follows: <property name=
 *sourcepath:*
 The full path name of the Java file that contains the source of your user hook implementation. This property is supported for local testing.
 
-===== Implementing a Password User Hook
+==== Implementing a Password User Hook
 
 A password user hook is called several times during execution of the workflow job. It must implement the interface *com.siemens.dxm.join.api.IPasswordUserHook* with the following methods:
 
@@ -4024,13 +4019,13 @@ The postUserPasswordUpdate() method is called after successful change of a user 
 
 The processAccountPassword() method is called just before a JMS notification for a setPassword workflow is sent. The method is called for all related accounts. You can prevent the workflow from sending the event and stop the processing of the account or define additional actions.
 
-===== Deploying a Password User Hook
+==== Deploying a Password User Hook
 
 Make sure the jar file that contains your password user hook class is deployed in the correct folder of your IdS-J Server, which is:
 
 _install_path_*/ids-j-*_domain_*-S*_n_*/confdb/common/lib*
 
-==== Customizing Event-based Maintenance Workflows
+=== Customizing Event-based Maintenance Workflows
 
 All event-based maintenance workflows call a user hook during processing of the event. This action is usually performed after normal operation just before the entry is to be stored to LDAP, but might be different for certain entry types. Consult the respective description of the workflow's operation.
 
@@ -4045,7 +4040,7 @@ The following sections describe how to:
 
 For a sample, see the folder *Additions/EventMaintenanceWorkflows* on the installation DVD.
 
-===== Configuring a User Hook for an Event-based Maintenance Workflow
+==== Configuring a User Hook for an Event-based Maintenance Workflow
 
 This section explains how to configure a user hook for an event-based maintenance workflow.
 
@@ -4063,7 +4058,7 @@ If the user hook expects configuration options, enter them in the *Options* tabl
 
 The workflow passes the configuration with the _open_ method. See the implementation section for a snippet how to read the options in your user hook.
 
-===== Implementing a User Hook for an Event-based Maintenance Workflow
+==== Implementing a User Hook for an Event-based Maintenance Workflow
 
 The event maintenance workflow calls the user hook typically after it has performed the standard operations just before it stores the entry changes. The user hook implements the interface *com.siemens.idm.jobs.ebr.api.IEventProcessor* with the following operations:
 
@@ -4129,7 +4124,7 @@ This allows you to search for other entries referencing the deleted one and perf
 
 The workflow calls this method after all entries of the batch are processed. It allows the user hook to perform some housekeeping.
 
-===== Using Event Contexts
+==== Using Event Contexts
 
 A user hook for an event-based maintenance workflow may use an event context object. An event context implements the interface *com.siemens.idm.jobs.ebr.api.EventContext*_._ It is passed in the method *setEventContext* of the *IEventProcessor* interface.
 
@@ -4157,7 +4152,7 @@ Stores the entry in the Identity domain.
 
 Note that the user hook should not store the entry referenced in the change event, but needs to store all others it has changed.
 
-===== Deploying a User Hook for an Event-based Maintenance Workflow
+==== Deploying a User Hook for an Event-based Maintenance Workflow
 
 To deploy your user hook, build a jar file with your class and copy this file and any other jar files you need to the following folder of your Java-based Server installation:
 
@@ -4165,7 +4160,7 @@ _install_path_*/ids-j-*_domain_*-S*_n_*/confdb/common/lib*
 
 Make sure the user hook is configured and then re-start the IdS-J server.
 
-==== Using Combined Workflows
+=== Using Combined Workflows
 
 You can combine a set of Java-based workflows into a "combined workflow" and define the sequence in which these workflows should be run. Note that you cannot combine entry change workflows, cluster workflows and combined workflows.
 
@@ -4182,7 +4177,7 @@ You can start a combined workflow with the DirX Identity Manager by using Run wo
 Using a combined workflow (instead of scheduling each workflow separately with a given start time) guarantees that the workflows are started in sequence one after the other and ensures that there are no overlays or gaps between the workflows.For example, you can define a combined workflow that first performs a source import from a database, next performs a source import from SAP and then performs user resolution for these imported users.
 
 [#understanding_tcl_based_workflows]
-=== Understanding Tcl-based Workflows
+== Understanding Tcl-based Workflows
 
 The sections in this chapter include information about Tcl-based workflows:
 
@@ -4190,7 +4185,7 @@ The sections in this chapter include information about Tcl-based workflows:
 * Understanding server delta handling
 * Customizing Tcl-based workflows - describes customization procedures and hints.
 
-==== Tcl-based Connectivity Architecture
+=== Tcl-based Connectivity Architecture
 
 The Tcl-based connectivity architecture is based on a standard script that is designed to handle all transfers between two connected directories in one step.For two-step workflows (which require an additional agent to access the target connected directory’s API), the standard script handles the meta controller (*metacp*) step.
 
@@ -4250,11 +4245,11 @@ The next sections provide information about:
 * Global Tcl variables
 * Meta handles
 
-===== Connectivity Standard Script Structure
+==== Connectivity Standard Script Structure
 
 The Connectivity standard script consists of logical pieces that are stored in specific physical locations in the installation area or the configuration database. The following sections describe the script's logical structure and use an example to illustrate its physical structure.
 
-====== Connectivity Standard Script Logical Structure
+===== Connectivity Standard Script Logical Structure
 
 The following figure illustrates the logical structure of the DirX Identity Connectivity standard script.
 
@@ -4271,7 +4266,7 @@ All scripts can call common routines provided by the *central script* (routines 
 
 The profile script calls local routines (hooks). Default routines for these hooks are loaded with the *user hooks default script*. You can establish your own extensions by providing routines in the *user hooks script* (they will overload the default routines).
 
-====== Connectivity Standard Script Physical Structure
+===== Connectivity Standard Script Physical Structure
 
 We'll use an example to explain the physical structure of the Connectivity standard script and its relationship to other objects in the configuration database and the installation area. The following figure illustrates this example.
 
@@ -4290,7 +4285,7 @@ The *control*, *profile,* *common*, *post join default script* and *user hooks d
 
 *Warning:* You are not allowed to change the central or common scripts (because any changes will be overwritten during update and upgrade installations!). Instead, you can copy a routine you’d like to change to your local user hooks script. This routine overloads the routine from the central script. The advantage of this method is that you can view all of your changes in one place and that an exchange or update of central script will not affect your workflow at all.
 
-===== Provisioning Workflow Script Structure
+==== Provisioning Workflow Script Structure
 
 The DirX Identity Provisioning workflows use the default DirX Identity Connectivity standard script structure. The following figure illustrates how the DirX Identity Provisioning script structure is embedded in the DirX Identity Connectivity script structure.
 
@@ -4357,11 +4352,11 @@ For a validation workflow, sets the dxrLastValidation attribute of the target sy
 * *del_TS2Role()* +
 Called only in the validation workflow for all objects in a *metacp* search result that cannot be matched to any source entry in order to either delete or modify the object. The function deletes the object in a role if the dxrState attribute of the object is set to DELETED; otherwise, it sets the dxrTSState attribute to DELETED and writes a dxrToDo message.
 
-===== Connectivity Standard Script Operation
+==== Connectivity Standard Script Operation
 
 The meta controller is called with the control script as a parameter (see the command line attribute of the job). The next sections describe how the control and profile scripts operate.
 
-====== Control Script Operation
+===== Control Script Operation
 
 The Connectivity standard script's control script contains all of the variable settings; that is, constants or references to attributes of other objects in the configuration database. These variable settings are grouped into the following sections:
 
@@ -4381,7 +4376,7 @@ The control script loads the standard scripts in the following sequence:
 
 The control script's loading logic relies on Tcl's routine overloading mechanism, in which the last loaded routine is used.
 
-====== Profile Script Operation
+===== Profile Script Operation
 
 The control flow for the standard script consists of several steps. The *prolog* step prepares all of the necessary prerequisites. The *process entry loop* reads entries from the source, maps the entries, then joins the mapped entries and writes them to the target. The *epilog* step closes all channels and handles and performs notifications if necessary.
 
@@ -4510,7 +4505,7 @@ As shown in the figure, the delete routine:
 * *PHYSICAL -* Physically deletes the entry.
 * *USER -* Calls the user hook *uh::Delete*.
 
-===== Connectivity Standard Script Switches and Parameters
+==== Connectivity Standard Script Switches and Parameters
 
 You use switches and parameters to control the behavior of the Connectivity standard script. The following sections give information about switches and parameters for:
 
@@ -4524,7 +4519,7 @@ You use switches and parameters to control the behavior of the Connectivity stan
 * Output channel specification
 * Pre-configured operational attribute handling
 
-====== Switches for Operational Control
+===== Switches for Operational Control
 
 The following set of switches control the script's operation:
 
@@ -4537,24 +4532,24 @@ For import workflows running in *MERGE* mode, this parameter is not evaluated. H
 * The *Test Mapping Only* switch allows you to select whether just a test mapping is performed or if all operations (LDAP and file operations) are executed. You can use the *Test Max Entries* switch to define the number of entries to be mapped.
 * The *Operational Attributes* switch controls whether operational attributes are to be used, which controls the marking of entries with the master name or the handling of status attributes and entry and expiration dates. See the "Pre-Configured Operational Attribute Handling" section for details.
 
-====== Switches for Notification Control
+===== Switches for Notification Control
 
 The Connectivity standard script currently implements two basic notification mechanisms:
 
 * The *Notify Not OK* switch, which allows a notification to be created when the meta controller job runs into an error and/or warning situation.
 * The *Entry Handling* switches *Add Entries*, *Modify Entries* and *Delete Entries*, which allow data notification to be executed if the switches are set to one of the NTF options. If set to NTF, notification is performed instead of the operation (add, delete or modify), if set to __operation__NTF (ADDNTF, MODNTF or DELNTF), the operation is performed but the same information is sent via notification.
 
-====== Switches for GUID Generation
+===== Switches for GUID Generation
 
 The Connectivity standard script allows global unique identifiers (GUIDs) to be generated for each entry that is to be imported into the Identity Store. See the "GUID Generation" section for more information. The parameters for this generation are stored in the field variable GUIDparam.
 
-====== Switches for Trace Control
+===== Switches for Trace Control
 
 The meta controller can generate a lot of trace information, and you can use the switches *Trace Level* and *Debug Trace* to control the granularity of this output. The parameter *Max Trace Entries* controls the number of hits that are output during a join operation. Trace information can be written into *Trace Files* or *Report Files*.
 
 The *Statistics* switch allows you to control whether or not the meta controller writes standard statistics. If you disable the standard statistics, your script must provide its own statistics.
 
-====== Source Directory Parameters
+===== Source Directory Parameters
 
 This set of parameters is necessary to connect correctly to the specific type of the source connected directory. The most important parameters are the *Directory Type* and the *Directory Subtype*, which determine the behavior of the connected directory.
 
@@ -4564,7 +4559,7 @@ If *Directory Type = LDAP*, the additional parameters are required to perform an
 
 If *Directory Type = FILE*, the following parameters are necessary to handle the file correctly: *File Name*, *File Format*, *File Mode* and *Encoding* (see the section File Item configuration object for details).
 
-====== Input Channel Parameters
+===== Input Channel Parameters
 
 The input channel definition allows access to the related connected directory.
 
@@ -4576,7 +4571,7 @@ You can use the switch *Read DN Only* or *Paged Read* together with *Page Size* 
 
 If *Directory Type = File*, no additional parameters need to be specified in the input channel definition.
 
-====== Target Directory Parameters
+===== Target Directory Parameters
 
 This set of parameters is necessary to connect correctly to the specific type of the target connected directory. The most important parameters are the *Directory Type* and the *Directory Subtype*, which determine the behavior of the connected directory.
 
@@ -4586,7 +4581,7 @@ If *Directory Type = LDAP*, the following additional parameters are required to 
 
 If *Directory Type = FILE*, the following parameters are necessary to handle the file correctly: *File Name*, *File Format*, *File Mode* and *Encoding* (see the section File Item configuration object for details).
 
-====== Output Channel Parameters
+===== Output Channel Parameters
 
 The output channel definition allows access to the related connected directory.
 
@@ -4606,7 +4601,7 @@ The *Modify Entries*, *Modify Marking Attribute*, *Modify Marking Value* and *Re
 
 The switches *Delete Entries*, *Deletion Mode*, the source and target *Del Marking Attribute* and *Del Marking Value* and *Keep Objects* control entry deletion.
 
-====== Switches for Pre-Configured Operational Attribute Handling
+===== Switches for Pre-Configured Operational Attribute Handling
 
 DirX Identity provides a pre-configured handling of the operational attributes. By default, *dxmOprMaster*, *dxrStartDate*, *dxrEndDate* and *dxrState* are used as attribute types if the switch *Operational Attributes* is on. You can select your preferred set of operational attributes in the user hooks script. The following description works with the standard set of operational attributes.
 
@@ -4640,13 +4635,13 @@ TBDEL** if dxrEndDate <= actual date +
 Note: An error will be reported if dxrEndDate <= dxmEntryDate.
 * *Delete*: dxrState will be set to *TBDEL*.
 
-===== References in the Default Connectivity Applications
+==== References in the Default Connectivity Applications
 
 References are widely used in DirX Identity's default applications, allowing a high degree flexibility (especially through copy operations) to be combined with the central configuration of important and widely-used parameters. This section describes some general reference concepts that are used in the default applications: base object references and references in filter expressions.
 
 Most references are defined in configuration files (Tcl files, INI files, XML files). For a detailed description of how to create and interpret references, see the chapter "Customizing Object References" in the _DirX Identity Customization Guide_. You can also find some references in attributes at the user interface level.
 
-====== Base Object References
+===== Base Object References
 
 DirX Identity uses a two-step approach to make the configuration of the base object fields in channels easy and consistent. The following figure illustrates this approach.
 
@@ -4683,7 +4678,7 @@ Other variables, such as the *Tombstone Base* in a connected directory's Operati
 
 Another example is the setting in the *Search Base* field of the Import Properties tab of the Ident2ADS workflow: LDAP://<?$tgt_machine_name/>/<?$tgt_base_obj/>. In this case, the search base is built from a constant "LDAP://", then the target machine name, another constant "/" and then the target base_obj.
 
-====== References in Filter Expressions
+===== References in Filter Expressions
 
 Fields like *Search Filter*, *OR Filter*, *Expert Filter* or *Replace Filter* in input or output channels can contain simple or complex LDAP filter expressions, and they can also contain references. For example:
 
@@ -4691,7 +4686,7 @@ Fields like *Search Filter*, *OR Filter*, *Expert Filter* or *Replace Filter* in
 
 This filter searches for all entries that contain the value of the src_master_name reference in the dxmOprMaster attribute. Simply change the *Master Name* field of your source connected directory to handle another master source. The advantage of these fields is that both the import and export workflows use them. As a result, you don't need to set two different values in each workflow - one central change is sufficient.
 
-===== Object Class Handling
+==== Object Class Handling
 
 The Connectivity standard script supports easy object class handling. Use these two variables to perform object class handling tasks:
 
@@ -4714,7 +4709,7 @@ Set dxm_rem_objclass to the object classes of the joined entry. This action remo
 
 Joined entry object classes = "person inetOrgPerson", dxm_add_objclass = "dxmADsUser", connected directory object classes = "person inetOrgPerson organizationalPerson". These values are merged to "person inetOrgPerson organizationalPerson dxmADsUser".
 
-===== Global Unique Identifier (GUID) Generation
+==== Global Unique Identifier (GUID) Generation
 
 Global unique identifiers (GUIDs) significantly ease synchronization work. All processes such as join operations are well-defined and robust.
 
@@ -4722,7 +4717,7 @@ The basic GUID concept is that each entry in the Identity Store contains a uniqu
 
 The Connectivity standard script generates a GUID only during add operations. If a GUID is defined in the mapping, this value is taken. Otherwise, DirX Identity Connectivity supports three mechanisms to create a unique GUID: local GUID generation, central GUID generation, and user-defined GUID generation. You can switch between these modes in the job object's *GUID Generation Type*.
 
-====== Local GUID Generation
+===== Local GUID Generation
 
 In local GUID generation, a GUID can be generated from a local unique identifier and a unique prefix from the source system. The employeeNumber is a good example of a unique source system identifier. You define this attribute type in the source connected directory's *Local GUID Attribute* field.
 
@@ -4730,7 +4725,7 @@ A unique prefix is necessary for creating a unique identifier for the entire sce
 
 In the target connected directory, you must define the *GUID Attribute*, which stores the GUID values.
 
-====== Central GUID Generation
+===== Central GUID Generation
 
 DirX Identity Connectivity provides an algorithm that allows for the creation of unique integer numbers. In this case, the highest already used value is stored in a special attribute *dxmActualGUIDvalue* in the target connected directory object.
 
@@ -4738,7 +4733,7 @@ To generate a new GUID value, this value is retrieved, increased by one and stor
 
 Because each add entry operation would require an additional read and a write operation to this actual GUID attribute, it is possible to reserve _n_ GUID values with one read/write operation. If all of these numbers are not used, this method may lead to unused numbers. The highest possible number (2.147.483.647 for Windows) limits this method. You can specify the block size with the *GUID Generation Block Size* parameter in the job object.
 
-====== User-Defined GUID Generation
+===== User-Defined GUID Generation
 
 DirX Identity Connectivity provides the following user hooks for implementing user-defined GUID generation:
 
@@ -4746,7 +4741,7 @@ DirX Identity Connectivity provides the following user hooks for implementing us
 * *uh::CreateGuid* - use this routine to process a single GUID.
 * *uh::CleanupCreateGuid* - use this routine to clean up after processing all entries.
 
-===== Multi-Mastered Attributes
+==== Multi-Mastered Attributes
 
 DirX Identity provides the *dxmOprOriginator* attribute to handle multiple masters for the different values of multi-valued attributes This attribute keeps the organizational information to handle the different values of multi-valued attributes and is part of the dxrUser object class of a user entry. The dxmOprOriginator attribute is a structured attribute of the form:
 
@@ -4779,7 +4774,7 @@ This example shows that several systems can handle the same attribute and on the
 
 Note: This mechanism is currently only used by the HDMS workflows.
 
-===== Naming and Scopes
+==== Naming and Scopes
 
 If you want to use your own functions and variables, you should use name spaces. This approach guarantees that there are no collisions in variable names and procedure names.
 
@@ -4793,7 +4788,7 @@ hdms:: - used by the HDMS workflow
 
 You are also not allowed to re-define the global variables used in *control.tcl* (for details, see the "User Hooks" section).
 
-===== User Hooks
+==== User Hooks
 
 You can control the standard Connectivity script with the switches and parameters described in the "Switches and Parameters" section, and you can also control it by customizing the user hook routines. The following figure shows these routines and their relationship to the standard script structure.
 
@@ -4882,11 +4877,11 @@ To use the user hook routines:
 
 The user hook routines are defined in the name space *uh::*. All user hook routines must be called with the prefix uh::
 
-===== Important Tcl Interfaces
+==== Important Tcl Interfaces
 
 This section describes some important Tcl interfaces in the *central.tcl*, *user_hooks_default.tcl* and *post_join_mapping.tcl* files.
 
-====== Central Tcl Interfaces
+===== Central Tcl Interfaces
 
 The following Tcl interfaces are provided in *central.tcl*:
 
@@ -5043,7 +5038,7 @@ Example:
 zulu2int 20031231120000Z - returns the value “1072872000”
 ----
 
-====== Default User Hook Tcl Interfaces
+===== Default User Hook Tcl Interfaces
 
 The following Tcl interfaces are provided in *user_hooks_default.tcl*:
 
@@ -5299,7 +5294,7 @@ Example:
 [source,tcl]
 set rc [uh::Prolog]
 
-====== Post-Join Mapping Tcl Interfaces
+===== Post-Join Mapping Tcl Interfaces
 
 The following Tcl interfaces are provided in *post_join_mapping.tcl*:
 
@@ -5428,11 +5423,11 @@ Example:
 [source,tcl]
 set rc [uh::postMappingMod rh_file rh_ldap entry del]
 
-===== Global Tcl Variables
+==== Global Tcl Variables
 
 This section describes all of the variables that can be used when working with the Connectivity standard script.
 
-====== Control Script Variables
+===== Control Script Variables
 
 The default applications use a set of global variables that are defined in *control.tcl*. Many of these variables can be used in the user hook routines, if not already passed as argument.
 
@@ -5560,7 +5555,7 @@ page_size - the page size for paged read.
 * *trace_file* - the name of the trace file.
 * *trace_level* - 1 = Error trace, 2 = Full trace, 3 = Short trace.
 
-====== Profile Script Variables
+===== Profile Script Variables
 
 The profile script *profile.tcl* also defines some global variables. These variables are created in the procedures listed in *common.tcl* while executing the synchronization logic.
 
@@ -5637,7 +5632,7 @@ uh::GenerateTombstoneDN
 
 * *tgt_search_res_handle* - the name of the search result handle to be used for accessing the target search result. The handle name is set to "tgt_search_res". It’s available after initChannel for the source channel has been called.
 
-===== Meta Handles
+==== Meta Handles
 
 The default Connectivity applications use the following "meta" handles that can be used in the user hook routines:
 
@@ -5656,14 +5651,14 @@ The default Connectivity applications use the following "meta" handles that can 
 * *tgt_min_ch* - for details, see the description of the Tcl array tgt_conn_handles in the section “Global Tcl Variables”.
 * *tgt_search_res* - for details, see the description of the Tcl variable tgt_search_res_handle in the section “Global Tcl Variables”.
 
-==== Understanding Delta Handling
+=== Understanding Delta Handling
 
 This section describes:
 
 * The types of delta-handling mechanisms that DirX Identity supports
 * The DirX Identity controls for delta operations
 
-===== Types of Delta handling
+==== Types of Delta handling
 
 Directory synchronizations typically run in full or delta mode. DirX Identity supports different methods of delta handling. There are three ways that a job can manage delta handling:
 
@@ -5677,7 +5672,7 @@ Most agents and connected directories only support one of these methods, which m
 
 *Warning:* Do not use the *Ignore Errors* flag of the Activity object for jobs that use delta handling. This could result in serious data loss! (For details on the *Ignore Errors* flag see the _Connectivity Administration Guide_ -> Context Sensitive Help -> Tcl-based Workflows -> Tcl-based Activity.)
 
-====== Date-Oriented Delta Handling
+===== Date-Oriented Delta Handling
 
 In order to perform date-oriented delta handling, each entry in the configuration database must contain a creation and/or a modification date. If another attribute is used for date oriented delta handling all entries must have this attribute set (see the Delta Time Attribute setting for jobs in the _Connectivity Administration Guide_ -> Context Sensitive Help -> Jobs -> Operation -> Delta Handling).
 
@@ -5687,7 +5682,7 @@ Note that this type of delta handling cannot detect explicitly deleted entries b
 
 For password synchronization a special algorithm is used that compensates time differences between client and server machines. The mechanism consists of a client side and workflow side part.
 
-====== Client-Side Handling
+===== Client-Side Handling
 
 If the client writes a password to a user entry it sets the dxmPwdLastChange attribute to the local time plus a previously calculated offset representing the time difference of the local machine to the machine where the directory server resides (dxmPwdLastChange = localtime + offset).
 
@@ -5697,7 +5692,7 @@ The client must calculate the offset after startup during handling of the first 
 
 This algorithm guarantees that the dxmPwdLastChange attribute of the entries differs only within the defined limit even if the client and server machines run with different clock settings. Note that these calculations must be done in GMT time to work properly.
 
-====== Workflow-Side Handling
+===== Workflow-Side Handling
 
 Even if the dxmPwdLastChange is adjusted by the client side algorithm, the standard script provides a mechanism that allows compensating the remaining difference. You can activate this mechanism with the Password Synchronization flag of a meta controller job. Additionally you must set the Delta Time Attribute to "dxmPwdLastChange" and define the compensation time (Password Delta Time). (For details see _Connectivity Administration Guide_ -> Context Sensitive Help -> Jobs -> Operation -> Delta Handling.) You should set the Password Delta Time to a value slightly higher than the highest limit of all clients. A good value to start is to set the Delta Time of the clients to 2 seconds and the Password Delta Time to 3 or more seconds.
 
@@ -5730,7 +5725,7 @@ Comparison means that each entry from the source is compared with the delta list
 
 This mechanism guarantees that passwords are not delivered twice to the target system if the workflow runs in delta mode. Thus a warning for an entry must have another reason that the administrator should be sure to check.
 
-====== Client-Side Delta Handling
+===== Client-Side Delta Handling
 
 If the client writes a password to a user entry it sets the dxmPwdLastChange attribute to the local time plus a previously calculated offset representing the time difference of the local machine to the machine where the directory server resides (dxmPwdLastChange = localtime + offset).
 
@@ -5740,7 +5735,7 @@ The client must calculate the offset after startup during handling of the first 
 
 This algorithm guarantees that the dxmPwdLastChange attribute of the entries differs only within the defined limit even if the client and server machines run with different clock settings. Note that these calculations must be done in GMT time to work properly.
 
-====== Workflow-Side Delta Handling
+===== Workflow-Side Delta Handling
 
 Even if the dxmPwdLastChange is adjusted by the client side algorithm, the standard script provides a mechanism that allows compensating the remaining difference. You can activate this mechanism with the Password Synchronization flag of a meta controller job. Additionally you must set the Delta Time Attribute to "dxmPwdLastChange" and define the compensation time (Password Delta Time). You should set the Password Delta Time to a value slightly higher than the highest limit of all clients. A good value to start is to set the Delta Time of the clients to 2 seconds and the Password Delta Time to 3 or more seconds.
 
@@ -5773,7 +5768,7 @@ Comparison means that each entry from the source is compared with the delta list
 
 This mechanism guarantees that passwords are not delivered twice to the target system if the workflow runs in delta mode. Thus a warning for an entry must have another reason that the administrator should be sure to check.
 
-====== USN-Oriented Delta Handling
+===== USN-Oriented Delta Handling
 
 In order to perform USN-oriented delta handling, each change in the connected directory must be written into a special tree (the "changelog" tree). A unique serial number (USN) identifies each entry in this tree. The content of this entry is the type of change and a reference to the entry that was changed.
 
@@ -5783,7 +5778,7 @@ This type of delta handling mechanism can handle deletions correctly.
 
 *Note:* Some implementations only keep the DN of the deleted entry. If you need other information like a global unique identifier for removal of this entry in your target system, you must store the DN in your target system!
 
-====== File-Oriented Delta Handling
+===== File-Oriented Delta Handling
 
 In order to perform file-oriented delta handling, an external delta database must exist against which the current state of the directory can be compared (this means that the directory does not support any delta mechanism). The external delta database is usually a file with partial content (hashed entries are also possible).
 
@@ -5791,7 +5786,7 @@ The agent for the directory must create and maintain these files and handle the 
 
 This type of delta-handling mechanism is very time-consuming, especially for large amounts of data.
 
-===== Delta Handling Control
+==== Delta Handling Control
 
 At the user interface, all of the delta-handling types are reduced to a list of dates where delta runs were performed. This list is part of the delta-handling properties of the related job configuration object. Normally the next delta run is performed on the result of the last one (the value RECENT indicates this mode).
 
@@ -5830,7 +5825,7 @@ The next sections discuss how to:
 * Control delta runs
 * Configure delta handling
 
-====== How to Control Delta Runs
+===== How to Control Delta Runs
 
 Normally the value of the field selected is RECENT, but you can select another value for the next run, either FULL or a date which characterizes older delta run results (refer to the previous figure, which shows an example of type FILE).
 
@@ -5844,7 +5839,7 @@ DirX Identity stores this information in the *Info Items* list with the next ava
 
 *Warning:* Do not use the *Ignore Errors* flag of the Activity object for jobs that use delta handling. This could result in serious data loss! (For details on the *Ignore Errors* flag see the _Connectivity Administration Guide_ -> Context Sensitive Help -> Tcl-based Workflows -> Tcl-based Activity.)
 
-====== Configuring Delta Handling
+===== Configuring Delta Handling
 
 When you define a new job, you must set up DeltaType in the configuration database. Set the field *Delta* *Type* in the *Delta* *Handling* tab of the job object or use a wizard in the DirX Identity Manager Global View. The *Info Items* field is automatically initialized to:
 
@@ -5860,21 +5855,21 @@ Please note that if you change the DeltaType field at any time later on, DirX Id
 
 The new delta information, which should be stored into the Connectivity configuration, must be written into the first line of the file *deltaoutputdata.txt* (location must be the work path).
 
-==== Customizing Tcl-based Workflows
+=== Customizing Tcl-based Workflows
 
 Each Tcl-based workflow has a number of parameters that you can change. These parameters are common to most Tcl-based workflows and can all be accessed from the corresponding workflow wizard. The topics in this section describe these parameters for workflows that export data from the Identity Store and workflows that import data from the Identity Store.
 
-===== Customizing Identity Store Export Workflows
+==== Customizing Identity Store Export Workflows
 
 The most important parameters for workflows that export data from the Identity Store are attribute mapping, base object, filter and tracing. Clicking *Help* in the relevant wizard step gives you more information about these parameters.
 
-====== Attribute Mapping
+===== Attribute Mapping
 
 You need source and target attributes for attribute mapping. Use the *source selected attributes* to define the attributes to be exported from the Identity Store. Use the *target selected attributes* to define the attributes to be imported into the target system. Use the mapping editor to define the mapping from source to target. You can use the pre-defined mapping functions or create additional ones.
 
 If the left-hand list in the selected attributes editor does not contain the necessary attributes, you need to add the attributes to your source or target connected directory. Double-click the connected directory icon in the Global View and select the Attribute Configuration step. Add the necessary attributes to the list and set the correct parameters. If the connected directory is of type LDAP or ADS, you can update the list by synchronizing the schema.
 
-====== Base Object (Export Properties Tab)
+===== Base Object (Export Properties Tab)
 
 This parameter defines the base point at which the search is to be performed.
 
@@ -5894,7 +5889,7 @@ The reference starts at the workflow object, goes down to the start activity and
 
 You could set these parameters directly to the correct values, but then you would lose the advantage of being able to change parameters for an entire set of workflows at the same time because each workflow uses an individual value. In this case, the validation and synchronization workflows use such central parameters.
 
-====== Filter (Export Properties Tab)
+===== Filter (Export Properties Tab)
 
 This parameter allows you to define a *filter condition* in LDAP notation. In the default Connectivity scenario, this field is set in several ways.
 
@@ -5908,15 +5903,15 @@ For *Provisioning* *synchronization* *workflows*, the filter is set, for example
 
 In this case, the workflow exports target system accounts whose dxrTSState values are not in the DELETED state.
 
-====== Tracing
+===== Tracing
 
 Set the *trace parameters* adequately to debug your workflow during configuration.
 
-===== Customizing Identity Store Import Workflows
+==== Customizing Identity Store Import Workflows
 
 The most important parameters for workflows that import data to the Identity Store are mapping and selected attributes, base object, import mode, filters for merge/replace, entry handling, tracing, and page mode. Clicking *Help* in the relevant wizard step gives you more information about these parameters.
 
-====== Mapping and Selected Attributes
+===== Mapping and Selected Attributes
 
 You need source and target selected attributes for the mapping. Use the *source selected attributes* to define the attributes to be exported from the source system. Use the *target selected attributes* to define the attributes to be imported into the Identity Store. It is important to set the correct flags that influence whether attributes may be added, deleted or modified. A combination of these flags for a specific attribute defines the mastership for that attribute.
 
@@ -5924,7 +5919,7 @@ Use the mapping editor to define the mapping from source to target. You can use 
 
 If the left-hand list in the selected attributes editor does not contain the necessary attributes, you need to add them to your source or target connected directory. Double-click the connected directory icon in the global view and select the Attribute Configuration step. Add the necessary attributes to the list and set the correct parameters. If the connected directory is of type LDAP or ADS, you can update the list by synchronizing the schema.
 
-====== Base Object (Import Properties tab)
+===== Base Object (Import Properties tab)
 
 This parameter defines the base point for the join operation.
 
@@ -5940,7 +5935,7 @@ For *Provisioning synchronization workflows*, the base point is set to a referen
 
 See the export section for an explanation of this reference.
 
-====== Import Mode (Import Properties Tab)
+===== Import Mode (Import Properties Tab)
 
 For import operations, you can choose between two modes: *Replace* and *Merge*.
 
@@ -5950,7 +5945,7 @@ For import operations, you can choose between two modes: *Replace* and *Merge*.
 
 Creation and provisioning workflows use merge mode in the default scenario.
 
-====== Filters for Merge / Replace (Import Properties Tab)
+===== Filters for Merge / Replace (Import Properties Tab)
 
 Depending on the value of the import mode parameter (*Merge* or *Replace*), you need to set either the Filters for Merge or the Filters for Replace parameter.
 
@@ -5958,7 +5953,7 @@ If the import mode is *Merge*, you use the Join table either in table or expert 
 
 If the import mode is *Replace*, you define a Replace Filter, which is a condition that retrieves all entries in the target into the meta controller's memory. The meta controller compares all source entries with this memory list. Entries that it finds are marked and modified if the content has changed. Entries that it does not find must be added to the target. At the end, all entries that are not marked in the list are subject to be deleted from the target. This algorithm guarantees a consistent set of entries after the operation. In this mode, it is important that the retrieved memory list is sorted with the field that is used for comparison. This field is to be defined as Sort Key.
 
-====== Entry Handling Properties Tab
+===== Entry Handling Properties Tab
 
 This tab contains a set of properties that allow you to define together with the Import Mode parameter the specific behavior of the entry handling at the target side. You can define parameters for *Add*, *Modify* and *Delete* operations.
 
@@ -5972,10 +5967,10 @@ For *Delete*, you can choose the *Deletion Mode*. The selection must be consiste
 
 See the script structure sections in the chapter "Understanding the Default Application Workflow Technology" for information about the other entry handling properties.
 
-====== Tracing
+===== Tracing
 
 Set the adequate *trace parameters* to debug your workflow during configuration.
 
-====== Page Mode
+===== Page Mode
 
 DirX Identity's default workflows are configured to run without paging by default. However, if you intend to work with large amounts of data, use paging wherever possible. Otherwise you could reach the limits of the directory server or the operating system. In the latter case, the result is not predictable. Note that for comparison of two result lists, sorting is absolutely necessary if you work in paged mode.
